@@ -10,6 +10,7 @@ class UserRepositoy:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
 
+    # @! find user by email
     async def findUserByEmail(self, email: str) -> UserModel | None:
         stmt = (
             select(UserModel)
@@ -17,11 +18,13 @@ class UserRepositoy:
             .options(
                 selectinload(UserModel.roles).selectinload(RoleModel.permissions),
                 selectinload(UserModel.roles).selectinload(RoleModel.views),
+                selectinload(UserModel.asset),
             )
         )
         submit_script = await self.session.execute(stmt)
         return submit_script.scalar_one_or_none()
 
+    # @! find user by id
     async def findUserById(self, id: int) -> UserModel | None:
         stmt = (
             select(UserModel)
@@ -29,6 +32,7 @@ class UserRepositoy:
             .options(
                 selectinload(UserModel.roles).selectinload(RoleModel.permissions),
                 selectinload(UserModel.roles).selectinload(RoleModel.views),
+                selectinload(UserModel.asset),
             )
         )
         submit_script = await self.session.execute(stmt)

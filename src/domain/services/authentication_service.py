@@ -9,6 +9,7 @@ from src.domain.dapter.user_model_entity_adapter import user_model_entity_adapte
 from src.domain.dtos.auth.auth_dtos import AuthUserDto, LocalAccessTokenDto, LoginDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EResource
+from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.domain.utils.security.jwt_security_helper import (
     JWT_ALGORITHSM,
@@ -199,7 +200,7 @@ class AuthenticationService:
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Unthenticated user is trying to logout!",
             )
-        cache_key = f"{EResource.LOGIN.value}_{email}"
+        cache_key = CacheKey.get_user_info_cache_key(email=email)
         await self.cache_manager.wipe_out_cache(key=cache_key)
         self.response.delete_cookie(
             key="access_token", httponly=True, secure=False, samesite="lax", path="/"
@@ -268,7 +269,7 @@ class AuthenticationGuardService:
             user_id = int(subject)
             email = str(email)
 
-            cache_key = f"{EResource.LOGIN.value}_{email}"
+            cache_key = CacheKey.get_user_info_cache_key(email=email)
 
             cache_data = await self.cache_manager.obtain_cache(
                 key=cache_key, parse_schema=UserEntity

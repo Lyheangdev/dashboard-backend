@@ -1,7 +1,7 @@
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass
 class GetProcessesQuery:
-    user_id: int
-    process_id: int
+    page: int = field(default=1)
+    page_size: int = field(default=25)

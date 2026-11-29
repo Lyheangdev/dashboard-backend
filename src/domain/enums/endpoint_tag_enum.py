@@ -13,3 +13,4 @@ class EApiTag(Enum):
     THIRD_PARTY = "THIRD_PARTY"
     MENU_VIEW = "MENU VIEW"
     CACHE = "CACHE"
+    PROCESS = 'PROCESS'

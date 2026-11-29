@@ -29,6 +29,8 @@ class UserEntity:
     first_name: str | None = None
     last_name: str | None = None
     password: str | None = None
+    profile_file_name: str | None = None
+    profile_id: int | None = None
 
     # -- Run after init called
     def __post__init__(self):
@@ -49,6 +51,10 @@ class UserEntity:
     @property
     def hasUser(self) -> bool:
         return bool(self.id)
+
+    @property
+    def hasAsset(self) -> bool:
+        return bool(self.profile_url)
 
     def getRole(self) -> str | None:
         return self.role
@@ -99,6 +105,10 @@ class UserEntity:
             if roles is not None and len(roles) > 0
             else False
         )
+
+    @property
+    def checkkIsSuperadmin(self, roles: list[ERole] | None) -> bool:
+        return ERole.SUPERADMIN in roles if roles is not None and len(roles) > 0 else False
 
     # Validate only permission is allowed
     def checkIsPermissionAllowed(self, permission: EPermission | None) -> bool:

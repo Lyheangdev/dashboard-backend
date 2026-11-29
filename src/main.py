@@ -23,6 +23,11 @@ from src.domain.dtos.response_dtos import ApiError, ApiSingletonResponse
 
 #! SYSTEMR RESPONSE FORMAT
 from src.domain.enums.endpoint_tag_enum import EApiTag
+
+# IOC container registry
+from src.domain.registry.command_query_registry import register_application_cqs
+from src.domain.registry.dependency_registry import register_application_dependencies
+from src.domain.registry.ioc_container import load_ioc_container
 from src.domain.utils.cache.redis_helper import CacheManager
 
 # @ CORE BUSINESS
@@ -82,6 +87,17 @@ async def preConfiguration(app: FastAPI):
     # *-- initialize cache manager
     cache_manager = CacheManager()
     app.state.cache_manager = cache_manager
+
+    # *-- initialize IOC container
+    cq_registry = register_application_cqs()
+    dependencies_registry = register_application_dependencies()
+    ioc_container_plan = load_ioc_container(
+        commands_queries_registry=cq_registry, denpencies_registry=dependencies_registry
+    )
+
+    app.state.cq_registry = cq_registry
+    app.state.dependencies_registry = dependencies_registry
+    app.state.ioc_container_plan = ioc_container_plan
 
     logger.info(msg="🏁 Production Dashboard System Up and Running.")
 

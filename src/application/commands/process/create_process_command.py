@@ -5,3 +5,4 @@ from dataclasses import dataclass
 class CreateProcessCommand:
     user_id: int
     process: str
+    note: str | None = None

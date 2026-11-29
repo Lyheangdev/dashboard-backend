@@ -9,7 +9,7 @@ from src.domain.enums.authorities_enum import EPermission, ERole
 class AuthorizeParams(TypedDict, total=False):
     roles: list[ERole] | None
     permission: EPermission | None
-    owner_id: int | None
+    only_owner_ship: bool
     operation: Literal["AND", "OR"]
 
 
@@ -26,7 +26,7 @@ class AuthorizationService:
 
         @return: UserEntity
         """
-        owner_id = kwargs.get("owner_id", None)
+        is_owner_ship = kwargs.get("only_owner_ship", False)
         roles = kwargs.get("roles", None)
         permission = kwargs.get("permission", None)
         operation = kwargs.get("operation", "OR")
@@ -50,8 +50,12 @@ class AuthorizationService:
             )
 
         # @! if owner_id provide, so system will automatically process to check ownership only
-        if owner_id is not None:
-            self.isGranted = self.user.checkIsAuthorized(owner_id, permission=permission)
+        # (superadmin is no restriction)
+        if is_owner_ship:
+            self.isGranted = self.user.checkIsAuthorized(
+                self.user.id, permission=permission
+            ) or self.user.checkkIsSuperadmin(roles)
+
         # @! if owner is not provide, system will default to work based on role or permission
         else:
             is_granted_role = self.user.checkIsRoleAllowed(roles=roles)

@@ -17,11 +17,20 @@ class ProcessModel(TimestampModel):
     )
 
     user_id: Mapped[int] = mapped_column(
-        ForeignKey("internal_user.id"), nullable=False, comment="User id"
+        ForeignKey("internal_user.id"),
+        nullable=False,
+        comment="User id",
     )
 
     process: Mapped[str] = mapped_column(
-        String(150), unique=True, nullable=False, comment="process name, ex: SMT, routing,..."
+        String(150),
+        unique=True,
+        nullable=False,
+        comment="process name, ex: SMT, routing,...",
+    )
+
+    note: Mapped[str] = mapped_column(
+        String(255), unique=False, nullable=True, comment="note,..."
     )
 
     user: Mapped["UserModel"] = relationship(passive_deletes=True)

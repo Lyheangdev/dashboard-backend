@@ -3,7 +3,7 @@ from datetime import datetime
 from pydantic import BaseModel, ConfigDict
 
 
-class AssetSchema(BaseModel):
+class AssetDto(BaseModel):
     model_config = ConfigDict({"from_attributes": True})
 
     file_name: str | None = None

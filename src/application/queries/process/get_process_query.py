@@ -3,5 +3,5 @@ from dataclasses import dataclass
 
 @dataclass
 class GetProcessQuery:
-    page: int
-    page_size: int
+    user_id: int
+    process_id: int
