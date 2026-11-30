@@ -5,7 +5,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.infrastructure.repositories.asset.asset_repository import AssetRepositoy
 from src.infrastructure.repositories.permission.permission_repository import PermissionRepositoy
 from src.infrastructure.repositories.process.process_repository import ProcessRepositoy
+from src.infrastructure.repositories.role.role_repository import RoleRepository
 from src.infrastructure.repositories.user.user_repository import UserRepositoy
+from src.infrastructure.repositories.view.view_repository import ViewRepositoy
 
 type RegisterApplicationDependenciesType = dict[type, Callable[[AsyncSession], object]]
 
@@ -17,4 +19,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         UserRepositoy: lambda async_session: UserRepositoy(async_session),
         AssetRepositoy: lambda async_session: AssetRepositoy(async_session),
         PermissionRepositoy: lambda async_session: PermissionRepositoy(async_session),
+        RoleRepository: lambda async_session: RoleRepository(async_session),
+        ViewRepositoy: lambda async_session: ViewRepositoy(async_session),
     }

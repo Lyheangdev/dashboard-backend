@@ -10,6 +10,16 @@ from src.application.commands.permission.delete_permission_command import Delete
 from src.application.commands.process.create_process_command import CreateProcessCommand
 from src.application.commands.process.delete_process_command import DeleteProcessCommand
 from src.application.commands.process.update_process_command import UpdateProcessCommand
+from src.application.commands.role.add_permissions_to_role_command import (
+    AddPermissionsToRoleCommand,
+)
+from src.application.commands.role.create_role_command import CreateRoleCommand
+from src.application.commands.role.delete_any_roles_command import DeleteAnyRolesCommand
+from src.application.commands.role.delete_role_command import DeleteRoleCommand
+from src.application.commands.role.remove_permissions_from_role_command import (
+    RemovePermissionsToRoleCommand,
+)
+from src.application.commands.role.update_role_command import UpdateRoleCommand
 
 # HANDLERS REGISTRATION
 from src.application.handlers.asset.create_asset_handler import CreateAssetHandler
@@ -26,11 +36,27 @@ from src.application.handlers.process.delete_process_handler import DeleteProces
 from src.application.handlers.process.get_process_handler import GetProcessHandler
 from src.application.handlers.process.get_processes_handler import GetProcessesHandler
 from src.application.handlers.process.update_process_handler import UpdateProcessHandler
+from src.application.handlers.role.add_permissions_to_role_handler import (
+    AddPermissionsToRoleHandler,
+)
+from src.application.handlers.role.create_role_handler import CreateRoleHandler
+from src.application.handlers.role.delete_any_roles_handler import DeleteAnyRolesHandler
+from src.application.handlers.role.delete_role_handler import DeleteRoleHandler
+from src.application.handlers.role.get_role_handler import GetRoleHandler
+from src.application.handlers.role.get_roles_handler import GetRolesHandler
+from src.application.handlers.role.get_roles_users_handler import GetRolesUsersHandler
+from src.application.handlers.role.remove_permissions_from_role_handler import (
+    RemovePermissionsFromRoleHandler,
+)
+from src.application.handlers.role.update_role_handler import UpdateRoleHandler
 
 # QUERIES REGISTRATION
 from src.application.queries.permission.get_permissions_query import GetPermissionsQuery
 from src.application.queries.process.get_process_query import GetProcessQuery
 from src.application.queries.process.get_processes_query import GetProcessesQuery
+from src.application.queries.role.get_role_query import GetRoleQuery
+from src.application.queries.role.get_roles_query import GetRolesQuery
+from src.application.queries.role.get_roles_users_query import GetRolesUsersQuery
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -53,4 +79,13 @@ def register_application_cqs() -> RegisterApplicationCQType:
         GetPermissionsQuery: Registration(GetPermissionsHandler),
         DeletePermissionCommand: Registration(DeletePermissionHandler),
         DeleteAnyPermissionsCommand: Registration(DeleteAnyPermissionsHandler),
+        CreateRoleCommand: Registration(CreateRoleHandler),
+        UpdateRoleCommand: Registration(UpdateRoleHandler),
+        DeleteRoleCommand: Registration(DeleteRoleHandler),
+        DeleteAnyRolesCommand: Registration(DeleteAnyRolesHandler),
+        AddPermissionsToRoleCommand: Registration(AddPermissionsToRoleHandler),
+        RemovePermissionsToRoleCommand: Registration(RemovePermissionsFromRoleHandler),
+        GetRoleQuery: Registration(GetRoleHandler),
+        GetRolesQuery: Registration(GetRolesHandler),
+        GetRolesUsersQuery: Registration(GetRolesUsersHandler),
     }

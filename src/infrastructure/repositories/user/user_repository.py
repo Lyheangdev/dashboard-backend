@@ -10,6 +10,11 @@ class UserRepositoy:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
 
+    async def get_users(self):
+        stmt = select(UserModel)
+        submit_script = await self.session.execute(stmt)
+        return submit_script.scalars().all()
+
     # @! find user by email
     async def findUserByEmail(self, email: str) -> UserModel | None:
         stmt = (

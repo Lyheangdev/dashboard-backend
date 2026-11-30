@@ -10,7 +10,7 @@ from src.domain.enums.endpoint_tag_enum import EApiTag
 from src.infrastructure.logging.config import get_logger
 
 logger = get_logger("Asset Resource")
-router = APIRouter(prefix="/assets", tags=[EApiTag.ASSETS])
+router = APIRouter(prefix="/admin/assets", tags=[EApiTag.ASSETS])
 
 
 @router.post(
