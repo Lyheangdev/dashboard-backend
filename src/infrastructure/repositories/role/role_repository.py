@@ -15,6 +15,13 @@ class RoleRepository:
         await self.session.refresh(model)
         return model
 
+    async def get_any_roles(self):
+        stmt = (
+            select(RoleModel).where(RoleModel.views.any()).options(selectinload(RoleModel.views))
+        )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
+
     async def get_roles(self):
         stmt = select(RoleModel)
         run_script = await self.session.execute(stmt)

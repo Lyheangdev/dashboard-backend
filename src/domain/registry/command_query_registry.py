@@ -20,6 +20,10 @@ from src.application.commands.role.remove_permissions_from_role_command import (
     RemovePermissionsToRoleCommand,
 )
 from src.application.commands.role.update_role_command import UpdateRoleCommand
+from src.application.commands.view.add_view_to_role_command import AddViewToRoleCommand
+from src.application.commands.view.create_view_command import CreateViewCommand
+from src.application.commands.view.delete_view_command import DeleteViewCommand
+from src.application.commands.view.update_view_command import UpdateViewCommand
 
 # HANDLERS REGISTRATION
 from src.application.handlers.asset.create_asset_handler import CreateAssetHandler
@@ -49,6 +53,12 @@ from src.application.handlers.role.remove_permissions_from_role_handler import (
     RemovePermissionsFromRoleHandler,
 )
 from src.application.handlers.role.update_role_handler import UpdateRoleHandler
+from src.application.handlers.view.add_menu_to_role_handler import AddViewToRoleHandler
+from src.application.handlers.view.create_view_handler import CreateViewHandler
+from src.application.handlers.view.delete_view_handler import DeleteViewHandler
+from src.application.handlers.view.get_views_handler import GetViewsHandler
+from src.application.handlers.view.get_views_roles_handler import GetViewsRolesHandler
+from src.application.handlers.view.update_view_handler import UpdateViewHandler
 
 # QUERIES REGISTRATION
 from src.application.queries.permission.get_permissions_query import GetPermissionsQuery
@@ -57,6 +67,8 @@ from src.application.queries.process.get_processes_query import GetProcessesQuer
 from src.application.queries.role.get_role_query import GetRoleQuery
 from src.application.queries.role.get_roles_query import GetRolesQuery
 from src.application.queries.role.get_roles_users_query import GetRolesUsersQuery
+from src.application.queries.view.get_views_query import GetViewsQuery
+from src.application.queries.view.get_views_roles_query import GetViewsRolesQuery
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -88,4 +100,10 @@ def register_application_cqs() -> RegisterApplicationCQType:
         GetRoleQuery: Registration(GetRoleHandler),
         GetRolesQuery: Registration(GetRolesHandler),
         GetRolesUsersQuery: Registration(GetRolesUsersHandler),
+        AddViewToRoleCommand: Registration(AddViewToRoleHandler),
+        CreateViewCommand: Registration(CreateViewHandler),
+        DeleteViewCommand: Registration(DeleteViewHandler),
+        UpdateViewCommand: Registration(UpdateViewHandler),
+        GetViewsQuery: Registration(GetViewsHandler),
+        GetViewsRolesQuery: Registration(GetViewsRolesHandler),
     }

@@ -52,10 +52,10 @@ class UpdateRoleHandler:
 
             # Check whether alter only role name
             if role is not None:
-                role.role = role.capitalize()
+                role_model.role = role.capitalize()
 
             if remark is not None:
-                role.remark = remark
+                role_model.remark = remark
 
             await self.async_session.flush()
 
