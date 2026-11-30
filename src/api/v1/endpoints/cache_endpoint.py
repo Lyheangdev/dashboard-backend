@@ -12,7 +12,7 @@ from src.infrastructure.logging.config import get_logger
 from src.infrastructure.logging.log_context import setActorContext
 
 logger = get_logger("Cache Resource")
-router = APIRouter(prefix="/auth", tags=[EApiTag.CACHE])
+router = APIRouter(prefix="/admin/cache", tags=[EApiTag.CACHE])
 
 
 # !Get all redis cache

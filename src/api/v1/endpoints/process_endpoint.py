@@ -10,7 +10,7 @@ from src.domain.enums.endpoint_tag_enum import EApiTag
 from src.infrastructure.logging.config import get_logger
 
 logger = get_logger("Cache Resource")
-router = APIRouter(prefix="/process", tags=[EApiTag.PROCESS])
+router = APIRouter(prefix="/admin/process", tags=[EApiTag.PROCESS])
 
 
 @router.get(
