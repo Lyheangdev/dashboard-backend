@@ -144,8 +144,27 @@ async def handle_integrity_error(
     exc: IntegrityError,
 ):
     original_error = exc.orig
-    logger.exception("🔥 Database integrity error!")
+
     constraint_name = getattr(original_error, "constraint_name", None)
+    sqlstate = getattr(original_error, "sqlstate", None)
+
+    error_messages = {
+        "23505": "A record with this value already exists.",
+        "23503": "The referenced record does not exist or is still being referenced.",
+        "23502": "A required database field cannot be null.",
+        "23514": "The submitted data violates a database check constraint.",
+    }
+
+    message = error_messages.get(
+        sqlstate,
+        "The operation violates a database constraint.",
+    )
+
+    logger.exception(
+        "🔥 PostgreSQL Integrity Error | SQLSTATE=%s | Constraint=%s",
+        sqlstate,
+        constraint_name,
+    )
 
     return JSONResponse(
         status_code=status.HTTP_409_CONFLICT,
@@ -154,8 +173,8 @@ async def handle_integrity_error(
             message="Database integrity violation!",
             error=ApiError(
                 code="INTEGRITY_ERROR",
-                message="The operation violates a database constraint.",
-                details=f"Constraint: {constraint_name or 'Unknown'}",
+                message=message,
+                details="Please check the submitted data.",
             ),
             data=None,
         ).model_dump(),
