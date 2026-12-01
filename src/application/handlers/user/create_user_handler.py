@@ -7,6 +7,7 @@ from src.domain.dtos.user.user_dtos import UserDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.api_entities.api_auditing_status_entity_enum import EAuditingStatus
 from src.domain.enums.authorities_enum import EAction, EResource
+from src.domain.utils.security.password_security_helper import hashMyPassword
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.auditing.auditing_model import AuditingModel
 from src.infrastructure.models.user.user_model import UserModel
@@ -48,7 +49,7 @@ class CreateUserHandler:
             user_model.first_name = command.first_name
             user_model.last_name = command.last_name
             user_model.email = command.email
-            user_model.password = command.password
+            user_model.password = hashMyPassword(plain_password=command.password)
             user_model.bio = command.bio
             user_model.code = command.code
             user_model.created_by_id = self.user.id

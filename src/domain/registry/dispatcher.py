@@ -1,3 +1,4 @@
+from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.entities.user_entity import UserEntity
@@ -17,12 +18,14 @@ class Dispatcher:
         user: UserEntity,
         cq_registry: RegisterApplicationCQType,
         dependency_plan: DependencyPlanType,
+        redis: Redis,
     ):
         self.async_session = async_session
         self.cache_manager = cache_manager
         self.user = user
         self.command_query_registry = cq_registry
         self.dependency_plan = dependency_plan
+        self.redis = redis
 
     # Add global deps, please do something into this method
     def resolve_global_singleton_registration(self, cls: type) -> object | None:
@@ -32,6 +35,8 @@ class Dispatcher:
             return self.cache_manager
         elif cls is UserEntity:
             return self.user
+        elif cls is Redis:
+            return self.redis
         else:
             return None
 

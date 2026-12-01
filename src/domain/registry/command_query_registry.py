@@ -20,6 +20,13 @@ from src.application.commands.role.remove_permissions_from_role_command import (
     RemovePermissionsToRoleCommand,
 )
 from src.application.commands.role.update_role_command import UpdateRoleCommand
+from src.application.commands.system_access.add_role_to_user_command import AddRoleToUserCommand
+from src.application.commands.system_access.unlink_role_from_user_command import (
+    UnlinkRoleFromUserCommand,
+)
+from src.application.commands.system_access.update_role_to_user_command import (
+    UpdateRoleToUserCommand,
+)
 from src.application.commands.user.create_user_command import CreateUserCommmand
 from src.application.commands.user.delete_any_users_command import DeleteAnyUsersCommand
 from src.application.commands.user.delete_user_command import DeleteUserCommand
@@ -61,6 +68,19 @@ from src.application.handlers.role.remove_permissions_from_role_handler import (
     RemovePermissionsFromRoleHandler,
 )
 from src.application.handlers.role.update_role_handler import UpdateRoleHandler
+from src.application.handlers.system_access.add_role_to_user_handler import AddRoleToUserHandler
+from src.application.handlers.system_access.get_user_link_to_role_handler import (
+    GetUserLinkToRoleHandler,
+)
+from src.application.handlers.system_access.get_users_link_to_role_handler import (
+    GetUsersLinkToRoleHandler,
+)
+from src.application.handlers.system_access.unlink_role_from_user_handler import (
+    UnlinkRoleFromUserHandler,
+)
+from src.application.handlers.system_access.update_role_to_user_handler import (
+    UpdateRoleToUserHandler,
+)
 from src.application.handlers.user.create_user_handler import CreateUserHandler
 from src.application.handlers.user.delete_any_users_handler import DeleteAnyUsersHandler
 from src.application.handlers.user.delete_user_handler import DeleteUserHandler
@@ -85,6 +105,12 @@ from src.application.queries.process.get_processes_query import GetProcessesQuer
 from src.application.queries.role.get_role_query import GetRoleQuery
 from src.application.queries.role.get_roles_query import GetRolesQuery
 from src.application.queries.role.get_roles_users_query import GetRolesUsersQuery
+from src.application.queries.system_access.get_user_link_to_role_query import (
+    GetUserLinkToRoleQuery,
+)
+from src.application.queries.system_access.get_users_link_to_role_query import (
+    GetUsersLinkToRoleQuery,
+)
 from src.application.queries.user.get_user_query import GetUserQuery
 from src.application.queries.user.get_users_query import GetUsersQuery
 from src.application.queries.view.get_views_query import GetViewsQuery
@@ -134,4 +160,9 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateUserAccessibilityCommand: Registration(UpdateUserAccessibilityHandler),
         GetUserQuery: Registration(GetUserHandler),
         GetUsersQuery: Registration(GetUsersHandler),
+        AddRoleToUserCommand: Registration(AddRoleToUserHandler),
+        UnlinkRoleFromUserCommand: Registration(UnlinkRoleFromUserHandler),
+        UpdateRoleToUserCommand: Registration(UpdateRoleToUserHandler),
+        GetUserLinkToRoleQuery: Registration(GetUserLinkToRoleHandler),
+        GetUsersLinkToRoleQuery: Registration(GetUsersLinkToRoleHandler),
     }

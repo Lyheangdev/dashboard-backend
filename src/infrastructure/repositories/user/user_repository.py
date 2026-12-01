@@ -26,6 +26,29 @@ class UserRepositoy:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
 
+    async def get_users_link_to_role(self, role_id: int, page_size: int, offset: int):
+        stmt = select(UserModel)
+
+        if role_id is None:
+            stmt = stmt.where(UserModel.roles.any())
+
+        stmt_load_role_permissions = (
+            selectinload(UserModel.roles).selectinload(RoleModel.permissions)
+            if role_id is None
+            else selectinload(UserModel.roles.and_(RoleModel.id == role_id)).selectinload(
+                RoleModel.permissions
+            )
+        )
+
+        stmt = stmt.offset(offset=offset).limit(page_size)
+
+        if role_id is not None:
+            stmt = stmt.where(UserModel.roles.any(RoleModel.id == role_id))
+
+        stmt = stmt.options(stmt_load_role_permissions)
+        runscript = await self.session.execute(stmt)
+        return runscript.scalars().all()
+
     async def get_users_and_search(
         self,
         user_id: int,

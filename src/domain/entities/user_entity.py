@@ -63,6 +63,7 @@ class UserEntity:
     def checkIsSuperadminEmail(self) -> bool:
         return self.email == self.superadminEmail
 
+    @property
     def checkIsSuperadmin(self) -> bool:
         return self.role == ERole.SUPERADMIN.value
 
@@ -92,7 +93,7 @@ class UserEntity:
 
     # Validate whether credentials is satisy
     def checkIsCredentialsVerified(self, *, email: str, password: str) -> bool:
-        return email == self.email and verifyPassword(password, self.password)
+        return email == self.email and verifyPassword(password, self.password or "")
 
     # Validate only ownership
     def checkIsOwner(self, user_id) -> bool:

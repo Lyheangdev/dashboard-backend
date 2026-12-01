@@ -19,13 +19,13 @@ class GetUsersHandler:
     async def handle(self, query: GetUsersQuery):
         async with self.async_session.begin():
             result = await self.user_repo.get_users_and_search(
+                is_superadmin=self.user.checkIsSuperadmin,
                 user_id=self.user.id,
                 page_size=query.page_size,
                 search=query.search,
                 sort_by=query.sort_by,
                 is_banned=query.isBanned,
                 status=query.status,
-                is_superadmin=self.user.checkIsSuperadmin,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),
                 order_by=query.order_by,
             )

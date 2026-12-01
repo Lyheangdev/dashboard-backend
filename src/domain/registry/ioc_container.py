@@ -1,6 +1,8 @@
 import inspect
 from typing import get_type_hints
 
+from redis.asyncio import Redis
+
 from src.domain.entities.user_entity import UserEntity
 from src.domain.registry.command_query_registry import RegisterApplicationCQType
 from src.domain.registry.dependency_registry import RegisterApplicationDependenciesType
@@ -12,6 +14,7 @@ global_singleton_instances = {
     AsyncSession: AsyncSession,
     CacheManager: CacheManager,
     UserEntity: UserEntity,
+    Redis: Redis,
 }
 
 type DependencyPlanType = dict[type, tuple[DependencySpec]]

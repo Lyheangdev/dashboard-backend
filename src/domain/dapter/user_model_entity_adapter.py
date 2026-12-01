@@ -8,8 +8,12 @@ def user_model_entity_adapter(user: UserModel):
 
     role_obj = next(iter(user.roles or []), None)
     asset_url = f"/assets/{user.asset.file_name}" if user.asset is not None else None
-    permissions_resouces_dict = {p.action: p.resource for p in (role_obj.permissions or [])}
-    views = [v.menu for v in (role_obj.views or [])]
+    permissions_resouces_dict = (
+        {p.action: p.resource for p in (role_obj.permissions or [])}
+        if role_obj is not None
+        else {}
+    )
+    views = [v.menu for v in (role_obj.views or [])] if role_obj is not None else []
 
     return UserEntity(
         id=user.id,
@@ -20,7 +24,7 @@ def user_model_entity_adapter(user: UserModel):
         profile_url=asset_url,
         isBanned=user.isBanned,
         status=user.status,
-        role=role_obj.role,
+        role=role_obj.role if role_obj is not None else None,
         permissions=list(permissions_resouces_dict.keys()),
         resources=list(set(permissions_resouces_dict.values())),
         views=views,

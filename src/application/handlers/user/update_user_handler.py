@@ -7,6 +7,8 @@ from src.domain.dtos.user.user_dtos import UpdateUserDto, UserDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.api_entities.api_auditing_status_entity_enum import EAuditingStatus
 from src.domain.enums.authorities_enum import EAction, EResource
+from src.domain.utils.cache.cache_key import CacheKey
+from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.auditing.auditing_model import AuditingModel
 from src.infrastructure.repositories.auditting.auditting_repository import AudittingRepositoy
@@ -18,11 +20,13 @@ class UpdateUserHandler:
         self,
         async_session: AsyncSession,
         user: UserEntity,
+        cache_manager: CacheManager,
         user_repo: UserRepositoy,
         auditting_rep: AudittingRepositoy,
     ):
         self.async_session = async_session
         self.user_repo = user_repo
+        self.cache_manager = cache_manager
         self.auditting_repo = auditting_rep
         self.user = user
 
@@ -51,8 +55,6 @@ class UpdateUserHandler:
                 if value != ""
             }
 
-            print("filter:", filter_keys)
-
             if len(filter_keys.keys()) == 0:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST, detail="No updated data!"
@@ -60,6 +62,10 @@ class UpdateUserHandler:
 
             for field, value in filter_keys.items():
                 setattr(user_model, field, value)
+
+            await self.cache_manager.wipe_out_cache(
+                key=CacheKey.get_user_info_cache_key(email=user_model.email)
+            )
 
             await self.async_session.flush()
 
@@ -72,7 +78,9 @@ class UpdateUserHandler:
             auditting_model.status = EAuditingStatus.SUCCESS.value
 
             await self.auditting_repo.create_auditing(auditting_model)
-            setActorContext(user_id=self.user.id)
+
+        # log
+        setActorContext(user_id=self.user.id)
 
         return ApiSingletonResponse(
             status="success",
