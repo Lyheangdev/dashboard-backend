@@ -8,6 +8,8 @@ from src.api.v1.endpoints import (
     permission_endpoint,
     process_endpoint,
     role_endpoint,
+    system_access_endpoint,
+    user_endpoint,
     view_endpoint,
 )
 
@@ -19,3 +21,5 @@ router.include_router(router=asset_endpoint.router)
 router.include_router(router=permission_endpoint.router)
 router.include_router(router=role_endpoint.router)
 router.include_router(router=view_endpoint.router)
+router.include_router(router=user_endpoint.router)
+router.include_router(router=system_access_endpoint.router)

@@ -40,7 +40,7 @@ class UserDto(BaseUserDto):
     created_by: str | None = None
 
 
-class CreateUserDto(UserDto):
+class CreateUserDto(BaseModel):
     first_name: str = Field(min_length=1, max_length=20)
     last_name: str = Field(min_length=1, max_length=20)
     email: EmailStr
@@ -49,7 +49,7 @@ class CreateUserDto(UserDto):
     bio: str | None = Field(default=None, max_length=255)
 
 
-class UpdateUserDto(UserDto):
+class UpdateUserDto(BaseModel):
     first_name: str | None = Field(default=None, max_length=20)
     last_name: str | None = Field(default=None, max_length=20)
     email: EmailStr | None = Field(default=None)

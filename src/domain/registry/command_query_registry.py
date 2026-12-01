@@ -20,6 +20,14 @@ from src.application.commands.role.remove_permissions_from_role_command import (
     RemovePermissionsToRoleCommand,
 )
 from src.application.commands.role.update_role_command import UpdateRoleCommand
+from src.application.commands.user.create_user_command import CreateUserCommmand
+from src.application.commands.user.delete_any_users_command import DeleteAnyUsersCommand
+from src.application.commands.user.delete_user_command import DeleteUserCommand
+from src.application.commands.user.update_user_accessibility_command import (
+    UpdateUserAccessibilityCommand,
+)
+from src.application.commands.user.update_user_command import UpdateUserCommand
+from src.application.commands.user.update_user_status_command import UpdateUserStatusCommand
 from src.application.commands.view.add_view_to_role_command import AddViewToRoleCommand
 from src.application.commands.view.create_view_command import CreateViewCommand
 from src.application.commands.view.delete_view_command import DeleteViewCommand
@@ -53,6 +61,16 @@ from src.application.handlers.role.remove_permissions_from_role_handler import (
     RemovePermissionsFromRoleHandler,
 )
 from src.application.handlers.role.update_role_handler import UpdateRoleHandler
+from src.application.handlers.user.create_user_handler import CreateUserHandler
+from src.application.handlers.user.delete_any_users_handler import DeleteAnyUsersHandler
+from src.application.handlers.user.delete_user_handler import DeleteUserHandler
+from src.application.handlers.user.get_user_handler import GetUserHandler
+from src.application.handlers.user.get_users_handler import GetUsersHandler
+from src.application.handlers.user.update_user_accessibility_command import (
+    UpdateUserAccessibilityHandler,
+)
+from src.application.handlers.user.update_user_handler import UpdateUserHandler
+from src.application.handlers.user.update_user_status_handler import UpdateUserStatusHandler
 from src.application.handlers.view.add_menu_to_role_handler import AddViewToRoleHandler
 from src.application.handlers.view.create_view_handler import CreateViewHandler
 from src.application.handlers.view.delete_view_handler import DeleteViewHandler
@@ -67,6 +85,8 @@ from src.application.queries.process.get_processes_query import GetProcessesQuer
 from src.application.queries.role.get_role_query import GetRoleQuery
 from src.application.queries.role.get_roles_query import GetRolesQuery
 from src.application.queries.role.get_roles_users_query import GetRolesUsersQuery
+from src.application.queries.user.get_user_query import GetUserQuery
+from src.application.queries.user.get_users_query import GetUsersQuery
 from src.application.queries.view.get_views_query import GetViewsQuery
 from src.application.queries.view.get_views_roles_query import GetViewsRolesQuery
 
@@ -106,4 +126,12 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateViewCommand: Registration(UpdateViewHandler),
         GetViewsQuery: Registration(GetViewsHandler),
         GetViewsRolesQuery: Registration(GetViewsRolesHandler),
+        CreateUserCommmand: Registration(CreateUserHandler),
+        UpdateUserCommand: Registration(UpdateUserHandler),
+        DeleteUserCommand: Registration(DeleteUserHandler),
+        DeleteAnyUsersCommand: Registration(DeleteAnyUsersHandler),
+        UpdateUserStatusCommand: Registration(UpdateUserStatusHandler),
+        UpdateUserAccessibilityCommand: Registration(UpdateUserAccessibilityHandler),
+        GetUserQuery: Registration(GetUserHandler),
+        GetUsersQuery: Registration(GetUsersHandler),
     }

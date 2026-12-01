@@ -1,14 +1,100 @@
-from sqlalchemy import select
+from typing import Sequence, TypedDict
+
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
+from sqlalchemy.orm.attributes import InstrumentedAttribute
 
+from src.domain.dtos.user.user_dtos import UserSortByField
+from src.domain.enums.sorting_enum import ESortOrder
 from src.infrastructure.models.role.role_model import RoleModel
 from src.infrastructure.models.user.user_model import UserModel
+
+# Check whether exists sort field
+sort_fields: dict[UserSortByField, InstrumentedAttribute] = {
+    "created_at": UserModel.created_at,
+    "email": UserModel.email,
+}
+
+
+class UserSearchResult(TypedDict):
+    users: Sequence[UserModel]
+    total: int
 
 
 class UserRepositoy:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
+
+    async def get_users_and_search(
+        self,
+        user_id: int,
+        is_superadmin: bool,
+        is_banned: bool,
+        status: int,
+        search: str | None,
+        sort_by: str,
+        order_by: ESortOrder,
+        page_size: int,
+        offset: int,
+    ) -> UserSearchResult:  # type: ignore
+        stmt = (
+            select(UserModel)
+            if is_superadmin
+            else select(UserModel).where(UserModel.created_by_id == user_id)
+        )
+
+        aggregate_stmt = (
+            select(func.count(UserModel.id))
+            if is_superadmin
+            else select(func.count(UserModel.id)).where(UserModel.created_by_id == user_id)
+        )
+
+        if search is not None:
+            stmt = stmt.where(
+                or_(UserModel.email.ilike(f"%{search}%"), (UserModel.code.ilike(f"%{search}%")))
+            )
+            aggregate_stmt = aggregate_stmt.where(UserModel.email.ilike(f"%{search}%"))
+
+        if is_banned is not None:
+            stmt = stmt.where(UserModel.isBanned == is_banned)
+            aggregate_stmt = aggregate_stmt.where(UserModel.isBanned == is_banned)
+
+        if status is not None:
+            stmt = stmt.where(UserModel.status == status)
+            aggregate_stmt = aggregate_stmt.where(UserModel.status == status)
+
+        # * Prepare sort field
+        sort_by = sort_fields.get(sort_by)
+
+        if sort_by is not None:
+            sort_by = (
+                sort_by.desc()
+                if order_by is not None and order_by == ESortOrder.DESC
+                else sort_by.asc()
+            )
+            stmt = stmt.order_by(sort_by)
+        else:
+            stmt = stmt.order_by(UserModel.created_at.desc())
+
+            # * Prepare pagination
+        stmt = (
+            stmt.offset(offset=offset)
+            .limit(page_size)
+            .options(selectinload(UserModel.roles))
+            .options(selectinload(UserModel.asset))
+            .options(selectinload(UserModel.creator))
+        )
+
+        result_set = await self.session.execute(stmt)
+        users = result_set.scalars().all()
+        aggregate_result_set = await self.session.execute(aggregate_stmt)
+        total = aggregate_result_set.scalar_one()
+
+        return {
+            "users": users,
+            "total": total,
+        }
 
     async def get_users(self):
         stmt = select(UserModel)
@@ -16,7 +102,7 @@ class UserRepositoy:
         return submit_script.scalars().all()
 
     # @! find user by email
-    async def findUserByEmail(self, email: str) -> UserModel | None:
+    async def find_user_by_email(self, email: str) -> UserModel | None:
         stmt = (
             select(UserModel)
             .where(UserModel.email == email)
@@ -30,7 +116,7 @@ class UserRepositoy:
         return submit_script.scalar_one_or_none()
 
     # @! find user by id
-    async def findUserById(self, id: int) -> UserModel | None:
+    async def find_user_by_id(self, id: int) -> UserModel | None:
         stmt = (
             select(UserModel)
             .where(UserModel.id == id)
@@ -42,3 +128,15 @@ class UserRepositoy:
         )
         submit_script = await self.session.execute(stmt)
         return submit_script.scalar_one_or_none()
+
+    # @! find user by id
+    async def delete_user_by_ids(self, user_ids: int):
+        stmt = delete(UserModel).where(UserModel.id.in_(user_ids))
+        await self.session.execute(stmt)
+        await self.session.flush()
+
+    async def create_user(self, model: UserModel) -> UserModel | None:
+        self.session.add(model)
+        await self.session.flush()
+        await self.session.refresh(model)
+        return model

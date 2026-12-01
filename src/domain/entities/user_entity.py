@@ -31,10 +31,7 @@ class UserEntity:
     password: str | None = None
     profile_file_name: str | None = None
     profile_id: int | None = None
-
-    # -- Run after init called
-    def __post__init__(self):
-        self.superadminEmail = ESystemCredentials.EMAIL.value
+    superadminEmail: str = ESystemCredentials.EMAIL.value
 
     def deActivateStatus(self) -> None:
         self.status = EUserStatus.INACTIVE.value
@@ -65,6 +62,9 @@ class UserEntity:
     @property
     def checkIsSuperadminEmail(self) -> bool:
         return self.email == self.superadminEmail
+
+    def checkIsSuperadmin(self) -> bool:
+        return self.role == ERole.SUPERADMIN.value
 
     @property
     def checkHasView(self) -> bool:

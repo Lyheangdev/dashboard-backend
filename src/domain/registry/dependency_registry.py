@@ -3,6 +3,7 @@ from typing import Callable
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.infrastructure.repositories.asset.asset_repository import AssetRepositoy
+from src.infrastructure.repositories.auditting.auditting_repository import AudittingRepositoy
 from src.infrastructure.repositories.permission.permission_repository import PermissionRepositoy
 from src.infrastructure.repositories.process.process_repository import ProcessRepositoy
 from src.infrastructure.repositories.role.role_repository import RoleRepository
@@ -21,4 +22,5 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         PermissionRepositoy: lambda async_session: PermissionRepositoy(async_session),
         RoleRepository: lambda async_session: RoleRepository(async_session),
         ViewRepositoy: lambda async_session: ViewRepositoy(async_session),
+        AudittingRepositoy: lambda async_session: AudittingRepositoy(async_session),
     }
