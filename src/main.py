@@ -7,7 +7,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from sqlalchemy.exc import SQLAlchemyError
+from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteException
 
 from src.api.dependencies.cache_deps import RedisClientDeps
@@ -53,16 +53,6 @@ from src.infrastructure.models.process.process_model import ProcessModel
 from src.infrastructure.models.role.role_model import RoleModel
 from src.infrastructure.models.user.user_model import UserModel
 from src.infrastructure.models.view.view_model import ViewModel
-
-# from src.router.asset_route import router as assetsRouter
-# from src.router.auth_route import router as authRouter
-# from src.router.line_route import router as lineRouter
-# from src.router.permission_route import router as permissionRouter
-# from src.router.role_route import router as roleRouter
-# from src.router.system_access_route import router as systemAccessRouter
-# from src.router.third_party_route import router as thirdPartyRouter
-# from src.router.user_route import router as userRouter
-# from src.router.view_route import router as viewRouter
 
 SERVE_PATH = Path(__file__).resolve().parent.parent / "assets"
 SERVE_PATH.mkdir(parents=True, exist_ok=True)
@@ -148,6 +138,30 @@ app.mount(path="/assets", app=StaticFiles(directory=SERVE_PATH), name="assets")
 app.add_middleware(LogContextMiddleware)
 
 
+@app.exception_handler(IntegrityError)
+async def handle_integrity_error(
+    _: Request,
+    exc: IntegrityError,
+):
+    original_error = exc.orig
+    logger.exception("🔥 Database integrity error!")
+    constraint_name = getattr(original_error, "constraint_name", None)
+
+    return JSONResponse(
+        status_code=status.HTTP_409_CONFLICT,
+        content=ApiSingletonResponse(
+            status="failed",
+            message="Database integrity violation!",
+            error=ApiError(
+                code="INTEGRITY_ERROR",
+                message="The operation violates a database constraint.",
+                details=f"Constraint: {constraint_name or 'Unknown'}",
+            ),
+            data=None,
+        ).model_dump(),
+    )
+
+
 @app.exception_handler(SQLAlchemyError)
 async def handlePostGresSQLServerException(__: Request, exc: SQLAlchemyError):
     logger.exception("🔥 Database error, please check!")
@@ -159,7 +173,7 @@ async def handlePostGresSQLServerException(__: Request, exc: SQLAlchemyError):
             error=ApiError(
                 code=exc.code,
                 message="The operation with database causes an error, global exception_handler !",
-                details=exc._message(),
+                details="Something went wrong with database query or connection!",
             ),
             data=None,
         ).model_dump(),
