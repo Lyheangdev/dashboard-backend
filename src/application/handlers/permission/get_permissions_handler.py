@@ -14,7 +14,7 @@ class GetPermissionsHandler:
 
     async def handle(self, query: GetPermissionsQuery):
         async with self.async_session.begin():
-            permissions = await self.repository.get_all_permissions()
+            permissions = await self.repository.find_all_permissions()
 
         permissions = [
             PermissionDto(id=p.id, resource=p.resource, action=p.action) for p in permissions

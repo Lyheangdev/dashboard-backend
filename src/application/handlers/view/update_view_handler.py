@@ -18,7 +18,7 @@ class UpdateViewHandler:
 
     async def handle(self, command: UpdateViewCommand):
         async with self.async_session.begin():
-            view_model = await self.view_repo.get_views_by_id(view_id=command.view_id)
+            view_model = await self.view_repo.find_view_by_id(view_id=command.view_id)
 
             if view_model is None:
                 raise HTTPException(

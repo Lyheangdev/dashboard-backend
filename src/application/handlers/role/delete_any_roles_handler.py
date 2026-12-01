@@ -18,7 +18,7 @@ class DeleteAnyRolesHandler:
             )
 
         async with self.async_session.begin():
-            await self.role_repo.delete_roles_by_ids(role_ids=command.role_ids)
+            await self.role_repo.delete_any_roles_by_ids(role_ids=command.role_ids)
 
         return ApiSingletonResponse(
             status="success", message="Delete some roles successfully.", data=None

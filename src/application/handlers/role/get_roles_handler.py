@@ -16,7 +16,7 @@ class GetRolesHandler:
 
     async def handle(self, query: GetRolesQuery):
         async with self.async_session.begin():
-            roles_model = await self.role_repo.get_all_roles()
+            roles_model = await self.role_repo.find_all_roles_contain_permissions()
 
             role_dtos = [
                 RoleDto(

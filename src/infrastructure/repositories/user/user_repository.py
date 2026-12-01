@@ -26,7 +26,8 @@ class UserRepositoy:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
 
-    async def get_users_link_to_role(self, role_id: int, page_size: int, offset: int):
+    # @! Find any users that contain at least one role
+    async def find_any_users_contain_role(self, role_id: int, page_size: int, offset: int):
         stmt = select(UserModel)
 
         if role_id is None:
@@ -39,7 +40,6 @@ class UserRepositoy:
                 RoleModel.permissions
             )
         )
-
         stmt = stmt.offset(offset=offset).limit(page_size)
 
         if role_id is not None:
@@ -49,7 +49,8 @@ class UserRepositoy:
         runscript = await self.session.execute(stmt)
         return runscript.scalars().all()
 
-    async def get_users_and_search(
+    # @! Find all users with complex query filtering
+    async def find_all_users_with_filter(
         self,
         user_id: int,
         is_superadmin: bool,
@@ -119,7 +120,8 @@ class UserRepositoy:
             "total": total,
         }
 
-    async def get_users(self):
+    # @! Find all pure users
+    async def find_all_pure_users(self):
         stmt = select(UserModel)
         submit_script = await self.session.execute(stmt)
         return submit_script.scalars().all()
@@ -152,12 +154,13 @@ class UserRepositoy:
         submit_script = await self.session.execute(stmt)
         return submit_script.scalar_one_or_none()
 
-    # @! find user by id
-    async def delete_user_by_ids(self, user_ids: int):
+    # @! Delete any users by ids
+    async def delete_any_users_by_ids(self, user_ids: int):
         stmt = delete(UserModel).where(UserModel.id.in_(user_ids))
         await self.session.execute(stmt)
         await self.session.flush()
 
+    # @! Create user
     async def create_user(self, model: UserModel) -> UserModel | None:
         self.session.add(model)
         await self.session.flush()

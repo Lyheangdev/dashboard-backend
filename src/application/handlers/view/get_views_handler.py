@@ -13,7 +13,7 @@ class GetViewsHandler:
 
     async def handle(self, _: GetViewsQuery):
         async with self.async_session.begin():
-            views_model = await self.view_repo.get_all_views()
+            views_model = await self.view_repo.find_all_pure_views()
 
             views_dto = [
                 ViewDto(id=v.id, menu=v.menu, note=v.note, miscellaneous=v.miscellaneous)

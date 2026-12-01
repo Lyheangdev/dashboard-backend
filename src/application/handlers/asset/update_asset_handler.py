@@ -68,7 +68,7 @@ class UpdateAssetHandler:
         accessible_path = f"/assets/{file_name}"
 
         async with self.async_session.begin():
-            asset_model = await self.asset_repo.get_asset_by_id(self.user.profile_id)
+            asset_model = await self.asset_repo.find_asset_by_id(self.user.profile_id)
             if asset_model is None:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND,

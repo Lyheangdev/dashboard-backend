@@ -33,7 +33,7 @@ class DeleteAnyUsersHandler:
             )
 
         async with self.async_session.begin():
-            await self.user_repo.delete_user_by_ids(user_ids=command.user_ids)
+            await self.user_repo.delete_any_users_by_ids(user_ids=command.user_ids)
             
             # Write audit log
             auditting_model = AuditingModel()

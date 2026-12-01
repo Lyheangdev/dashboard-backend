@@ -13,7 +13,7 @@ class DeletePermissionHandler:
 
     async def handle(self, command: DeletePermissionCommand):
         async with self.async_session.begin():
-            permission = await self.repository.get_permission_by_id(
+            permission = await self.repository.find_permission_by_id(
                 permission_id=command.permission_id
             )
 

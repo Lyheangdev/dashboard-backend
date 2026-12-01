@@ -18,7 +18,7 @@ class GetViewsRolesHandler:
 
     async def handle(self, query: GetViewsRolesQuery):
         async with self.async_session.begin():
-            roles_model = await self.role_repo.get_any_roles()
+            roles_model = await self.role_repo.find_any_roles_contain_views()
 
             roles_menus_dtos = [
                 RoleViewDto(

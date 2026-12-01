@@ -33,7 +33,7 @@ class CreateRoleHandler:
             role_model.role = role
             role_model.remark = remark
 
-            role_result = await self.role_repo.get_role_by_role_name(role=role)
+            role_result = await self.role_repo.find_role_by_name(role=role)
 
             # Check duplicate role
             if role_result is not None:
@@ -43,7 +43,7 @@ class CreateRoleHandler:
                 )
 
             if permission_ids is not None and len(permission_ids) > 0:
-                permissions_result = await self.permision_repo.get_permission_by_ids(
+                permissions_result = await self.permision_repo.find_any_permissions_by_ids(
                     permission_ids=permission_ids
                 )
 
@@ -52,7 +52,7 @@ class CreateRoleHandler:
                     role_model.permissions.extend(permissions_result)
 
             if menu_ids is not None and len(menu_ids) > 0:
-                menus_result = await self.view_repo.get_views_by_ids(view_ids=menu_ids)
+                menus_result = await self.view_repo.find_any_views_by_ids(view_ids=menu_ids)
 
                 # Add views only if menus_result exist
                 if len(menus_result) > 0:

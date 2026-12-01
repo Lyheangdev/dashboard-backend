@@ -29,7 +29,7 @@ class GetUsersLinkToRoleHandler:
     async def handle(self, query: GetUsersLinkToRoleQuery):
 
         async with self.async_session.begin():
-            users_roles = await self.user_repo.get_users_link_to_role(
+            users_roles = await self.user_repo.find_any_users_contain_role(
                 role_id=query.role_id,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),

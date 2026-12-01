@@ -25,7 +25,7 @@ class RemovePermissionsFromRoleHandler:
 
     async def handle(self, command: RemovePermissionsToRoleCommand):
         async with self.async_session.begin():
-            role_model = await self.role_repo.get_role_by_id(role_id=command.role_id)
+            role_model = await self.role_repo.find_role_by_id(role_id=command.role_id)
 
             if role_model is None:
                 raise HTTPException(

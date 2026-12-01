@@ -38,7 +38,7 @@ class AddRoleToUserHandler:
                     status_code=status.HTTP_404_NOT_FOUND, detail="User not found!"
                 )
 
-            role = await self.role_repo.get_role_by_id(role_id=command.role_id)
+            role = await self.role_repo.find_role_by_id(role_id=command.role_id)
 
             if role is None:
                 raise HTTPException(

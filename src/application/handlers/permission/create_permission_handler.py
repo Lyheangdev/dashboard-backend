@@ -20,7 +20,7 @@ class CreatePermissionHandler:
 
         async with self.async_session.begin():
             # Look for existing permission
-            exiting_permission = await self.repository.find_permission_by_resouce_action(
+            exiting_permission = await self.repository.find_permission_by_resource_and_action(
                 action=action, resource=resource
             )
 

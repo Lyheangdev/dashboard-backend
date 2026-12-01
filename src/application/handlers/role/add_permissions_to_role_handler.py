@@ -25,7 +25,7 @@ class AddPermissionsToRoleHandler:
 
     async def handle(self, command: AddPermissionsToRoleCommand):
         async with self.async_session.begin():
-            role_model = await self.role_repo.get_role_by_id(role_id=command.role_id)
+            role_model = await self.role_repo.find_role_by_id(role_id=command.role_id)
 
             if role_model is None:
                 raise HTTPException(
@@ -43,7 +43,7 @@ class AddPermissionsToRoleHandler:
                     detail="Can not add duplicate permission!",
                 )
 
-            permissions_result = await self.permision_repo.get_permission_by_ids(
+            permissions_result = await self.permision_repo.find_any_permissions_by_ids(
                 permission_ids=command.permission_ids
             )
 

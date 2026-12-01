@@ -29,20 +29,20 @@ class UpdateRoleHandler:
         permission_ids = command.permission_ids
 
         async with self.async_session.begin():
-            role_model = await self.role_repo.get_role_by_id(role_id=role_id)
+            role_model = await self.role_repo.find_role_by_id(role_id=role_id)
 
             if role_model is None:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND, detail="Role not found!"
                 )
 
-            menus_result = await self.view_repo.get_views_by_ids(view_ids=menu_ids)
+            menus_result = await self.view_repo.find_any_views_by_ids(view_ids=menu_ids)
 
             if len(menus_result) >= 0:
                 role_model.views.clear()
                 role_model.views.extend(menus_result)
 
-            permissions_result = await self.permision_repo.get_permission_by_ids(
+            permissions_result = await self.permision_repo.find_any_permissions_by_ids(
                 permission_ids=permission_ids
             )
 

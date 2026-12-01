@@ -15,7 +15,7 @@ class DeleteAnyPermissionsHandler:
 
     async def handle(self, command: DeleteAnyPermissionsCommand):
         async with self.async_session.begin():
-            permissions = await self.repository.delete_permisions_by_ids(
+            permissions = await self.repository.delete_any_permissions_by_ids(
                 permission_ids=command.permission_ids
             )
             if permissions is None or len(permissions) == 0:

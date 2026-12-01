@@ -60,7 +60,7 @@ class UpdateRoleToUserHandler:
                 user.roles.clear()
 
             # Lookup roles to add
-            role = await self.role_repo.get_role_by_id(role_id=command.role_id)
+            role = await self.role_repo.find_role_by_id(role_id=command.role_id)
 
             if role is None:
                 raise HTTPException(

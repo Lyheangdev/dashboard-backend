@@ -13,7 +13,7 @@ class GetProcessesHandler:
 
     async def handle(self, query: GetProcessesQuery):
         async with self.async_session.begin():
-            result = await self.repository.get_all_processes()
+            result = await self.repository.find_all_processes()
         return ApiCollectionResponse(
             status="success",
             message="Retrieved all process successfully",

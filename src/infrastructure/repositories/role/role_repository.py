@@ -9,32 +9,37 @@ class RoleRepository:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
 
+    # @! Create role
     async def create_role(self, model: RoleModel) -> RoleModel | None:
         self.session.add(model)
         await self.session.flush()
         await self.session.refresh(model)
         return model
 
-    async def get_any_roles(self):
+    # @! Find any roles that contains views
+    async def find_any_roles_contain_views(self):
         stmt = (
             select(RoleModel).where(RoleModel.views.any()).options(selectinload(RoleModel.views))
         )
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
-    async def get_roles(self):
+    # @! Find all roles
+    async def find_all_pure_roles(self):
         stmt = select(RoleModel)
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
-    async def get_all_roles(self):
+    # @! Find all roles contain permissions
+    async def find_all_roles_contain_permissions(self):
         stmt = select(RoleModel).options(
             selectinload(RoleModel.permissions), selectinload(RoleModel.views)
         )
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
-    async def get_role_by_role_name(self, role: str) -> RoleModel | None:
+    # @! Find role by role name
+    async def find_role_by_name(self, role: str) -> RoleModel | None:
         stmt = (
             select(RoleModel)
             .where(RoleModel.role == role.capitalize())
@@ -43,7 +48,8 @@ class RoleRepository:
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 
-    async def get_role_by_id(self, role_id) -> RoleModel | None:
+    # @! Find role by id
+    async def find_role_by_id(self, role_id) -> RoleModel | None:
         stmt = (
             select(RoleModel)
             .where(RoleModel.id == role_id)
@@ -52,12 +58,14 @@ class RoleRepository:
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 
+    # @! Delete role by id
     async def delete_role_by_id(self, role_id):
         stmt = delete(RoleModel).where(RoleModel.id == role_id)
         await self.session.execute(stmt)
         await self.session.flush()
 
-    async def delete_roles_by_ids(self, role_ids):
+    # @! Delete any roles by ids
+    async def delete_any_roles_by_ids(self, role_ids):
         stmt = delete(RoleModel).where(RoleModel.id.in_(role_ids))
         await self.session.execute(stmt)
         await self.session.flush()

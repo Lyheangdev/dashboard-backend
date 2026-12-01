@@ -73,7 +73,7 @@ class CreateAssetHandler:
             asset_model.file_path = accessible_path
             asset_model.created_by = self.user.full_name
             asset_model.user_id = self.user.id
-            await self.asset_repo.upload_asset(asset_model)
+            await self.asset_repo.create_asset(asset_model)
 
         with file_dest_absolute_path.open("wb") as upload_destination:
             while binary_chunk := await file.read(1024 * 1024):
