@@ -99,6 +99,10 @@ class UserEntity:
     def checkIsOwner(self, user_id) -> bool:
         return self.id == user_id
 
+    # Validate authorize ownership & superadmin
+    def checkAuthorizedOwnership(self, *, user_id) -> bool:
+        return self.checkIsOwner(user_id=user_id) or self.checkIsSuperadmin
+
     # Validate only role is allowed
     def checkIsRoleAllowed(self, roles: list[ERole] | None) -> bool:
         return (

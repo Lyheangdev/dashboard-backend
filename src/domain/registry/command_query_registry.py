@@ -8,6 +8,9 @@ from src.application.commands.permission.delete_any_permissions_command import (
 )
 from src.application.commands.permission.delete_permission_command import DeletePermissionCommand
 from src.application.commands.process.create_process_command import CreateProcessCommand
+from src.application.commands.process.delete_any_processes_command import (
+    DeleteAnyProcessesCommand,
+)
 from src.application.commands.process.delete_process_command import DeleteProcessCommand
 from src.application.commands.process.update_process_command import UpdateProcessCommand
 from src.application.commands.role.add_permissions_to_role_command import (
@@ -51,6 +54,9 @@ from src.application.handlers.permission.delete_any_permissions_handler import (
 from src.application.handlers.permission.delete_permission_handler import DeletePermissionHandler
 from src.application.handlers.permission.get_permissions_handler import GetPermissionsHandler
 from src.application.handlers.process.create_process_handler import CreateProcessHandler
+from src.application.handlers.process.delete_any_processes_handler import (
+    DeleteAnyProcessesHandler,
+)
 from src.application.handlers.process.delete_process_handler import DeleteProcessHandler
 from src.application.handlers.process.get_process_handler import GetProcessHandler
 from src.application.handlers.process.get_processes_handler import GetProcessesHandler
@@ -128,6 +134,7 @@ def register_application_cqs() -> RegisterApplicationCQType:
         CreateProcessCommand: Registration(CreateProcessHandler),
         UpdateProcessCommand: Registration(UpdateProcessHandler),
         DeleteProcessCommand: Registration(DeleteProcessHandler),
+        DeleteAnyProcessesCommand: Registration(DeleteAnyProcessesHandler),
         GetProcessesQuery: Registration(GetProcessesHandler),
         GetProcessQuery: Registration(GetProcessHandler),
         CreateAssetCommand: Registration(CreateAssetHandler),
