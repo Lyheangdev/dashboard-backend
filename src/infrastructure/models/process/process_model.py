@@ -13,24 +13,25 @@ class ProcessModel(TimestampModel):
     __tablename__ = "process"
 
     id: Mapped[int] = mapped_column(
-        primary_key=True, autoincrement=True, index=True, comment="Unique identifier"
+        primary_key=True,
+        autoincrement=True,
+        index=True,
     )
 
-    user_id: Mapped[int] = mapped_column(
-        ForeignKey("internal_user.id"),
-        nullable=False,
-        comment="User id",
+    creator_id: Mapped[int] = mapped_column(
+        ForeignKey("internal_user.id", ondelete="SET NULL"),
+        nullable=True,
     )
 
     process: Mapped[str] = mapped_column(
         String(150),
         unique=True,
         nullable=False,
-        comment="process name, ex: SMT, routing,...",
     )
 
     note: Mapped[str] = mapped_column(
-        String(255), unique=False, nullable=True, comment="note,..."
+        String(255),
+        nullable=True,
     )
 
-    user: Mapped["UserModel"] = relationship(passive_deletes=True)
+    creator: Mapped["UserModel"] = relationship(uselist=False)

@@ -11,6 +11,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.api_entities.api_auditing_status_entity_enum import EAuditingStatus
 from src.domain.enums.authorities_enum import EAction, EResource
+from src.domain.enums.pub_sub_key_enum import PubSubKey
 from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
@@ -40,7 +41,6 @@ class UpdateRoleToUserHandler:
         self.auditting_repo = auditting_repo
 
     async def handle(self, command: UpdateRoleToUserCommand):
-
         async with self.async_session.begin():
             user = await self.user_repo.find_user_by_id(id=command.user_id)
 
@@ -48,8 +48,6 @@ class UpdateRoleToUserHandler:
                 raise HTTPException(
                     status_code=status.HTTP_404_NOT_FOUND, detail="User not found!"
                 )
-
-            old_role = user.roles[0].role if len(user.roles) > 0 else "N/A"
 
             if len(user.roles) > 0:
                 is_matched_role = any(role.id == command.role_id for role in user.roles)
@@ -68,17 +66,17 @@ class UpdateRoleToUserHandler:
                 )
 
             data = {
-                "type": "UNLINK_USER",
+                "type": PubSubKey.USER_UPDATE_ROLE,
                 "message": {
                     "code": user.code,
                     "email": user.email,
-                    "old_role": old_role,
-                    "new_role": role.role,
+                    "message": """
+                        You role has been updated.
+                    """,
                 },
             }
 
-            # Will change this
-            await self.redis.publish("LIN_POST", message=json.dumps(data))
+            await self.redis.publish(PubSubKey.USER_UPDATE_ROLE, message=json.dumps(data))
             await self.cache_manager.wipe_out_cache(
                 key=CacheKey.get_user_info_cache_key(email=user.email)
             )

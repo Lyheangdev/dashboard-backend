@@ -7,6 +7,7 @@ from src.api.v1.endpoints import (
     cache_endpoint,
     permission_endpoint,
     process_endpoint,
+    realtime_endpoint,
     role_endpoint,
     system_access_endpoint,
     user_endpoint,
@@ -14,6 +15,7 @@ from src.api.v1.endpoints import (
 )
 
 router = APIRouter(prefix="/api/v1")
+router.include_router(router=realtime_endpoint.router)
 router.include_router(router=auth_endpoint.router)
 router.include_router(router=cache_endpoint.router)
 router.include_router(router=process_endpoint.router)

@@ -1,4 +1,7 @@
+import json
+
 from fastapi import HTTPException, status
+from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.application.commands.system_access.unlink_role_from_user_command import (
@@ -8,6 +11,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.api_entities.api_auditing_status_entity_enum import EAuditingStatus
 from src.domain.enums.authorities_enum import EAction, EResource
+from src.domain.enums.pub_sub_key_enum import PubSubKey
 from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
@@ -20,6 +24,7 @@ class UnlinkRoleFromUserHandler:
     def __init__(
         self,
         async_session: AsyncSession,
+        redis: Redis,
         user: UserEntity,
         user_repo: UserRepositoy,
         cache_manager: CacheManager,
@@ -27,6 +32,7 @@ class UnlinkRoleFromUserHandler:
     ):
         self.async_session = async_session
         self.user = user
+        self.redis = redis
         self.user_repo = user_repo
         self.cache_manager = cache_manager
         self.auditting_repo = auditting_repo
@@ -52,6 +58,20 @@ class UnlinkRoleFromUserHandler:
             auditting_model.action = EAction.WRITE.value
             auditting_model.status = EAuditingStatus.SUCCESS.value
             await self.auditting_repo.create_auditing(auditting_model)
+
+        data = {
+            "type": PubSubKey.USER_DELETE_ROLE,
+            "message": {
+                "code": user.code,
+                "email": user.email,
+                "message": """
+                You can not access the system for further request since someone removed
+                your role from system.
+                """,
+            },
+        }
+
+        await self.redis.publish(PubSubKey.USER_DELETE_ROLE, message=json.dumps(data))
 
         await self.cache_manager.wipe_out_cache(
             key=CacheKey.get_user_info_cache_key(email=user.email)

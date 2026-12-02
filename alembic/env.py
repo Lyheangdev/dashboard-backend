@@ -16,6 +16,19 @@ from src.infrastructure.models.auditing.auditing_model import AuditingModel
 from src.infrastructure.models.view.view_model import ViewModel
 from src.infrastructure.models.junctions.role_view_model import role_view_model
 from src.infrastructure.models.process.process_model import ProcessModel
+from src.infrastructure.models.line_process.line_process_model import LineProcessModel
+from src.infrastructure.models.line_owner.line_owner_model import LineOwnerModel
+from src.infrastructure.models.downtime_info.downtime_info_model import DowntimeInfoModel
+
+from src.infrastructure.models.defection_info.defection_info_model import DefectionInfoModel
+from src.infrastructure.models.location.location_model import LocationModel
+
+from src.infrastructure.models.joborder.joborder_model import JoborderModel
+from src.infrastructure.models.workorder.workorder_model import WorkorderModel
+from src.infrastructure.models.project.project_model import ProjectModel
+from src.infrastructure.models.customer.customer_model import CustomerModel
+
+from src.infrastructure.models.output.output_model import OutputModel
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

@@ -5,54 +5,54 @@ from pathlib import Path
 from fastapi import FastAPI, Request, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from starlette.exceptions import HTTPException as StarletteException
 
-from src.api.dependencies.cache_deps import RedisClientDeps
-from src.api.dependencies.depatcher_deps import DispatcherDeps
+# @! SECURITY
 from src.api.dependencies.security_rate_limit_deps import GlobalRateLimiterDeps
 
-#! SYSTEM ROUTE REGISTRATION
+# @! SYSTEM ROUTE REGISTRATION
 from src.api.v1.router import router as rootRouter
-
-# test
-from src.application.commands.process.create_process_command import CreateProcessCommand
 from src.domain.dtos.response_dtos import ApiError, ApiSingletonResponse
 
-#! SYSTEMR RESPONSE FORMAT
-from src.domain.enums.endpoint_tag_enum import EApiTag
-
-# IOC container registry
+# @! IOC container registry
 from src.domain.registry.command_query_registry import register_application_cqs
 from src.domain.registry.dependency_registry import register_application_dependencies
 from src.domain.registry.ioc_container import load_ioc_container
 from src.domain.utils.cache.redis_helper import CacheManager
 
-# @ CORE BUSINESS
-from src.domain.utils.generators.sse_generator_helper import sseGenerator
+# @! CORE SERVICES
 from src.infrastructure.cache.connection import RedisConnector
-
-#! SYSTEM MAIN CONFIGURATION
 from src.infrastructure.database.connection import PostGresConnector
 from src.infrastructure.logging.config import get_logger, setup_logging, shut_down_logging
 
-# !MIDDLEWARE
+# @! MIDDLEWARE
 from src.infrastructure.middlewares.log_context_middleware import LogContextMiddleware
 
-#! DONT' REMOVE THIS IMPORT EVEN THOUGH IT DOESN'T USE
+# @! DONT' REMOVE THIS IMPORT EVEN THOUGH IT DOESN'T USE
 from src.infrastructure.models.asset.asset_model import AssetModel
 from src.infrastructure.models.auditing.auditing_model import AuditingModel
+from src.infrastructure.models.customer.customer_model import CustomerModel
+from src.infrastructure.models.defection_info.defection_info_model import DefectionInfoModel
+from src.infrastructure.models.downtime_info.downtime_info_model import DowntimeInfoModel
+from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.junctions.role_permission_model import role_permission_model
 from src.infrastructure.models.junctions.role_view_model import role_view_model
 from src.infrastructure.models.junctions.user_role_model import user_role_model
 from src.infrastructure.models.line.line_model import LineModel
+from src.infrastructure.models.line_owner.line_owner_model import LineOwnerModel
+from src.infrastructure.models.line_process.line_process_model import LineProcessModel
+from src.infrastructure.models.location.location_model import LocationModel
+from src.infrastructure.models.output.output_model import OutputModel
 from src.infrastructure.models.permission.permission_model import PermissionModel
 from src.infrastructure.models.process.process_model import ProcessModel
+from src.infrastructure.models.project.project_model import ProjectModel
 from src.infrastructure.models.role.role_model import RoleModel
 from src.infrastructure.models.user.user_model import UserModel
 from src.infrastructure.models.view.view_model import ViewModel
+from src.infrastructure.models.workorder.workorder_model import WorkorderModel
 
 SERVE_PATH = Path(__file__).resolve().parent.parent / "assets"
 SERVE_PATH.mkdir(parents=True, exist_ok=True)
@@ -134,7 +134,6 @@ app = FastAPI(
 )
 
 app.mount(path="/assets", app=StaticFiles(directory=SERVE_PATH), name="assets")
-
 app.add_middleware(LogContextMiddleware)
 
 
@@ -253,7 +252,6 @@ async def handleHttpException(__: Request, exc: StarletteException):
 allowed_origins = [
     "http://localhost:3000",
     "http://127.0.0.1:3000",
-    "https://m2h98mt1-3000.asse.devtunnels.ms",
 ]
 
 app.add_middleware(
@@ -266,46 +264,3 @@ app.add_middleware(
 
 #! ATTACHE ROUTE TO APP
 app.include_router(router=rootRouter)
-
-root_path_prefix_v1 = "/api/v1"
-# app.include_router(router=userRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=authRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=permissionRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=roleRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=lineRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=systemAccessRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=assetsRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=viewRouter, prefix=root_path_prefix_v1)
-# app.include_router(router=thirdPartyRouter, prefix=root_path_prefix_v1)
-
-
-#! SEVER SEND EVENT (SSE) REGISTRATION
-@app.get(
-    f"{root_path_prefix_v1}/sse/stream",
-    tags=[EApiTag.SSE],
-    name="Realtime endpoint",
-)
-async def streamSSE(request: Request, redis_client: RedisClientDeps):
-
-    print("-------------   | SSE CONNECTION STUB | ----------------")
-    print()
-    print(f"| Established at: {dt.now()}")
-    print(f"| Connection Stub : {request.url}")
-    print()
-    print("--------------------------------------------------------")
-
-    return StreamingResponse(
-        sseGenerator(topic="LINE_POST", request=request, redis_client=redis_client),
-        media_type="text/event-stream",
-        headers={
-            "Cache-Control": "no-cache",
-            "Connection": "keep-alive",
-            "X-Accel-Buffering": "no",
-        },
-    )
-
-
-@app.get(f"{root_path_prefix_v1}/dispatch")
-async def getDispatch(dispatcher: DispatcherDeps):
-    result = await dispatcher.handle(CreateProcessCommand(user_id=1, process="xxx"))
-    return {"data": result}

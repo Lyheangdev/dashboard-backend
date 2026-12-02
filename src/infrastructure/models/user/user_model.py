@@ -8,7 +8,6 @@ from src.infrastructure.models.junctions.user_role_model import user_role_model
 
 if TYPE_CHECKING:
     from src.infrastructure.models.asset.asset_model import AssetModel
-    from src.infrastructure.models.line.line_model import LineModel
     from src.infrastructure.models.role.role_model import RoleModel
 
 
@@ -65,7 +64,6 @@ class UserModel(CoreModel):
 
     created_users: Mapped[List["UserModel"]] = relationship(back_populates="creator")
 
-    lines: Mapped[List["LineModel"]] = relationship(back_populates="user")
     roles: Mapped[List["RoleModel"]] = relationship(
         secondary=user_role_model, back_populates="users", passive_deletes=True
     )
