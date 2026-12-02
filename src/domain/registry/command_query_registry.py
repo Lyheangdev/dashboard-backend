@@ -2,6 +2,12 @@
 from src.application.commands.asset.create_asset_command import CreateAssetCommand
 from src.application.commands.asset.delete_asset_command import DeleteAssetCommand
 from src.application.commands.asset.update_asset_command import UpdateAssetCommand
+from src.application.commands.customer.create_customer_command import CreateCustomerCommand
+from src.application.commands.customer.delete_any_customers_command import (
+    DeleteAnyCustomerCommand,
+)
+from src.application.commands.customer.delete_customer_command import DeleteCustomerCommand
+from src.application.commands.customer.update_customer_command import UpdateCustomerCommand
 from src.application.commands.permission.create_permission_command import CreatePermissionCommand
 from src.application.commands.permission.delete_any_permissions_command import (
     DeleteAnyPermissionsCommand,
@@ -47,6 +53,14 @@ from src.application.commands.view.update_view_command import UpdateViewCommand
 from src.application.handlers.asset.create_asset_handler import CreateAssetHandler
 from src.application.handlers.asset.delete_asset_handler import DeleteAssetHandler
 from src.application.handlers.asset.update_asset_handler import UpdateAssetHandler
+from src.application.handlers.customer.create_customer_handler import CreateCustomerHandler
+from src.application.handlers.customer.delete_any_customers_handler import (
+    DeleteAnyCustomerHandler,
+)
+from src.application.handlers.customer.delete_customer_handler import DeleteCustomerHandler
+from src.application.handlers.customer.get_customer_handler import GetCustomerHandler
+from src.application.handlers.customer.get_customers_handler import GetCustomersHandler
+from src.application.handlers.customer.update_customer_handler import UpdateCustomerHandler
 from src.application.handlers.permission.create_permission_handler import CreatePermissionHandler
 from src.application.handlers.permission.delete_any_permissions_handler import (
     DeleteAnyPermissionsHandler,
@@ -103,6 +117,8 @@ from src.application.handlers.view.delete_view_handler import DeleteViewHandler
 from src.application.handlers.view.get_views_handler import GetViewsHandler
 from src.application.handlers.view.get_views_roles_handler import GetViewsRolesHandler
 from src.application.handlers.view.update_view_handler import UpdateViewHandler
+from src.application.queries.customer.get_customer_query import GetCustomerQuery
+from src.application.queries.customer.get_customers_query import GetCustomersQuery
 
 # QUERIES REGISTRATION
 from src.application.queries.permission.get_permissions_query import GetPermissionsQuery
@@ -172,4 +188,10 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateRoleToUserCommand: Registration(UpdateRoleToUserHandler),
         GetUserLinkToRoleQuery: Registration(GetUserLinkToRoleHandler),
         GetUsersLinkToRoleQuery: Registration(GetUsersLinkToRoleHandler),
+        CreateCustomerCommand: Registration(CreateCustomerHandler),
+        DeleteAnyCustomerCommand: Registration(DeleteAnyCustomerHandler),
+        DeleteCustomerCommand: Registration(DeleteCustomerHandler),
+        UpdateCustomerCommand: Registration(UpdateCustomerHandler),
+        GetCustomerQuery: Registration(GetCustomerHandler),
+        GetCustomersQuery: Registration(GetCustomersHandler),
     }

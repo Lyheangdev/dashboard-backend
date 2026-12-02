@@ -1,7 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.application.commands.process.create_process_command import CreateProcessCommand
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.process.process_model import ProcessModel
 
