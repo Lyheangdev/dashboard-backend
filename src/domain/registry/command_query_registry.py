@@ -8,6 +8,18 @@ from src.application.commands.customer.delete_any_customers_command import (
 )
 from src.application.commands.customer.delete_customer_command import DeleteCustomerCommand
 from src.application.commands.customer.update_customer_command import UpdateCustomerCommand
+from src.application.commands.downtime_info.create_downtime_info_command import (
+    CreatDowtimeInfoCommand,
+)
+from src.application.commands.downtime_info.delete_any_downtime_infos_command import (
+    DeleteAnyDowntimeInfosCommand,
+)
+from src.application.commands.downtime_info.delete_downtime_info_command import (
+    DeleteDowntimeInfoCommand,
+)
+from src.application.commands.downtime_info.update_downtime_info_command import (
+    UpdateDowtimeInfoCommand,
+)
 from src.application.commands.permission.create_permission_command import CreatePermissionCommand
 from src.application.commands.permission.delete_any_permissions_command import (
     DeleteAnyPermissionsCommand,
@@ -61,6 +73,22 @@ from src.application.handlers.customer.delete_customer_handler import DeleteCust
 from src.application.handlers.customer.get_customer_handler import GetCustomerHandler
 from src.application.handlers.customer.get_customers_handler import GetCustomersHandler
 from src.application.handlers.customer.update_customer_handler import UpdateCustomerHandler
+from src.application.handlers.downtime_info.create_downtime_info_handler import (
+    CreateDowntimeInfoHandler,
+)
+from src.application.handlers.downtime_info.delete_any_downtime_infos_handler import (
+    DeleteAnyDowntimeInfoHandler,
+)
+from src.application.handlers.downtime_info.delete_downtime_info_handler import (
+    DeleteDowntimeInfoHandler,
+)
+from src.application.handlers.downtime_info.get_downtime_info_handler import GetDowtimeInfoHandler
+from src.application.handlers.downtime_info.get_downtime_infos_handler import (
+    GetDowntimeInfosHandler,
+)
+from src.application.handlers.downtime_info.update_downtinme_info_handler import (
+    UpdateDowntimeInfoHandler,
+)
 from src.application.handlers.permission.create_permission_handler import CreatePermissionHandler
 from src.application.handlers.permission.delete_any_permissions_handler import (
     DeleteAnyPermissionsHandler,
@@ -109,6 +137,8 @@ from src.application.handlers.user.get_users_handler import GetUsersHandler
 from src.application.handlers.user.update_user_accessibility_command import (
     UpdateUserAccessibilityHandler,
 )
+
+# QUERIES REGISTRATION
 from src.application.handlers.user.update_user_handler import UpdateUserHandler
 from src.application.handlers.user.update_user_status_handler import UpdateUserStatusHandler
 from src.application.handlers.view.add_menu_to_role_handler import AddViewToRoleHandler
@@ -119,8 +149,8 @@ from src.application.handlers.view.get_views_roles_handler import GetViewsRolesH
 from src.application.handlers.view.update_view_handler import UpdateViewHandler
 from src.application.queries.customer.get_customer_query import GetCustomerQuery
 from src.application.queries.customer.get_customers_query import GetCustomersQuery
-
-# QUERIES REGISTRATION
+from src.application.queries.downtime_info.get_downtime_info_query import GetDowntimeInfoQuery
+from src.application.queries.downtime_info.get_downtime_infos_query import GetDowntimeInfosQuery
 from src.application.queries.permission.get_permissions_query import GetPermissionsQuery
 from src.application.queries.process.get_process_query import GetProcessQuery
 from src.application.queries.process.get_processes_query import GetProcessesQuery
@@ -194,4 +224,10 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateCustomerCommand: Registration(UpdateCustomerHandler),
         GetCustomerQuery: Registration(GetCustomerHandler),
         GetCustomersQuery: Registration(GetCustomersHandler),
+        CreatDowtimeInfoCommand: Registration(CreateDowntimeInfoHandler),
+        DeleteAnyDowntimeInfosCommand: Registration(DeleteAnyDowntimeInfoHandler),
+        DeleteDowntimeInfoCommand: Registration(DeleteDowntimeInfoHandler),
+        UpdateDowtimeInfoCommand: Registration(UpdateDowntimeInfoHandler),
+        GetDowntimeInfoQuery: Registration(GetDowtimeInfoHandler),
+        GetDowntimeInfosQuery: Registration(GetDowntimeInfosHandler),
     }

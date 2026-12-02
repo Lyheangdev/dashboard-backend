@@ -6,6 +6,7 @@ from src.api.v1.endpoints import (
     auth_endpoint,
     cache_endpoint,
     customer_endpoint,
+    downtime_info_endpoint,
     permission_endpoint,
     process_endpoint,
     realtime_endpoint,
@@ -27,3 +28,4 @@ router.include_router(router=view_endpoint.router)
 router.include_router(router=user_endpoint.router)
 router.include_router(router=system_access_endpoint.router)
 router.include_router(router=customer_endpoint.router)
+router.include_router(router=downtime_info_endpoint.router)

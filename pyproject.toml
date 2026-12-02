@@ -1,7 +1,7 @@
 [project]
 name = "backend"
 version = "1.0.0"
-description = "Production Dashboard Sytem"
+description = "Production Dashboard System"
 readme = "README.md"
 authors = [
     { name = "LyheangDev", email = "lyheangdev@gmail.com" }

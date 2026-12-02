@@ -29,7 +29,10 @@ class EResource(Enum):
     LINE = "LINE"
     LINE_OWNER = "LINE_OWNER"
     PROCESS = "PROCESS"
-    YIELD = "YIELD"
+    OUTPUT = "OUTPUT"
+    DOWNTIME_INFO = "DOWNTIME_INFO"
+    DEFECTION_INFO = "DEFECTION_INFO"
+    LOCATION = "LOCATION"
 
 
 class EMenu(StrEnum):
@@ -125,10 +128,10 @@ class EPermission(Enum):
     PROCESS_UPDATE = f"{EResource.PROCESS.value}:{EAction.UPDATE.value}"
     PROCESS_DELETE = f"{EResource.PROCESS.value}:{EAction.DELETE.value}"
 
-    YIELD_READ = f"{EResource.YIELD.value}:{EAction.READ.value}"
-    YIELD_WRITE = f"{EResource.YIELD.value}:{EAction.WRITE.value}"
-    YIELD_UPDATE = f"{EResource.YIELD.value}:{EAction.UPDATE.value}"
-    YIELD_DELETE = f"{EResource.YIELD.value}:{EAction.DELETE.value}"
+    YIELD_READ = f"{EResource.OUTPUT.value}:{EAction.READ.value}"
+    YIELD_WRITE = f"{EResource.OUTPUT.value}:{EAction.WRITE.value}"
+    YIELD_UPDATE = f"{EResource.OUTPUT.value}:{EAction.UPDATE.value}"
+    YIELD_DELETE = f"{EResource.OUTPUT.value}:{EAction.DELETE.value}"
 
     LINE_OWNER_READ = f"{EResource.LINE_OWNER.value}:{EAction.READ.value}"
     LINE_OWNER_WRITE = f"{EResource.LINE_OWNER.value}:{EAction.WRITE.value}"
@@ -149,3 +152,18 @@ class EPermission(Enum):
     SSE_WRITE = f"{EResource.SSE.value}:{EAction.WRITE.value}"
     SSE_UPDATE = f"{EResource.SSE.value}:{EAction.UPDATE.value}"
     SSE_DELETE = f"{EResource.SSE.value}:{EAction.DELETE.value}"
+
+    DOWNTIME_INFO_READ = f"{EResource.DOWNTIME_INFO.value}:{EAction.READ.value}"
+    DOWNTIME_INFO_WRITE = f"{EResource.DOWNTIME_INFO.value}:{EAction.WRITE.value}"
+    DOWNTIME_INFO_UPDATE = f"{EResource.DOWNTIME_INFO.value}:{EAction.UPDATE.value}"
+    DOWNTIME_INFO_DELETE = f"{EResource.DOWNTIME_INFO.value}:{EAction.DELETE.value}"
+
+    DEFECTION_INFO_READ = f"{EResource.DEFECTION_INFO.value}:{EAction.READ.value}"
+    DEFECTION_INFO_WRITE = f"{EResource.DEFECTION_INFO.value}:{EAction.WRITE.value}"
+    DEFECTION_INFO_UPDATE = f"{EResource.DEFECTION_INFO.value}:{EAction.UPDATE.value}"
+    DEFECTION_INFO_DELETE = f"{EResource.DEFECTION_INFO.value}:{EAction.DELETE.value}"
+
+    LOCATION_READ = f"{EResource.LOCATION.value}:{EAction.READ.value}"
+    LOCATION_WRITE = f"{EResource.LOCATION.value}:{EAction.WRITE.value}"
+    LOCATION_UPDATE = f"{EResource.LOCATION.value}:{EAction.UPDATE.value}"
+    LOCATION_DELETE = f"{EResource.LOCATION.value}:{EAction.DELETE.value}"
