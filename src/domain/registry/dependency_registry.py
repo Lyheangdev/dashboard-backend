@@ -7,6 +7,9 @@ from src.domain.services.auditing_service import AudittingService
 from src.infrastructure.repositories.asset.asset_repository import AssetRepositoy
 from src.infrastructure.repositories.auditting.auditting_repository import AudittingRepositoy
 from src.infrastructure.repositories.customer.customer_repository import CustomerRepositoy
+from src.infrastructure.repositories.defection_info.defection_info_repository import (
+    DefectionInfoRepositoy,
+)
 from src.infrastructure.repositories.downtime_info.donwtime_repository import (
     DowntimeInfoRepositoy,
 )
@@ -31,5 +34,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         AudittingRepositoy: lambda async_session: AudittingRepositoy(async_session),
         DowntimeInfoRepositoy: lambda async_session: DowntimeInfoRepositoy(async_session),
         CustomerRepositoy: lambda async_session: CustomerRepositoy(async_session),
+        DefectionInfoRepositoy: lambda async_session: DefectionInfoRepositoy(async_session),
         AudittingService: lambda async_session: AudittingService(async_session),
     }

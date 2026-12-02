@@ -8,6 +8,18 @@ from src.application.commands.customer.delete_any_customers_command import (
 )
 from src.application.commands.customer.delete_customer_command import DeleteCustomerCommand
 from src.application.commands.customer.update_customer_command import UpdateCustomerCommand
+from src.application.commands.defection_info.create_defection_info_command import (
+    CreateDefectionInfoCommand,
+)
+from src.application.commands.defection_info.delete_any_defection_infos_command import (
+    DeleteAnyDefectionInfosCommand,
+)
+from src.application.commands.defection_info.delete_defection_info_command import (
+    DeleteDefectionInfoCommand,
+)
+from src.application.commands.defection_info.update_defection_info_command import (
+    UpdateDefectionInfoCommand,
+)
 from src.application.commands.downtime_info.create_downtime_info_command import (
     CreatDowtimeInfoCommand,
 )
@@ -73,6 +85,24 @@ from src.application.handlers.customer.delete_customer_handler import DeleteCust
 from src.application.handlers.customer.get_customer_handler import GetCustomerHandler
 from src.application.handlers.customer.get_customers_handler import GetCustomersHandler
 from src.application.handlers.customer.update_customer_handler import UpdateCustomerHandler
+from src.application.handlers.defection_info.create_defection_info_handler import (
+    CreateDefectionInfoHandler,
+)
+from src.application.handlers.defection_info.delete_any_defection_info_handler import (
+    DeleteAnyDefectionInfoInfoHandler,
+)
+from src.application.handlers.defection_info.delete_defection_info_handler import (
+    DeleteDefectionInfoHandler,
+)
+from src.application.handlers.defection_info.get_defection_info_handler import (
+    GetDefectionInfoHandler,
+)
+from src.application.handlers.defection_info.get_defection_infos_handler import (
+    GetDefectionInfosHandler,
+)
+from src.application.handlers.defection_info.update_defection_info_handler import (
+    UpdateDefectionInfoHandler,
+)
 from src.application.handlers.downtime_info.create_downtime_info_handler import (
     CreateDowntimeInfoHandler,
 )
@@ -149,6 +179,10 @@ from src.application.handlers.view.get_views_roles_handler import GetViewsRolesH
 from src.application.handlers.view.update_view_handler import UpdateViewHandler
 from src.application.queries.customer.get_customer_query import GetCustomerQuery
 from src.application.queries.customer.get_customers_query import GetCustomersQuery
+from src.application.queries.defection_info.get_defection_info_query import GetDefectionInfoQuery
+from src.application.queries.defection_info.get_defection_infos_query import (
+    GetDefectionInfosQuery,
+)
 from src.application.queries.downtime_info.get_downtime_info_query import GetDowntimeInfoQuery
 from src.application.queries.downtime_info.get_downtime_infos_query import GetDowntimeInfosQuery
 from src.application.queries.permission.get_permissions_query import GetPermissionsQuery
@@ -230,4 +264,10 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateDowtimeInfoCommand: Registration(UpdateDowntimeInfoHandler),
         GetDowntimeInfoQuery: Registration(GetDowtimeInfoHandler),
         GetDowntimeInfosQuery: Registration(GetDowntimeInfosHandler),
+        CreateDefectionInfoCommand: Registration(CreateDefectionInfoHandler),
+        DeleteAnyDefectionInfosCommand: Registration(DeleteAnyDefectionInfoInfoHandler),
+        DeleteDefectionInfoCommand: Registration(DeleteDefectionInfoHandler),
+        UpdateDefectionInfoCommand: Registration(UpdateDefectionInfoHandler),
+        GetDefectionInfosQuery: Registration(GetDefectionInfosHandler),
+        GetDefectionInfoQuery: Registration(GetDefectionInfoHandler),
     }

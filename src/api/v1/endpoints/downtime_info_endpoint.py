@@ -34,7 +34,7 @@ from src.domain.enums.endpoint_tag_enum import EApiTag
 from src.infrastructure.logging.config import get_logger
 
 logger = get_logger("Downtime Info Resource")
-router = APIRouter(prefix="/admin/downtime_infos", tags=[EApiTag.DEFECTION_INFO])
+router = APIRouter(prefix="/admin/downtime_infos", tags=[EApiTag.DOWNTME_INFO])
 
 
 # @! Get all downtime_info

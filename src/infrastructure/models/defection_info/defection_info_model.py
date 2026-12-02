@@ -14,7 +14,6 @@ class DefectionInfoModel(TimestampModel):
 
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     mode: Mapped[str] = mapped_column(String(255), nullable=True, default=None, unique=True)
-
     note: Mapped[str] = mapped_column(String(255), nullable=True, default=None)
     creator_id: Mapped[int] = mapped_column(
         ForeignKey("internal_user.id", ondelete="SET NULL"),
