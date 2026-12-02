@@ -13,6 +13,7 @@ from src.infrastructure.repositories.defection_info.defection_info_repository im
 from src.infrastructure.repositories.downtime_info.donwtime_repository import (
     DowntimeInfoRepositoy,
 )
+from src.infrastructure.repositories.location.location_repository import LocationRepositoy
 from src.infrastructure.repositories.permission.permission_repository import PermissionRepositoy
 from src.infrastructure.repositories.process.process_repository import ProcessRepositoy
 from src.infrastructure.repositories.role.role_repository import RoleRepository
@@ -35,5 +36,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         DowntimeInfoRepositoy: lambda async_session: DowntimeInfoRepositoy(async_session),
         CustomerRepositoy: lambda async_session: CustomerRepositoy(async_session),
         DefectionInfoRepositoy: lambda async_session: DefectionInfoRepositoy(async_session),
+        LocationRepositoy: lambda async_session: LocationRepositoy(async_session),
         AudittingService: lambda async_session: AudittingService(async_session),
     }

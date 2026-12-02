@@ -32,6 +32,12 @@ from src.application.commands.downtime_info.delete_downtime_info_command import 
 from src.application.commands.downtime_info.update_downtime_info_command import (
     UpdateDowtimeInfoCommand,
 )
+from src.application.commands.location.create_location_command import CreateLocationCommand
+from src.application.commands.location.delete_any_locations_command import (
+    DeleteAnyLocationsCommand,
+)
+from src.application.commands.location.delete_location_command import DeleteLocationCommand
+from src.application.commands.location.update_location_command import UpdateLocationCommand
 from src.application.commands.permission.create_permission_command import CreatePermissionCommand
 from src.application.commands.permission.delete_any_permissions_command import (
     DeleteAnyPermissionsCommand,
@@ -119,6 +125,14 @@ from src.application.handlers.downtime_info.get_downtime_infos_handler import (
 from src.application.handlers.downtime_info.update_downtinme_info_handler import (
     UpdateDowntimeInfoHandler,
 )
+from src.application.handlers.location.create_location_handler import CreateLocationHandler
+from src.application.handlers.location.delete_any_locations_handler import (
+    DeleteAnyLocationsHandler,
+)
+from src.application.handlers.location.delete_location_handler import DeleteLocationHandler
+from src.application.handlers.location.get_location_handler import GetLocationHandler
+from src.application.handlers.location.get_locations_handler import GetLocationsHandler
+from src.application.handlers.location.update_location_handler import UpdateLocationHandler
 from src.application.handlers.permission.create_permission_handler import CreatePermissionHandler
 from src.application.handlers.permission.delete_any_permissions_handler import (
     DeleteAnyPermissionsHandler,
@@ -185,6 +199,8 @@ from src.application.queries.defection_info.get_defection_infos_query import (
 )
 from src.application.queries.downtime_info.get_downtime_info_query import GetDowntimeInfoQuery
 from src.application.queries.downtime_info.get_downtime_infos_query import GetDowntimeInfosQuery
+from src.application.queries.location.get_location_query import GetLocationQuery
+from src.application.queries.location.get_locations_query import GetLocationsQuery
 from src.application.queries.permission.get_permissions_query import GetPermissionsQuery
 from src.application.queries.process.get_process_query import GetProcessQuery
 from src.application.queries.process.get_processes_query import GetProcessesQuery
@@ -270,4 +286,10 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateDefectionInfoCommand: Registration(UpdateDefectionInfoHandler),
         GetDefectionInfosQuery: Registration(GetDefectionInfosHandler),
         GetDefectionInfoQuery: Registration(GetDefectionInfoHandler),
+        DeleteAnyLocationsCommand: Registration(DeleteAnyLocationsHandler),
+        CreateLocationCommand: Registration(CreateLocationHandler),
+        DeleteLocationCommand: Registration(DeleteLocationHandler),
+        UpdateLocationCommand: Registration(UpdateLocationHandler),
+        GetLocationQuery: Registration(GetLocationHandler),
+        GetLocationsQuery: Registration(GetLocationsHandler),
     }
