@@ -11,6 +11,7 @@ from src.api.v1.endpoints import (
     location_endpoint,
     permission_endpoint,
     process_endpoint,
+    project_endpoint,
     realtime_endpoint,
     role_endpoint,
     system_access_endpoint,
@@ -33,3 +34,4 @@ router.include_router(router=customer_endpoint.router)
 router.include_router(router=downtime_info_endpoint.router)
 router.include_router(router=defection_info_endpoint.router)
 router.include_router(router=location_endpoint.router)
+router.include_router(router=project_endpoint.router)

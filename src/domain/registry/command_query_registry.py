@@ -1,5 +1,5 @@
 # COMMANDS REGISTRATION
-from src.application.commands.asset.create_asset_command import CreateAssetCommand
+from src.application.commands.asset.create_asset_command import CreateAssetCommand  # noqa: I001
 from src.application.commands.asset.delete_asset_command import DeleteAssetCommand
 from src.application.commands.asset.update_asset_command import UpdateAssetCommand
 from src.application.commands.customer.create_customer_command import CreateCustomerCommand
@@ -78,6 +78,11 @@ from src.application.commands.view.add_view_to_role_command import AddViewToRole
 from src.application.commands.view.create_view_command import CreateViewCommand
 from src.application.commands.view.delete_view_command import DeleteViewCommand
 from src.application.commands.view.update_view_command import UpdateViewCommand
+
+from src.application.commands.project.create_project_command import CreateProjectCommand
+from src.application.commands.project.update_project_command import UpdateProjectCommand
+from src.application.commands.project.delete_project_command import DeleteProjectCommand
+from src.application.commands.project.delete_any_projects_command import DeleteAnyProjectsCommand
 
 # HANDLERS REGISTRATION
 from src.application.handlers.asset.create_asset_handler import CreateAssetHandler
@@ -182,6 +187,13 @@ from src.application.handlers.user.update_user_accessibility_command import (
     UpdateUserAccessibilityHandler,
 )
 
+from src.application.handlers.project.create_project_handler import CreateProjectHandler
+from src.application.handlers.project.update_project_handler import UpdateProjectHandler
+from src.application.handlers.project.delete_project_handler import DeleteProjectHandler
+from src.application.handlers.project.delete_any_projects_handler import DeleteAnyProjectsHandler
+from src.application.handlers.project.get_project_handler import GetProjectHandler
+from src.application.handlers.project.get_projects_handler import GetProjectsHandler
+
 # QUERIES REGISTRATION
 from src.application.handlers.user.update_user_handler import UpdateUserHandler
 from src.application.handlers.user.update_user_status_handler import UpdateUserStatusHandler
@@ -217,6 +229,10 @@ from src.application.queries.user.get_user_query import GetUserQuery
 from src.application.queries.user.get_users_query import GetUsersQuery
 from src.application.queries.view.get_views_query import GetViewsQuery
 from src.application.queries.view.get_views_roles_query import GetViewsRolesQuery
+
+from src.application.queries.project.get_project_query import GetProjectQuery
+from src.application.queries.project.get_projects_query import GetProjectsQuery
+
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -292,4 +308,11 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateLocationCommand: Registration(UpdateLocationHandler),
         GetLocationQuery: Registration(GetLocationHandler),
         GetLocationsQuery: Registration(GetLocationsHandler),
+        # project
+        CreateProjectCommand: Registration(CreateProjectHandler),
+        UpdateProjectCommand: Registration(UpdateProjectHandler),
+        DeleteProjectCommand: Registration(DeleteProjectHandler),
+        DeleteAnyProjectsCommand: Registration(DeleteAnyProjectsHandler),
+        GetProjectQuery: Registration(GetProjectHandler),
+        GetProjectsQuery: Registration(GetProjectsHandler),
     }
