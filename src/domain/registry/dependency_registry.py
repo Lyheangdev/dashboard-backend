@@ -14,6 +14,7 @@ from src.infrastructure.repositories.downtime_info.donwtime_repository import (
     DowntimeInfoRepositoy,
 )
 from src.infrastructure.repositories.line.line_repository import LineRepository
+from src.infrastructure.repositories.line_owner.line_owner_repository import LineOwnerRepository
 from src.infrastructure.repositories.line_process.line_process_repository import (
     LineProcessRepository,
 )
@@ -45,5 +46,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         ProjectRepository: lambda async_session: ProjectRepository(async_session),
         LineRepository: lambda async_session: LineRepository(async_session),
         LineProcessRepository: lambda async_session: LineProcessRepository(async_session),
+        LineOwnerRepository: lambda async_session: LineOwnerRepository(async_session),
         AudittingService: lambda async_session: AudittingService(async_session),
     }

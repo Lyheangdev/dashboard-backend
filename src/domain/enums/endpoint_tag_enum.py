@@ -21,3 +21,4 @@ class EApiTag(Enum):
     PROJECT = "PROJECT"
     LINE = "LINE"
     LINE_PROCESS = "LINE_PROCESS"
+    LINE_OWNER = "LINE_OWNER"

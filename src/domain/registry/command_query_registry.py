@@ -105,6 +105,14 @@ from src.application.commands.line_process.delete_any_line_processes_command imp
     DeleteAnyLineProcessesCommand,
 )
 
+# --- line owner
+from src.application.commands.line_owner.create_line_owner_command import CreateLineOwnerCommand
+from src.application.commands.line_owner.update_line_owner_command import UpdateLineOwnerCommand
+from src.application.commands.line_owner.delete_line_owner_command import DeleteLineOwnerCommand
+from src.application.commands.line_owner.delete_any_line_owners_command import (
+    DeleteAnyLineOwnersCommand,
+)
+
 # HANDLERS REGISTRATION
 from src.application.handlers.asset.create_asset_handler import CreateAssetHandler
 from src.application.handlers.asset.delete_asset_handler import DeleteAssetHandler
@@ -242,6 +250,16 @@ from src.application.handlers.line_process.get_line_processes_handler import (
     GetLineProcessesHandler,
 )
 
+# --- line owner
+from src.application.handlers.line_owner.create_line_owner_handler import CreateLineOwnerHandler
+from src.application.handlers.line_owner.update_line_owner_handler import UpdateLineOwnerHandler
+from src.application.handlers.line_owner.delete_line_owner_handler import DeleteLineOwnerHandler
+from src.application.handlers.line_owner.delete_any_line_owners_handler import (
+    DeleteAnyLineOwnersHandler,
+)
+from src.application.handlers.line_owner.get_line_owner_handler import GetLineOwnerHandler
+from src.application.handlers.line_owner.get_line_owners_handler import GetLineOwnersHandler
+
 # QUERIES REGISTRATION
 from src.application.handlers.user.update_user_handler import UpdateUserHandler
 from src.application.handlers.user.update_user_status_handler import UpdateUserStatusHandler
@@ -289,6 +307,11 @@ from src.application.queries.line.get_lines_query import GetLinesQuery
 # --- line process queries
 from src.application.queries.line_process.get_line_process_query import GetLineProcessQuery
 from src.application.queries.line_process.get_line_processes_query import GetLineProcessesQuery
+
+# --- line owner queries
+from src.application.queries.line_owner.get_line_owner_query import GetLineOwnerQuery
+from src.application.queries.line_owner.get_line_owners_query import GetLineOwnersQuery
+
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -385,4 +408,11 @@ def register_application_cqs() -> RegisterApplicationCQType:
         DeleteAnyLineProcessesCommand: Registration(DeleteAnyLineProcessesProcessHandler),
         GetLineProcessQuery: Registration(GetLineProcessHandler),
         GetLineProcessesQuery: Registration(GetLineProcessesHandler),
+        # line owner
+        CreateLineOwnerCommand: Registration(CreateLineOwnerHandler),
+        UpdateLineOwnerCommand: Registration(UpdateLineOwnerHandler),
+        DeleteLineOwnerCommand: Registration(DeleteLineOwnerHandler),
+        DeleteAnyLineOwnersCommand: Registration(DeleteAnyLineOwnersHandler),
+        GetLineOwnerQuery: Registration(GetLineOwnerHandler),
+        GetLineOwnersQuery: Registration(GetLineOwnersHandler),
     }

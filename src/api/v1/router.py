@@ -9,6 +9,7 @@ from src.api.v1.endpoints import (
     defection_info_endpoint,
     downtime_info_endpoint,
     line_endpoint,
+    line_owner_endpoint,
     line_process_endpoint,
     location_endpoint,
     permission_endpoint,
@@ -39,3 +40,4 @@ router.include_router(router=location_endpoint.router)
 router.include_router(router=project_endpoint.router)
 router.include_router(router=line_endpoint.router)
 router.include_router(router=line_process_endpoint.router)
+router.include_router(router=line_owner_endpoint.router)
