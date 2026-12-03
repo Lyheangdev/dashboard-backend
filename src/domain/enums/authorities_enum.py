@@ -33,6 +33,7 @@ class EResource(Enum):
     DOWNTIME_INFO = "DOWNTIME_INFO"
     DEFECTION_INFO = "DEFECTION_INFO"
     LOCATION = "LOCATION"
+    LINE_PROCESS = "LINE_PROCESS"
 
 
 class EMenu(StrEnum):
@@ -167,3 +168,8 @@ class EPermission(Enum):
     LOCATION_WRITE = f"{EResource.LOCATION.value}:{EAction.WRITE.value}"
     LOCATION_UPDATE = f"{EResource.LOCATION.value}:{EAction.UPDATE.value}"
     LOCATION_DELETE = f"{EResource.LOCATION.value}:{EAction.DELETE.value}"
+
+    LINE_PROCESS_READ = f"{EResource.LINE_PROCESS.value}:{EAction.READ.value}"
+    LINE_PROCESS_WRITE = f"{EResource.LINE_PROCESS.value}:{EAction.WRITE.value}"
+    LINE_PROCESS_UPDATE = f"{EResource.LINE_PROCESS.value}:{EAction.UPDATE.value}"
+    LINE_PROCESS_DELETE = f"{EResource.LINE_PROCESS.value}:{EAction.DELETE.value}"

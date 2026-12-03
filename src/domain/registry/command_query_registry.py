@@ -79,10 +79,31 @@ from src.application.commands.view.create_view_command import CreateViewCommand
 from src.application.commands.view.delete_view_command import DeleteViewCommand
 from src.application.commands.view.update_view_command import UpdateViewCommand
 
+# --- project commands
 from src.application.commands.project.create_project_command import CreateProjectCommand
 from src.application.commands.project.update_project_command import UpdateProjectCommand
 from src.application.commands.project.delete_project_command import DeleteProjectCommand
 from src.application.commands.project.delete_any_projects_command import DeleteAnyProjectsCommand
+
+# --- line commands
+from src.application.commands.line.create_line_command import CreateLineCommand
+from src.application.commands.line.update_line_command import UpdateLineCommand
+from src.application.commands.line.delete_line_command import DeleteLineCommand
+from src.application.commands.line.delete_any_lines_command import DeleteAnyLinesCommand
+
+# --- line process
+from src.application.commands.line_process.create_line_process_command import (
+    CreateLineProcessCommand,
+)
+from src.application.commands.line_process.update_line_process_command import (
+    UpdateLineProcessCommand,
+)
+from src.application.commands.line_process.delete_line_process_command import (
+    DeleteLineProcessCommand,
+)
+from src.application.commands.line_process.delete_any_line_processes_command import (
+    DeleteAnyLineProcessesCommand,
+)
 
 # HANDLERS REGISTRATION
 from src.application.handlers.asset.create_asset_handler import CreateAssetHandler
@@ -187,12 +208,39 @@ from src.application.handlers.user.update_user_accessibility_command import (
     UpdateUserAccessibilityHandler,
 )
 
+# --- project handlers
 from src.application.handlers.project.create_project_handler import CreateProjectHandler
 from src.application.handlers.project.update_project_handler import UpdateProjectHandler
 from src.application.handlers.project.delete_project_handler import DeleteProjectHandler
 from src.application.handlers.project.delete_any_projects_handler import DeleteAnyProjectsHandler
 from src.application.handlers.project.get_project_handler import GetProjectHandler
 from src.application.handlers.project.get_projects_handler import GetProjectsHandler
+
+# --- line handlers
+from src.application.handlers.line.create_line_handler import CreateLineHandler
+from src.application.handlers.line.update_line_handler import UpdateLineHandler
+from src.application.handlers.line.delete_line_handler import DeleteLineHandler
+from src.application.handlers.line.delete_any_lines_handler import DeleteAnyLinesHandler
+from src.application.handlers.line.get_line_handler import GetLineHandler
+from src.application.handlers.line.get_lines_handler import GetLinesHandler
+
+# --- line process handlers
+from src.application.handlers.line_process.create_line_process_handler import (
+    CreateLineProcessHandler,
+)
+from src.application.handlers.line_process.update_line_process_handler import (
+    UpdateLineProcessHandler,
+)
+from src.application.handlers.line_process.delete_line_process_handler import (
+    DeleteLineProcessHandler,
+)
+from src.application.handlers.line_process.delete_any_line_processes_handler import (
+    DeleteAnyLineProcessesProcessHandler,
+)
+from src.application.handlers.line_process.get_line_process_handler import GetLineProcessHandler
+from src.application.handlers.line_process.get_line_processes_handler import (
+    GetLineProcessesHandler,
+)
 
 # QUERIES REGISTRATION
 from src.application.handlers.user.update_user_handler import UpdateUserHandler
@@ -230,9 +278,17 @@ from src.application.queries.user.get_users_query import GetUsersQuery
 from src.application.queries.view.get_views_query import GetViewsQuery
 from src.application.queries.view.get_views_roles_query import GetViewsRolesQuery
 
+# --- project queries
 from src.application.queries.project.get_project_query import GetProjectQuery
 from src.application.queries.project.get_projects_query import GetProjectsQuery
 
+# --- line queries
+from src.application.queries.line.get_line_query import GetLineQuery
+from src.application.queries.line.get_lines_query import GetLinesQuery
+
+# --- line process queries
+from src.application.queries.line_process.get_line_process_query import GetLineProcessQuery
+from src.application.queries.line_process.get_line_processes_query import GetLineProcessesQuery
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -315,4 +371,18 @@ def register_application_cqs() -> RegisterApplicationCQType:
         DeleteAnyProjectsCommand: Registration(DeleteAnyProjectsHandler),
         GetProjectQuery: Registration(GetProjectHandler),
         GetProjectsQuery: Registration(GetProjectsHandler),
+        # line
+        CreateLineCommand: Registration(CreateLineHandler),
+        UpdateLineCommand: Registration(UpdateLineHandler),
+        DeleteLineCommand: Registration(DeleteLineHandler),
+        DeleteAnyLinesCommand: Registration(DeleteAnyLinesHandler),
+        GetLineQuery: Registration(GetLineHandler),
+        GetLinesQuery: Registration(GetLinesHandler),
+        # line process
+        CreateLineProcessCommand: Registration(CreateLineProcessHandler),
+        UpdateLineProcessCommand: Registration(UpdateLineProcessHandler),
+        DeleteLineProcessCommand: Registration(DeleteLineProcessHandler),
+        DeleteAnyLineProcessesCommand: Registration(DeleteAnyLineProcessesProcessHandler),
+        GetLineProcessQuery: Registration(GetLineProcessHandler),
+        GetLineProcessesQuery: Registration(GetLineProcessesHandler),
     }
