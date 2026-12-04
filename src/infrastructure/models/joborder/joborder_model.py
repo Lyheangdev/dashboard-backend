@@ -1,6 +1,6 @@
 from typing import TYPE_CHECKING
 
-from sqlalchemy import ForeignKey, String
+from sqlalchemy import INTEGER, ForeignKey, String
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from src.infrastructure.models.core.timestamp_model import TimestampModel
@@ -34,6 +34,8 @@ class JoborderModel(TimestampModel):
         unique=True,
         nullable=False,
     )
+
+    status: Mapped[int] = mapped_column(INTEGER, index=True)
 
     note: Mapped[str] = mapped_column(
         String(255),

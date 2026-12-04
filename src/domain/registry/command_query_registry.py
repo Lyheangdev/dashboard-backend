@@ -99,7 +99,7 @@ from src.application.commands.workorder.delete_any_workorders_command import (
     DeleteAnyWorkordersCommand,
 )
 
-# --- line process
+# --- line process command
 from src.application.commands.line_process.create_line_process_command import (
     CreateLineProcessCommand,
 )
@@ -111,6 +111,14 @@ from src.application.commands.line_process.delete_line_process_command import (
 )
 from src.application.commands.line_process.delete_any_line_processes_command import (
     DeleteAnyLineProcessesCommand,
+)
+
+# --- joborder command
+from src.application.commands.joborder.create_joborder_command import CreateJobOrderCommand
+from src.application.commands.joborder.update_joborder_command import UpdateJobOrderCommand
+from src.application.commands.joborder.delete_joborder_command import DeleteJobOrderCommand
+from src.application.commands.joborder.delete_any_joborders_command import (
+    DeleteAnyJobOrdersCommand,
 )
 
 # --- line owner
@@ -276,6 +284,16 @@ from src.application.handlers.workorder.delete_any_workorders_handler import Del
 from src.application.handlers.workorder.get_workorder_handler import GetWorkorderHandler
 from src.application.handlers.workorder.get_workorders_handler import GetWorkordersHandler
 
+# --- joborder handlers
+from src.application.handlers.joborder.creata_joborder_handler import CreateJobOrderHandler
+from src.application.handlers.joborder.update_joborder_handler import UpdateJobOrderHandler
+from src.application.handlers.joborder.delete_joborder_handler import DeleteJobOrderHandler
+from src.application.handlers.joborder.delete_any_joborders_handler import (
+    DeleteAnyJobOrdersHandler,
+)
+from src.application.handlers.joborder.get_joborder_handler import GetJobOrderHandler
+from src.application.handlers.joborder.get_joborders_handler import GetJobOrdersHandler
+
 
 # QUERIES REGISTRATION
 from src.application.handlers.user.update_user_handler import UpdateUserHandler
@@ -333,6 +351,9 @@ from src.application.queries.line_owner.get_line_owners_query import GetLineOwne
 from src.application.queries.workorder.get_workorder_query import GetWorkorderQuery
 from src.application.queries.workorder.get_workorders_query import GetWorkordersQuery
 
+# --- joborder queries
+from src.application.queries.joborder.get_joborder_query import GetJobOrderQuery
+from src.application.queries.joborder.get_joborders_query import GetJobOrdersQuery
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -453,4 +474,11 @@ def register_application_cqs() -> RegisterApplicationCQType:
         DeleteAnyWorkordersCommand: Registration(DeleteAnyWorkOrders),
         GetWorkorderQuery: Registration(GetWorkorderHandler),
         GetWorkordersQuery: Registration(GetWorkordersHandler),
+        # Joborder
+        CreateJobOrderCommand: Registration(CreateJobOrderHandler),
+        UpdateJobOrderCommand: Registration(UpdateJobOrderHandler),
+        DeleteJobOrderCommand: Registration(DeleteJobOrderHandler),
+        DeleteAnyJobOrdersCommand: Registration(DeleteAnyJobOrdersHandler),
+        GetJobOrderQuery: Registration(GetJobOrderHandler),
+        GetJobOrdersQuery: Registration(GetJobOrdersHandler),
     }
