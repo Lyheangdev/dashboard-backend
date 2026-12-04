@@ -22,3 +22,4 @@ class EApiTag(Enum):
     LINE = "LINE"
     LINE_PROCESS = "LINE_PROCESS"
     LINE_OWNER = "LINE_OWNER"
+    WORKORDER = "WORKORDER"

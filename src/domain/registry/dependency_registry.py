@@ -2,7 +2,7 @@ from typing import Callable
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-# Service injection
+# Service Injection
 from src.domain.services.auditing_service import AudittingService
 from src.infrastructure.repositories.asset.asset_repository import AssetRepositoy
 from src.infrastructure.repositories.auditting.auditting_repository import AudittingRepositoy
@@ -25,6 +25,7 @@ from src.infrastructure.repositories.project.project_repository import ProjectRe
 from src.infrastructure.repositories.role.role_repository import RoleRepository
 from src.infrastructure.repositories.user.user_repository import UserRepositoy
 from src.infrastructure.repositories.view.view_repository import ViewRepositoy
+from src.infrastructure.repositories.workorder.workorder_repository import WorkOrderRepository
 
 type RegisterApplicationDependenciesType = dict[type, Callable[[AsyncSession], object]]
 
@@ -47,5 +48,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         LineRepository: lambda async_session: LineRepository(async_session),
         LineProcessRepository: lambda async_session: LineProcessRepository(async_session),
         LineOwnerRepository: lambda async_session: LineOwnerRepository(async_session),
+        WorkOrderRepository: lambda async_session: WorkOrderRepository(async_session),
         AudittingService: lambda async_session: AudittingService(async_session),
     }

@@ -91,6 +91,14 @@ from src.application.commands.line.update_line_command import UpdateLineCommand
 from src.application.commands.line.delete_line_command import DeleteLineCommand
 from src.application.commands.line.delete_any_lines_command import DeleteAnyLinesCommand
 
+# --- workorder commands
+from src.application.commands.workorder.create_workorder_command import CreateWorkorderCommand
+from src.application.commands.workorder.update_workorder_command import UpdateWorkorderCommand
+from src.application.commands.workorder.delete_workorder_command import DeleteWorkorderCommand
+from src.application.commands.workorder.delete_any_workorders_command import (
+    DeleteAnyWorkordersCommand,
+)
+
 # --- line process
 from src.application.commands.line_process.create_line_process_command import (
     CreateLineProcessCommand,
@@ -250,7 +258,7 @@ from src.application.handlers.line_process.get_line_processes_handler import (
     GetLineProcessesHandler,
 )
 
-# --- line owner
+# --- line owner handlers
 from src.application.handlers.line_owner.create_line_owner_handler import CreateLineOwnerHandler
 from src.application.handlers.line_owner.update_line_owner_handler import UpdateLineOwnerHandler
 from src.application.handlers.line_owner.delete_line_owner_handler import DeleteLineOwnerHandler
@@ -259,6 +267,15 @@ from src.application.handlers.line_owner.delete_any_line_owners_handler import (
 )
 from src.application.handlers.line_owner.get_line_owner_handler import GetLineOwnerHandler
 from src.application.handlers.line_owner.get_line_owners_handler import GetLineOwnersHandler
+
+# --- workorder handlers
+from src.application.handlers.workorder.create_workorder_handler import CreateWorkOrderHandler
+from src.application.handlers.workorder.update_workorder_handler import UpdateWorkorderHandler
+from src.application.handlers.workorder.delete_workorder_handler import DeleteWorkorderHandler
+from src.application.handlers.workorder.delete_any_workorders_handler import DeleteAnyWorkOrders
+from src.application.handlers.workorder.get_workorder_handler import GetWorkorderHandler
+from src.application.handlers.workorder.get_workorders_handler import GetWorkordersHandler
+
 
 # QUERIES REGISTRATION
 from src.application.handlers.user.update_user_handler import UpdateUserHandler
@@ -312,6 +329,10 @@ from src.application.queries.line_process.get_line_processes_query import GetLin
 from src.application.queries.line_owner.get_line_owner_query import GetLineOwnerQuery
 from src.application.queries.line_owner.get_line_owners_query import GetLineOwnersQuery
 
+# --- workorder queries
+from src.application.queries.workorder.get_workorder_query import GetWorkorderQuery
+from src.application.queries.workorder.get_workorders_query import GetWorkordersQuery
+
 
 # Base sentiment type
 from src.domain.registry.dependency_sentimen_type import Registration
@@ -322,19 +343,23 @@ type RegisterApplicationCQType = dict[type, Registration]
 # Register command,query to its respective handler
 def register_application_cqs() -> RegisterApplicationCQType:
     return {
+        # Process
         CreateProcessCommand: Registration(CreateProcessHandler),
         UpdateProcessCommand: Registration(UpdateProcessHandler),
         DeleteProcessCommand: Registration(DeleteProcessHandler),
         DeleteAnyProcessesCommand: Registration(DeleteAnyProcessesHandler),
         GetProcessesQuery: Registration(GetProcessesHandler),
         GetProcessQuery: Registration(GetProcessHandler),
+        # Asset
         CreateAssetCommand: Registration(CreateAssetHandler),
         UpdateAssetCommand: Registration(UpdateAssetHandler),
         DeleteAssetCommand: Registration(DeleteAssetHandler),
+        # Permission
         CreatePermissionCommand: Registration(CreatePermissionHandler),
         GetPermissionsQuery: Registration(GetPermissionsHandler),
         DeletePermissionCommand: Registration(DeletePermissionHandler),
         DeleteAnyPermissionsCommand: Registration(DeleteAnyPermissionsHandler),
+        # Role
         CreateRoleCommand: Registration(CreateRoleHandler),
         UpdateRoleCommand: Registration(UpdateRoleHandler),
         DeleteRoleCommand: Registration(DeleteRoleHandler),
@@ -344,12 +369,14 @@ def register_application_cqs() -> RegisterApplicationCQType:
         GetRoleQuery: Registration(GetRoleHandler),
         GetRolesQuery: Registration(GetRolesHandler),
         GetRolesUsersQuery: Registration(GetRolesUsersHandler),
+        # View
         AddViewToRoleCommand: Registration(AddViewToRoleHandler),
         CreateViewCommand: Registration(CreateViewHandler),
         DeleteViewCommand: Registration(DeleteViewHandler),
         UpdateViewCommand: Registration(UpdateViewHandler),
         GetViewsQuery: Registration(GetViewsHandler),
         GetViewsRolesQuery: Registration(GetViewsRolesHandler),
+        # User
         CreateUserCommmand: Registration(CreateUserHandler),
         UpdateUserCommand: Registration(UpdateUserHandler),
         DeleteUserCommand: Registration(DeleteUserHandler),
@@ -363,56 +390,67 @@ def register_application_cqs() -> RegisterApplicationCQType:
         UpdateRoleToUserCommand: Registration(UpdateRoleToUserHandler),
         GetUserLinkToRoleQuery: Registration(GetUserLinkToRoleHandler),
         GetUsersLinkToRoleQuery: Registration(GetUsersLinkToRoleHandler),
+        # Customer
         CreateCustomerCommand: Registration(CreateCustomerHandler),
         DeleteAnyCustomerCommand: Registration(DeleteAnyCustomerHandler),
         DeleteCustomerCommand: Registration(DeleteCustomerHandler),
         UpdateCustomerCommand: Registration(UpdateCustomerHandler),
         GetCustomerQuery: Registration(GetCustomerHandler),
         GetCustomersQuery: Registration(GetCustomersHandler),
+        # Downtime
         CreatDowtimeInfoCommand: Registration(CreateDowntimeInfoHandler),
         DeleteAnyDowntimeInfosCommand: Registration(DeleteAnyDowntimeInfoHandler),
         DeleteDowntimeInfoCommand: Registration(DeleteDowntimeInfoHandler),
         UpdateDowtimeInfoCommand: Registration(UpdateDowntimeInfoHandler),
         GetDowntimeInfoQuery: Registration(GetDowtimeInfoHandler),
         GetDowntimeInfosQuery: Registration(GetDowntimeInfosHandler),
+        # Defection
         CreateDefectionInfoCommand: Registration(CreateDefectionInfoHandler),
         DeleteAnyDefectionInfosCommand: Registration(DeleteAnyDefectionInfoInfoHandler),
         DeleteDefectionInfoCommand: Registration(DeleteDefectionInfoHandler),
         UpdateDefectionInfoCommand: Registration(UpdateDefectionInfoHandler),
         GetDefectionInfosQuery: Registration(GetDefectionInfosHandler),
         GetDefectionInfoQuery: Registration(GetDefectionInfoHandler),
+        # Location
         DeleteAnyLocationsCommand: Registration(DeleteAnyLocationsHandler),
         CreateLocationCommand: Registration(CreateLocationHandler),
         DeleteLocationCommand: Registration(DeleteLocationHandler),
         UpdateLocationCommand: Registration(UpdateLocationHandler),
         GetLocationQuery: Registration(GetLocationHandler),
         GetLocationsQuery: Registration(GetLocationsHandler),
-        # project
+        # Project
         CreateProjectCommand: Registration(CreateProjectHandler),
         UpdateProjectCommand: Registration(UpdateProjectHandler),
         DeleteProjectCommand: Registration(DeleteProjectHandler),
         DeleteAnyProjectsCommand: Registration(DeleteAnyProjectsHandler),
         GetProjectQuery: Registration(GetProjectHandler),
         GetProjectsQuery: Registration(GetProjectsHandler),
-        # line
+        # Line
         CreateLineCommand: Registration(CreateLineHandler),
         UpdateLineCommand: Registration(UpdateLineHandler),
         DeleteLineCommand: Registration(DeleteLineHandler),
         DeleteAnyLinesCommand: Registration(DeleteAnyLinesHandler),
         GetLineQuery: Registration(GetLineHandler),
         GetLinesQuery: Registration(GetLinesHandler),
-        # line process
+        # Line Process
         CreateLineProcessCommand: Registration(CreateLineProcessHandler),
         UpdateLineProcessCommand: Registration(UpdateLineProcessHandler),
         DeleteLineProcessCommand: Registration(DeleteLineProcessHandler),
         DeleteAnyLineProcessesCommand: Registration(DeleteAnyLineProcessesProcessHandler),
         GetLineProcessQuery: Registration(GetLineProcessHandler),
         GetLineProcessesQuery: Registration(GetLineProcessesHandler),
-        # line owner
+        # Line Owner
         CreateLineOwnerCommand: Registration(CreateLineOwnerHandler),
         UpdateLineOwnerCommand: Registration(UpdateLineOwnerHandler),
         DeleteLineOwnerCommand: Registration(DeleteLineOwnerHandler),
         DeleteAnyLineOwnersCommand: Registration(DeleteAnyLineOwnersHandler),
         GetLineOwnerQuery: Registration(GetLineOwnerHandler),
         GetLineOwnersQuery: Registration(GetLineOwnersHandler),
+        # Workorder
+        CreateWorkorderCommand: Registration(CreateWorkOrderHandler),
+        UpdateWorkorderCommand: Registration(UpdateWorkorderHandler),
+        DeleteWorkorderCommand: Registration(DeleteWorkorderHandler),
+        DeleteAnyWorkordersCommand: Registration(DeleteAnyWorkOrders),
+        GetWorkorderQuery: Registration(GetWorkorderHandler),
+        GetWorkordersQuery: Registration(GetWorkordersHandler),
     }

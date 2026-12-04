@@ -20,6 +20,7 @@ from src.api.v1.endpoints import (
     system_access_endpoint,
     user_endpoint,
     view_endpoint,
+    workorder_endpoint,
 )
 
 router = APIRouter(prefix="/api/v1")
@@ -41,3 +42,4 @@ router.include_router(router=project_endpoint.router)
 router.include_router(router=line_endpoint.router)
 router.include_router(router=line_process_endpoint.router)
 router.include_router(router=line_owner_endpoint.router)
+router.include_router(router=workorder_endpoint.router)
