@@ -25,3 +25,4 @@ class EApiTag(Enum):
     WORKORDER = "WORKORDER"
     JOBORDER = "JOBORDER"
     OUTPUT = "OUTPUT"
+    CONFIG = "CONFIG"

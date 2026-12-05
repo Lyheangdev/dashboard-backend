@@ -16,6 +16,10 @@ class JobOrderRepository:
         return model
 
     # Find all job orders
+    async def find_all(self) -> list[JoborderModel]:
+        return (await self.session.scalars(select(JoborderModel))).all()
+
+    # Find all job orders
     async def find_all_joborders(self, page_size: int, offset: int) -> list[JoborderModel]:
         return (
             await self.session.scalars(select(JoborderModel).offset(offset).limit(page_size))

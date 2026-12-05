@@ -18,6 +18,17 @@ class LineProcessRepository:
         return model
 
     # Find all line processes
+    async def find_all(self) -> list[LineProcessModel]:
+        return (
+            await self.session.scalars(
+                select(LineProcessModel).options(
+                    selectinload(LineProcessModel.process),
+                    selectinload(LineProcessModel.line),
+                )
+            )
+        ).all()
+
+    # Find all line processes
     async def find_all_line_processes(
         self, page: int, page_size: int, offset: int
     ) -> list[LineProcessModel]:

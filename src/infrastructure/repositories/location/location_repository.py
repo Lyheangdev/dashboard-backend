@@ -17,6 +17,12 @@ class LocationRepositoy:
         return model
 
     # @! Find all locations
+    async def find_all(self):
+        stmt = select(LocationModel)
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
+
+    # @! Find all locations
     async def find_all_locations(self, page: int, page_size: int, offset: int):
         stmt = (
             select(LocationModel)

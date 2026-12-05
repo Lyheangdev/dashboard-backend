@@ -17,6 +17,12 @@ class DowntimeInfoRepositoy:
         return model
 
     # @! Find all downtime_infos
+    async def find_all(self):
+        stmt = select(DowntimeInfoModel)
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
+
+    # @! Find all downtime_infos
     async def find_all_downtime_infos(self, page: int, page_size: int, offset: int):
         stmt = (
             select(DowntimeInfoModel)

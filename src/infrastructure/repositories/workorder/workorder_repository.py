@@ -16,6 +16,10 @@ class WorkOrderRepository:
         return model
 
     # Find all work orders
+    async def find_all(self) -> list[WorkorderModel]:
+        return (await self.session.scalars(select(WorkorderModel))).all()
+
+    # Find all work orders
     async def find_all_workorders(self, page_size: int, offset: int) -> list[WorkorderModel]:
         return (
             await self.session.scalars(select(WorkorderModel).offset(offset).limit(page_size))

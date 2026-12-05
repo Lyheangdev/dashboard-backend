@@ -6,8 +6,8 @@ from src.infrastructure.models.process.process_model import ProcessModel
 
 
 class ProcessRepositoy:
-    def __init__(self, asyn_session: AsyncSession):
-        self.session = asyn_session
+    def __init__(self, async_session: AsyncSession):
+        self.session = async_session
 
     # @! Create process
     async def create_process(self, model: ProcessModel):
@@ -15,6 +15,12 @@ class ProcessRepositoy:
         await self.session.flush()
         await self.session.refresh(model)
         return model
+
+    # @! Find all
+    async def find_all(self):
+        stmt = select(ProcessModel)
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
 
     # @! Find all processes
     async def find_all_processes(self, page: int, page_size: int, offset: int):

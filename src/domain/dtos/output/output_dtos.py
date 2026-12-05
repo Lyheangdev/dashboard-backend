@@ -9,6 +9,7 @@ from src.domain.dtos.process.process_dtos import ProcessDto
 from src.domain.dtos.project.project_dtos import ProjectDto
 from src.domain.dtos.response_dtos import BasePagination
 from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
+from src.domain.enums.api_entities.api_shift_entiry_enum import EShift
 
 
 class OutputPagination(BasePagination):
@@ -17,7 +18,7 @@ class OutputPagination(BasePagination):
     process_id: int | None = Field(default=None, ge=1)
     line_process_id: int | None = Field(default=None, ge=1)
     publish_date: date | None = Field(default=None)
-    shift: int | None = Field(default=None)
+    shift: EShift | None = Field(default=None)
     workorder_id: int | None = Field(default=None)
     joborder_id: int | None = Field(default=None)
     output_yield: int | None = Field(default=None)

@@ -17,6 +17,12 @@ class DefectionInfoRepositoy:
         return model
 
     # @! Find all defection_infos
+    async def find_all(self):
+        stmt = select(DefectionInfoModel)
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
+
+    # @! Find all defection_infos
     async def find_all_defection_infos(self, page: int, page_size: int, offset: int):
         stmt = (
             select(DefectionInfoModel)

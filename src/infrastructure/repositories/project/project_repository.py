@@ -16,6 +16,12 @@ class ProjectRepository:
         await self.session.refresh(model)
         return model
 
+    # @! Find all
+    async def find_all(self):
+        stmt = select(ProjectModel)
+        result = await self.session.execute(stmt)
+        return result.scalars().all()
+
     # @! Find all projects
     async def find_all_projects(self, page: int, page_size: int, offset: int = 0):
         stmt = (

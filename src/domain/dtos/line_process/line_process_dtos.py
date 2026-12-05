@@ -5,6 +5,7 @@ from src.domain.dtos.process.process_dtos import ProcessDto
 
 
 class LineProcessFlatDto(BaseModel):
+    # line_id == line_process_id in this case
     line_id: int | None
     line_name: str | None
     line_status: int | None
