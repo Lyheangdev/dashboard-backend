@@ -4,6 +4,14 @@ from src.domain.dtos.line.line_dtos import LineDto
 from src.domain.dtos.process.process_dtos import ProcessDto
 
 
+class LineProcessFlatDto(BaseModel):
+    line_id: int | None
+    line_name: str | None
+    line_status: int | None
+    process_id: int | None
+    process_name: str | None
+
+
 class LineProcessDto(BaseModel):
     id: int
     process: ProcessDto | None

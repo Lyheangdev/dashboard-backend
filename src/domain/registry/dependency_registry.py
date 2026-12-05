@@ -20,6 +20,7 @@ from src.infrastructure.repositories.line_process.line_process_repository import
     LineProcessRepository,
 )
 from src.infrastructure.repositories.location.location_repository import LocationRepositoy
+from src.infrastructure.repositories.output.output_repository import OutputRepository
 from src.infrastructure.repositories.permission.permission_repository import PermissionRepositoy
 from src.infrastructure.repositories.process.process_repository import ProcessRepositoy
 from src.infrastructure.repositories.project.project_repository import ProjectRepository
@@ -51,5 +52,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         LineOwnerRepository: lambda async_session: LineOwnerRepository(async_session),
         WorkOrderRepository: lambda async_session: WorkOrderRepository(async_session),
         JobOrderRepository: lambda async_session: JobOrderRepository(async_session),
+        OutputRepository: lambda async_session: OutputRepository(async_session),
         AudittingService: lambda async_session: AudittingService(async_session),
     }

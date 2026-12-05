@@ -1,0 +1,143 @@
+from datetime import date
+
+from sqlalchemy import delete, func, or_, select
+from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
+
+from src.infrastructure.models.joborder.joborder_model import JoborderModel
+from src.infrastructure.models.line_process.line_process_model import LineProcessModel
+from src.infrastructure.models.output.output_model import OutputModel
+from src.infrastructure.models.workorder.workorder_model import WorkorderModel
+
+
+class OutputRepository:
+    def __init__(self, async_session: AsyncSession):
+        self.session = async_session
+
+    # Create outputƒ
+    async def create_output(self, model: OutputModel) -> OutputModel:
+        self.session.add(model)
+        await self.session.flush()
+        await self.session.refresh(model)
+        return model
+
+    # Find all outputs
+    async def find_all_outputs(
+        self,
+        page_size: int,
+        offset: int,
+        search: str | None,
+        project_id: int | None,
+        process_id: int | None,
+        line_process_id: int | None,
+        publish_date: date | None,
+        shift: int | None,
+        workorder_id: int | None,
+        joborder_id: int | None,
+        output_yield: int | None,
+    ) -> tuple[list[OutputModel], int]:
+        # build dynamic filter
+        filters = []
+
+        if search is not None:
+            filters.append(
+                or_(
+                    OutputModel.workorder.has(WorkorderModel.code.ilike(f"%{search}%")),
+                    OutputModel.joborder.has(JoborderModel.code.ilike(f"%{search}%")),
+                )
+            )
+
+        if project_id is not None:
+            filters.append(OutputModel.project_id == project_id)
+
+        if process_id is not None:
+            filters.append(OutputModel.process_id == process_id)
+
+        if line_process_id is not None:
+            filters.append(OutputModel.line_process_id == line_process_id)
+
+        if workorder_id is not None:
+            filters.append(OutputModel.workorder_id == workorder_id)
+
+        if joborder_id is not None:
+            filters.append(OutputModel.joborder_id == joborder_id)
+
+        if shift is not None:
+            filters.append(OutputModel.shift == shift)
+
+        if output_yield is not None:
+            filters.append(OutputModel.output_yield >= output_yield)
+
+        if publish_date is not None:
+            filters.append(OutputModel.publish_date == publish_date)
+
+        # Build dynamic query
+        query_stmt = (
+            select(OutputModel)
+            .where(*filters)
+            .options(
+                selectinload(OutputModel.process),
+                selectinload(OutputModel.project),
+                selectinload(OutputModel.workorder),
+                selectinload(OutputModel.joborder),
+                selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
+                selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
+            )
+            .offset(offset=offset)
+            .limit(page_size)
+        )
+
+        # Build dynamic aggregation
+        query_aggregate_stmt = select(func.count(OutputModel.id)).where(*filters)
+
+        # Execute scripts
+        run_outputs_sql_script = await self.session.execute(query_stmt)
+        run_output_aggr_sql_script = await self.session.execute(query_aggregate_stmt)
+
+        outputs = run_outputs_sql_script.scalars().all()
+        total = run_output_aggr_sql_script.scalar() or 0
+
+        return (outputs, total)
+
+    # Find output by ID
+    async def find_output_by_id(self, output_id: int) -> OutputModel | None:
+        return await self.session.scalar(
+            select(OutputModel)
+            .options(
+                selectinload(OutputModel.process),
+                selectinload(OutputModel.project),
+                selectinload(OutputModel.workorder),
+                selectinload(OutputModel.joborder),
+                selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
+                selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
+            )
+            .where(OutputModel.id == output_id)
+        )
+
+    # Find output by name
+    async def find_output_by_combination(
+        self, process_id: int, wo_id: int, jo_id: int
+    ) -> OutputModel | None:
+        return await self.session.scalar(
+            select(OutputModel).where(
+                OutputModel.process_id == process_id,
+                OutputModel.workorder_id == wo_id,
+                OutputModel.joborder_id == jo_id,
+            )
+        )
+
+    # Find outputs by IDs
+    async def find_any_outputs_by_ids(self, output_ids: list[int]) -> list[OutputModel]:
+        return (
+            await self.session.scalars(select(OutputModel).where(OutputModel.id.in_(output_ids)))
+        ).all()
+
+    # Delete output by ID
+    async def delete_output_by_id(self, output_id: int) -> None:
+        await self.session.execute(delete(OutputModel).where(OutputModel.id == output_id))
+        await self.session.flush()
+
+    # Delete outputs by IDs
+    async def delete_any_outputs_by_ids(self, output_ids: list[int]) -> None:
+        await self.session.execute(delete(OutputModel).where(OutputModel.id.in_(output_ids)))
+        await self.session.flush()

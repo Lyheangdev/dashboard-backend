@@ -24,3 +24,4 @@ class EApiTag(Enum):
     LINE_OWNER = "LINE_OWNER"
     WORKORDER = "WORKORDER"
     JOBORDER = "JOBORDER"
+    OUTPUT = "OUTPUT"

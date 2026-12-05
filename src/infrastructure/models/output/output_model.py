@@ -73,7 +73,7 @@ class OutputModel(TimestampModel):
         nullable=True,
     )
 
-    shif: Mapped[int] = mapped_column(SmallInteger(), nullable=False, index=True)
+    shift: Mapped[int] = mapped_column(SmallInteger(), nullable=False, index=True)
 
     start_datetime: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),
@@ -105,7 +105,7 @@ class OutputModel(TimestampModel):
         server_default=text("0.00"),
     )
 
-    output_atual: Mapped[int] = mapped_column(SmallInteger(), nullable=False)
+    output_actual: Mapped[int] = mapped_column(SmallInteger(), nullable=False, index=True)
 
     output_yield: Mapped[Decimal] = mapped_column(
         Numeric(10, 2),

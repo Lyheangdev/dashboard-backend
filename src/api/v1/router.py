@@ -13,6 +13,7 @@ from src.api.v1.endpoints import (
     line_owner_endpoint,
     line_process_endpoint,
     location_endpoint,
+    output_endpoint,
     permission_endpoint,
     process_endpoint,
     project_endpoint,
@@ -45,3 +46,4 @@ router.include_router(router=line_process_endpoint.router)
 router.include_router(router=line_owner_endpoint.router)
 router.include_router(router=workorder_endpoint.router)
 router.include_router(router=joborder_endpoint.router)
+router.include_router(router=output_endpoint.router)

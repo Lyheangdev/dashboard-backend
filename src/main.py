@@ -1,8 +1,8 @@
 from contextlib import asynccontextmanager
-from datetime import datetime as dt
 from pathlib import Path
 
 from fastapi import FastAPI, Request, status
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
@@ -203,16 +203,18 @@ async def handleRequestValidationException(__: Request, exc: RequestValidationEr
     logger.error("💥 Validation error!")
     return JSONResponse(
         status_code=status.HTTP_400_BAD_REQUEST,
-        content=ApiSingletonResponse(
-            status="failed",
-            message="Validation error!",
-            error=ApiError(
-                code="ERROR VALIDATION",
-                message="Your data is validated failed!",
-                details=exc.errors(),
-            ),
-            data=None,
-        ).model_dump(),
+        content=jsonable_encoder(
+            ApiSingletonResponse(
+                status="failed",
+                message="Validation error!",
+                error=ApiError(
+                    code="ERROR VALIDATION",
+                    message="Your data is validated failed!",
+                    details=exc.errors(),
+                ),
+                data=None,
+            ).model_dump()
+        ),
     )
 
 
