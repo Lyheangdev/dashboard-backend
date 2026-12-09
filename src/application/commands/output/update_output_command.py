@@ -22,6 +22,7 @@ class UpdateOutputCommand:
     operation_ratio: Decimal | None = None
     output_yield: Decimal | None = None
     output_actual: int | None = None
+    status: int | None = None
     downtime_minutes: Decimal | None = None
     defect_qty: int | None = None
     remark: str | None = None

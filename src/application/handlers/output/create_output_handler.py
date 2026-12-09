@@ -57,6 +57,7 @@ class CreateOutputHandler:
             output_model.output_yield = command.output_yield
             output_model.output_actual = command.output_actual
             output_model.defect_qty = command.defect_qty
+            output_model.status = command.status
             output_model.downtime_minutes = command.downtime_minutes
             output_model.remark = command.remark
             output_model.start_datetime = command.start_datetime

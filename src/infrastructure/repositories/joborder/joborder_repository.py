@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from src.infrastructure.models.joborder.joborder_model import JoborderModel
 
@@ -21,24 +22,39 @@ class JobOrderRepository:
 
     # Find all job orders
     async def find_all_joborders(self, page_size: int, offset: int) -> list[JoborderModel]:
-        return (
-            await self.session.scalars(select(JoborderModel).offset(offset).limit(page_size))
-        ).all()
+        stmt = (
+            select(JoborderModel)
+            .options(selectinload(JoborderModel.workorder))
+            .offset(offset)
+            .limit(page_size)
+        )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
 
     # Find job order by ID
     async def find_joborder_by_id(self, joborder_id: int) -> JoborderModel | None:
         return await self.session.scalar(
-            select(JoborderModel).where(JoborderModel.id == joborder_id)
+            select(JoborderModel)
+            .options(selectinload(JoborderModel.workorder))
+            .where(JoborderModel.id == joborder_id)
         )
 
     # Find job order by workorder ID and code
-    async def find_joborder_by_workorder_id_and_code(
-        self, workorder_id: int, code: str
+    async def find_joborder_by_workorder_id(self, workorder_id: int) -> JoborderModel | None:
+        return await self.session.scalar(
+            select(JoborderModel).where(
+                JoborderModel.workorder_id == workorder_id,
+            )
+        )
+
+    # Find job order by workorder ID and code
+    async def find_joborder_by_workorder_id_and_qty(
+        self, workorder_id: int, qty: str
     ) -> JoborderModel | None:
         return await self.session.scalar(
             select(JoborderModel).where(
                 JoborderModel.workorder_id == workorder_id,
-                JoborderModel.code == code,
+                JoborderModel.qty == qty,
             )
         )
 

@@ -3,6 +3,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 class ProjectDto(BaseModel):
     id: int
+    customer_id: int | None = None
     name: str
     unit_per_hour: int
     note: str | None
@@ -18,7 +19,7 @@ class CreateProjectDto(BaseModel):
 class UpdateProjectDto(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    customer_id: int | None = Field(default=None, min_length=1)
+    customer_id: int | None = Field(default=None, ge=1)
     name: str | None = Field(default=None, min_length=1)
     unit_per_hour: int | None = Field(default=None, gt=0)
     note: str | None = Field(default=None, min_length=1)

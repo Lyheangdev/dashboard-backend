@@ -6,34 +6,34 @@ from src.domain.dtos.process.process_dtos import ProcessDto
 
 class LineProcessFlatDto(BaseModel):
     # line_id == line_process_id in this case
-    line_id: int | None
-    line_name: str | None
-    line_status: int | None
-    process_id: int | None
-    process_name: str | None
+    line_id: int | None = None
+    line_name: str | None = None
+    line_status: int | None = None
+    process_id: int | None = None
+    process_name: str | None = None
 
 
 class LineProcessDto(BaseModel):
     id: int
-    process: ProcessDto | None
-    line: LineDto | None
     status: int
-    remark: str | None
+    process: ProcessDto | None = None
+    line: LineDto | None = None
+    remark: str | None = None
 
 
 class CreateLineProcessDto(BaseModel):
     process_id: int = Field(gt=0)
     line_id: int = Field(gt=0)
     status: int = Field(ge=0)
-    remark: str | None = Field(default=None, min_length=1)
+    remark: str | None = None
 
 
 class UpdateLineProcessDto(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
-    process_id: int | None = Field(default=None, gt=1)
-    line_id: int | None = Field(default=None, gt=1)
-    status: int | None = Field(default=None, ge=1)
+    process_id: int | None = Field(default=None, ge=1)
+    line_id: int | None = Field(default=None, ge=1)
+    status: int | None = Field(default=None, ge=0)
     remark: str | None = Field(default=None)
 
 

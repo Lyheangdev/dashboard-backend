@@ -12,7 +12,7 @@ logger = get_logger("Config Resource")
 router = APIRouter(prefix="/admin/config", tags=[EApiTag.CONFIG])
 
 
-@router.get("/config", response_model=ApiSingletonResponse[OutputConfigDto], name="Config")
+@router.get("/output", response_model=ApiSingletonResponse[OutputConfigDto], name="Output Config")
 async def get_config(
     async_session: AlchemySessionDeps, redis: RedisClientDeps, cache_manager: CacheManagerDeps
 ):

@@ -55,7 +55,7 @@ class GetLineOwnerHandler:
                     process_id=line_owner.line_process.process.id
                     if line_owner.line_process.process is not None
                     else None,
-                    line_id=line_owner.line_process.line.id
+                    line_id=line_owner.line_process.id
                     if line_owner.line_process.line is not None
                     else None,
                     line_name=line_owner.line_process.line.name

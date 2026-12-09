@@ -38,7 +38,11 @@ class GetWorkorderHandler:
             status="success",
             message="Retrieved workorder successfully.",
             data=WorkOrderDto(
-                id=workorder.id, code=workorder.code, status=workorder.status, note=workorder.note
+                id=workorder.id,
+                project_id=workorder.project_id,
+                code=workorder.code,
+                status=workorder.status,
+                note=workorder.note,
             )
             if workorder is not None
             else None,

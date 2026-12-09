@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.application.queries.joborder.get_joborders_query import GetJobOrdersQuery
 from src.domain.dtos.joborder.joborder_dtos import JobOrderDto
 from src.domain.dtos.response_dtos import ApiCollectionResponse
+from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.domain.utils.pagination_helper import calculateOffset, calculatePaginationParmas
@@ -46,8 +47,18 @@ class GetJobOrdersHandler:
                 JobOrderDto(
                     id=m.id,
                     code=m.code,
-                    status=m.status,
+                    workorder_id=m.workorder_id,
+                    qty=m.qty,
                     note=m.note,
+                    workorder=WorkOrderDto(
+                        id=m.workorder.id,
+                        code=m.workorder.code,
+                        status=m.workorder.status,
+                        note=m.workorder.note,
+                        project_id=m.workorder.project_id,
+                    )
+                    if m.workorder is not None
+                    else None,
                 )
                 for m in (joborders or [])
             ]

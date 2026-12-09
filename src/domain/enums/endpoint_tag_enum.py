@@ -26,3 +26,4 @@ class EApiTag(Enum):
     JOBORDER = "JOBORDER"
     OUTPUT = "OUTPUT"
     CONFIG = "CONFIG"
+    STATS = "STATS"

@@ -22,6 +22,7 @@ class OutputPagination(BasePagination):
     workorder_id: int | None = Field(default=None)
     joborder_id: int | None = Field(default=None)
     output_yield: int | None = Field(default=None)
+    status: int | None = None
 
 
 class OutputDto(BaseModel):
@@ -43,8 +44,10 @@ class OutputDto(BaseModel):
     defect_qty: int | None = None
     publish_date: date | None = None
     remark: str | None = None
+    status: int | None = None
     start_datetime: datetime | None = None
     end_datetime: datetime | None = None
+    created_at: datetime | None = None
 
 
 class CreateOutputDto(BaseModel):
@@ -64,6 +67,7 @@ class CreateOutputDto(BaseModel):
     operation_ratio: Decimal
     output_yield: Decimal
     output_actual: int
+    status: int
     downtime_minutes: Decimal | None = Field(default=None)
     defect_qty: int | None = Field(default=None)
     remark: str | None = Field(default=None, min_length=1)
@@ -101,6 +105,7 @@ class UpdateOutputDto(BaseModel):
     output_actual: int | None = Field(default=None)
     downtime_minutes: Decimal | None = Field(default=None)
     defect_qty: int | None = Field(default=None)
+    status: int | None = None
     remark: str | None = Field(default=None, min_length=1)
 
     @field_validator("start_datetime", "end_datetime", mode="before")

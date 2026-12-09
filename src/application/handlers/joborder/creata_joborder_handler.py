@@ -33,21 +33,20 @@ class CreateJobOrderHandler:
 
     async def handle(self, command: CreateJobOrderCommand):
         async with self.async_session.begin():
-            joborder = await self.joborder_repo.find_joborder_by_workorder_id_and_code(
+            joborder = await self.joborder_repo.find_joborder_by_workorder_id(
                 workorder_id=command.workorder_id,
-                code=command.code,
             )
 
             if joborder is not None:
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT,
-                    detail="Job order already exists.",
+                    detail="Already exists, allow only one per workorder.",
                 )
 
             joborder_model = JoborderModel()
             joborder_model.workorder_id = command.workorder_id
             joborder_model.code = command.code
-            joborder_model.status = command.status
+            joborder_model.qty = command.qty
             joborder_model.note = command.note
             joborder_model.creator_id = self.user.id
 
@@ -69,7 +68,7 @@ class CreateJobOrderHandler:
             data=JobOrderDto(
                 id=result.id,
                 code=result.code,
-                status=result.status,
+                qty=result.qty,
                 note=result.note,
             )
             if result is not None

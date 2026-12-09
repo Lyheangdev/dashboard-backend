@@ -17,11 +17,11 @@ class LineProcessModel(TimestampModel):
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
 
     process_id: Mapped[int | None] = mapped_column(
-        ForeignKey("process.id", ondelete="SET NULL"), nullable=True, unique=True
+        ForeignKey("process.id", ondelete="SET NULL"), nullable=True
     )
 
     line_id: Mapped[int | None] = mapped_column(
-        ForeignKey("line.id", ondelete="SET NULL"), nullable=True, unique=True
+        ForeignKey("line.id", ondelete="SET NULL"), nullable=True
     )
 
     creator_id: Mapped[int | None] = mapped_column(

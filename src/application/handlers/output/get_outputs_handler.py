@@ -48,6 +48,7 @@ class GetOutputsHandler:
                 workorder_id=query.workorder_id,
                 joborder_id=query.joborder_id,
                 shift=query.shift,
+                status=query.status,
                 publish_date=query.publish_date,
                 output_yield=query.output_yield,
             )
@@ -70,6 +71,7 @@ class GetOutputsHandler:
                     else None,
                     workorder=WorkOrderDto(
                         id=o.workorder.id,
+                        project_id=o.project_id,
                         code=o.workorder.code,
                         status=o.workorder.status,
                         note=o.workorder.note,
@@ -78,8 +80,9 @@ class GetOutputsHandler:
                     else None,
                     joborder=JobOrderDto(
                         id=o.joborder.id,
+                        workorder_id=o.workorder_id,
                         code=o.joborder.code,
-                        status=o.joborder.status,
+                        qty=o.joborder.qty,
                         note=o.joborder.note,
                     )
                     if o.joborder is not None
@@ -87,6 +90,7 @@ class GetOutputsHandler:
                     project=ProjectDto(
                         id=o.project.id,
                         name=o.project.name,
+                        customer_id=None,
                         note=o.project.note,
                         unit_per_hour=o.project.unit_per_hour or 0,
                     )
@@ -117,8 +121,10 @@ class GetOutputsHandler:
                     defect_qty=o.defect_qty,
                     publish_date=o.publish_date,
                     remark=o.remark,
+                    status=o.status,
                     start_datetime=o.start_datetime,
                     end_datetime=o.end_datetime,
+                    created_at=o.created_at,
                 )
                 for o in (outputs or [])
             ]

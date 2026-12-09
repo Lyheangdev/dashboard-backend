@@ -35,6 +35,7 @@ class OutputRepository:
         workorder_id: int | None,
         joborder_id: int | None,
         output_yield: int | None,
+        status: int | None,
     ) -> tuple[list[OutputModel], int]:
         # build dynamic filter
         filters = []
@@ -68,6 +69,9 @@ class OutputRepository:
         if output_yield is not None:
             filters.append(OutputModel.output_yield >= output_yield)
 
+        if status is not None:
+            filters.append(OutputModel.status == status)
+
         if publish_date is not None:
             filters.append(OutputModel.publish_date == publish_date)
 
@@ -83,6 +87,7 @@ class OutputRepository:
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
             )
+            .order_by(OutputModel.created_at.desc())
             .offset(offset=offset)
             .limit(page_size)
         )

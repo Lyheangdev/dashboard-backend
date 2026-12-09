@@ -17,3 +17,4 @@ class GetOutputsQuery:
     workorder_id: int | None = None
     joborder_id: int | None = None
     output_yield: int | None = None
+    status: int | None = None

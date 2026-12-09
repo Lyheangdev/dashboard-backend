@@ -31,11 +31,11 @@ class JoborderModel(TimestampModel):
 
     code: Mapped[str] = mapped_column(
         String(150),
-        unique=True,
-        nullable=False,
+        index=True,
+        nullable=True,
     )
 
-    status: Mapped[int] = mapped_column(INTEGER, index=True)
+    qty: Mapped[int] = mapped_column(INTEGER, index=True)
 
     note: Mapped[str] = mapped_column(
         String(255),

@@ -52,6 +52,7 @@ class GetOutputHandler:
                 else None,
                 workorder=WorkOrderDto(
                     id=output.workorder.id,
+                    project_id=output.project_id,
                     code=output.workorder.code,
                     status=output.workorder.status,
                     note=output.workorder.note,
@@ -60,8 +61,9 @@ class GetOutputHandler:
                 else None,
                 joborder=JobOrderDto(
                     id=output.joborder.id,
+                    workorder_id=output.joborder_id,
                     code=output.joborder.code,
-                    status=output.joborder.status,
+                    qty=output.joborder.qty,
                     note=output.joborder.note,
                 )
                 if output.joborder is not None
@@ -69,6 +71,7 @@ class GetOutputHandler:
                 project=ProjectDto(
                     id=output.project.id,
                     name=output.project.name,
+                    customer_id=None,
                     note=output.project.note,
                     unit_per_hour=output.project.unit_per_hour or 0,
                 )
@@ -78,7 +81,7 @@ class GetOutputHandler:
                 defection_info_id=output.defection_info_id,
                 location_id=output.location_id,
                 line_process=LineProcessFlatDto(
-                    line_id=output.line_process.line_id,
+                    line_id=output.line_process.id,
                     process_id=output.line_process.process_id,
                     line_name=output.line_process.line.name
                     if output.line_process.line is not None
@@ -99,8 +102,10 @@ class GetOutputHandler:
                 defect_qty=output.defect_qty,
                 publish_date=output.publish_date,
                 remark=output.remark,
+                status=output.status,
                 start_datetime=output.start_datetime,
                 end_datetime=output.end_datetime,
+                created_at=output.created_at,
             )
             if output is not None
             else None,

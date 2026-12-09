@@ -11,9 +11,9 @@ from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
 
 
 class OutputConfigDto(BaseModel):
-    projects: list[ProjectDto] | None
     processes: list[ProcessDto] | None
     workorders: list[WorkOrderDto] | None
+    projects: list[ProjectDto] | None
     joborders: list[JobOrderDto] | None
     locations: list[LocationDto] | None
     line_processes: list[LineProcessFlatDto] | None

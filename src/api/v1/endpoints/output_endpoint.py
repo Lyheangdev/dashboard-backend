@@ -52,6 +52,7 @@ async def get_all_outputs(
             joborder_id=params.joborder_id,
             line_process_id=params.line_process_id,
             shift=params.shift,
+            status=params.status,
             publish_date=params.publish_date,
             output_yield=params.output_yield,
         )
@@ -97,6 +98,7 @@ async def create_output(payload: CreateOutputDto, dispatcher: DispatcherDeps):
             line_process_id=payload.line_process_id,
             shift=payload.shift,
             remark=payload.remark,
+            status=payload.status,
             operation_ratio=payload.operation_ratio,
             start_datetime=to_utc(payload.start_datetime),
             end_datetime=to_utc(payload.end_datetime),
@@ -135,6 +137,7 @@ async def update_output(
             line_process_id=payload.line_process_id,
             shift=payload.shift,
             remark=payload.remark,
+            status=payload.status,
             operation_ratio=payload.operation_ratio,
             start_datetime=to_utc(payload.start_datetime)
             if payload.start_datetime is not None

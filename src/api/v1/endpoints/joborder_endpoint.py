@@ -75,7 +75,7 @@ async def create_joborder(
     return await dispatcher.handle(
         CreateJobOrderCommand(
             workorder_id=payload.workorder_id,
-            status=payload.status,
+            qty=payload.qty,
             code=payload.code,
             note=payload.note,
         )
@@ -98,7 +98,7 @@ async def update_joborder(
         UpdateJobOrderCommand(
             joborder_id=joborder_id,
             workorder_id=payload.workorder_id,
-            status=payload.status,
+            qty=payload.qty,
             code=payload.code,
             note=payload.note,
         )

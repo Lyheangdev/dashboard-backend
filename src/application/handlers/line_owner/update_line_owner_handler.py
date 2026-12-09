@@ -46,7 +46,7 @@ class UpdateLineOwnerHandler:
             if not self.user.checkAuthorizedOwnership(user_id=line_owner_model.creator_id):
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
-                    detail="Ownership restriction, you cannot update others' records!",
+                    detail="Only the record owner can perform this action.",
                 )
 
             model_from_dto = UpdateLineOwnerDto.model_validate(command)

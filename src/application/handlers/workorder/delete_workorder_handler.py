@@ -45,7 +45,7 @@ class DeleteWorkorderHandler:
             if not self.user.checkAuthorizedOwnership(user_id=workorder_model.creator_id):
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
-                    detail="Ownership restriction, you cannot update others' records!",
+                    detail="Only the record owner can perform this action.",
                 )
 
             await self.workorder_repo.delete_workorder_by_id(workorder_id=command.workorder_id)

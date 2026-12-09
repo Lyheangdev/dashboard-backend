@@ -43,7 +43,7 @@ class DeleteOutputHandler:
             if not self.user.checkAuthorizedOwnership(user_id=output_model.creator_id):
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
-                    detail="Ownership restriction, you cannot update others' records!",
+                    detail="Only the record owner can perform this action.",
                 )
 
             await self.output_repo.delete_output_by_id(output_id=command.output_id)

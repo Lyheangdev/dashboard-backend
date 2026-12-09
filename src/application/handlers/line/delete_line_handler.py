@@ -43,7 +43,7 @@ class DeleteLineHandler:
             if not self.user.checkAuthorizedOwnership(user_id=line_model.creator_id):
                 raise HTTPException(
                     status_code=status.HTTP_403_FORBIDDEN,
-                    detail="Ownership restriction, you cannot update others' records!",
+                    detail="Only the record owner can perform this action.",
                 )
 
             await self.line_repo.delete_line_by_id(line_id=command.line_id)

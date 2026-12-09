@@ -37,6 +37,7 @@ class GetProjectHandler:
             message="Retrieved project successfully.",
             data=ProjectDto(
                 id=project.id,
+                customer_id=project.customer_id,
                 name=project.name,
                 unit_per_hour=project.unit_per_hour,
                 note=project.note,

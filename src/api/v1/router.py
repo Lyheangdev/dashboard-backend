@@ -20,6 +20,7 @@ from src.api.v1.endpoints import (
     project_endpoint,
     realtime_endpoint,
     role_endpoint,
+    stats_endpoint,
     system_access_endpoint,
     user_endpoint,
     view_endpoint,
@@ -49,3 +50,4 @@ router.include_router(router=workorder_endpoint.router)
 router.include_router(router=joborder_endpoint.router)
 router.include_router(router=output_endpoint.router)
 router.include_router(router=config_endpoint.router)
+router.include_router(router=stats_endpoint.router)

@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from src.infrastructure.models.workorder.workorder_model import WorkorderModel
 
@@ -17,7 +18,9 @@ class WorkOrderRepository:
 
     # Find all work orders
     async def find_all(self) -> list[WorkorderModel]:
-        return (await self.session.scalars(select(WorkorderModel))).all()
+        stmt = select(WorkorderModel)
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
 
     # Find all work orders
     async def find_all_workorders(self, page_size: int, offset: int) -> list[WorkorderModel]:

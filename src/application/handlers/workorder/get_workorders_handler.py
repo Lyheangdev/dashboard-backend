@@ -43,7 +43,9 @@ class GetWorkordersHandler:
             status="success",
             message="Retrieved workorders successfully.",
             data=[
-                WorkOrderDto(id=w.id, code=w.code, status=w.status, note=w.note)
+                WorkOrderDto(
+                    id=w.id, project_id=w.project_id, code=w.code, status=w.status, note=w.note
+                )
                 for w in (workorders or [])
             ]
             if len(workorders) > 0

@@ -81,6 +81,8 @@ class OutputModel(TimestampModel):
         index=True,
     )
 
+    status: Mapped[int | None] = mapped_column(SmallInteger(), nullable=True, index=True)
+
     end_datetime: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, index=True
     )

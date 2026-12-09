@@ -36,17 +36,23 @@ class ConfigService:
 
     async def getOutputConfigs(self):
         async with self.async_session.begin():
-            projects = await ProjectRepository(async_session=self.async_session).find_all()
             processes = await ProcessRepositoy(async_session=self.async_session).find_all()
             line_processes = await LineProcessRepository(
                 async_session=self.async_session
             ).find_all()
+
             workorders = await WorkOrderRepository(async_session=self.async_session).find_all()
-            joborders = await JobOrderRepository(async_session=self.async_session).find_all()
+
+            projects = await ProjectRepository(async_session=self.async_session).find_all()
+
             locations = await LocationRepositoy(asyn_session=self.async_session).find_all()
+
+            joborders = await JobOrderRepository(async_session=self.async_session).find_all()
+
             downtime_infos = await DowntimeInfoRepositoy(
                 asyn_session=self.async_session
             ).find_all()
+
             defection_infos = await DefectionInfoRepositoy(
                 asyn_session=self.async_session
             ).find_all()
@@ -55,14 +61,6 @@ class ConfigService:
             status="success",
             message="Retrieved output configs successfully.",
             data=OutputConfigDto(
-                projects=[
-                    ProjectDto(
-                        id=p.id, name=p.name, note=p.note, unit_per_hour=p.unit_per_hour or 0
-                    )
-                    for p in projects
-                ]
-                if len(projects) > 0
-                else [],
                 processes=[ProcessDto(id=p.id, process=p.process, note=p.note) for p in processes]
                 if len(processes) > 0
                 else [],
@@ -78,18 +76,41 @@ class ConfigService:
                 ]
                 if len(line_processes) > 0
                 else [],
+                projects=[
+                    ProjectDto(
+                        id=p.id,
+                        name=p.name,
+                        note=p.note,
+                        unit_per_hour=p.unit_per_hour or 0,
+                    )
+                    for p in projects
+                ]
+                if len(projects) > 0
+                else None,
                 workorders=[
-                    WorkOrderDto(id=w.id, code=w.code, status=w.status, note=w.note)
+                    WorkOrderDto(
+                        id=w.id,
+                        project_id=w.project_id,
+                        code=w.code,
+                        status=w.status,
+                        note=w.note,
+                    )
                     for w in workorders
                 ]
                 if len(workorders) > 0
                 else [],
                 joborders=[
-                    JobOrderDto(id=j.id, code=j.code, status=j.status, note=j.note)
+                    JobOrderDto(
+                        id=j.id,
+                        code=j.code,
+                        qty=j.qty,
+                        note=j.note,
+                        workorder_id=j.workorder_id,
+                    )
                     for j in joborders
                 ]
                 if len(joborders) > 0
-                else [],
+                else None,
                 locations=[
                     LocationDto(id=loc.id, location=loc.location, remark=loc.remark)
                     for loc in locations

@@ -41,7 +41,13 @@ class GetProjectsHandler:
             status="success",
             message="Retrieve projects successfully.",
             data=[
-                ProjectDto(id=p.id, name=p.name, unit_per_hour=p.unit_per_hour, note=p.note)
+                ProjectDto(
+                    id=p.id,
+                    customer_id=p.customer_id,
+                    name=p.name,
+                    unit_per_hour=p.unit_per_hour,
+                    note=p.note,
+                )
                 for p in (projects or [])
             ]
             if len(projects) > 0

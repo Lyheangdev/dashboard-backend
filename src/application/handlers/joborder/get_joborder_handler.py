@@ -4,6 +4,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.application.queries.joborder.get_joborder_query import GetJobOrderQuery
 from src.domain.dtos.joborder.joborder_dtos import JobOrderDto
 from src.domain.dtos.response_dtos import ApiSingletonResponse
+from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
@@ -38,8 +39,18 @@ class GetJobOrderHandler:
             data=JobOrderDto(
                 id=joborder.id,
                 code=joborder.code,
-                status=joborder.status,
+                workorder_id=joborder.workorder_id,
+                qty=joborder.qty,
                 note=joborder.note,
+                workorder=WorkOrderDto(
+                    id=joborder.workorder.id,
+                    code=joborder.workorder.code,
+                    status=joborder.workorder.status,
+                    note=joborder.workorder.note,
+                    project_id=joborder.workorder.project_id,
+                )
+                if joborder is not None
+                else None,
             )
             if joborder is not None
             else None,

@@ -19,6 +19,7 @@ class CreateOutputCommand:
     operation_ratio: Decimal
     output_yield: Decimal
     output_actual: int
+    status: int
     downtime_info_id: int | None = None
     defection_info_id: int | None = None
     downtime_minutes: Decimal | None = None
