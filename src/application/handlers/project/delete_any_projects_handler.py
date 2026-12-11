@@ -7,6 +7,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.project.project_repository import ProjectRepository
@@ -21,6 +22,7 @@ class DeleteAnyProjectsHandler:
         audittig_service: AudittingService,
         user: UserEntity,
         project_repo: ProjectRepository,
+        system_cache: SystemCacheService,
     ):
         self.async_session = async_session
         self.user = user
@@ -28,6 +30,7 @@ class DeleteAnyProjectsHandler:
         self.audittig_service = audittig_service
         self.cache_manager = cache_manager
         self.project_repo = project_repo
+        self.system_cache = system_cache
 
     async def handle(self, command: DeleteAnyProjectsCommand):
         async with self.async_session.begin():
@@ -64,6 +67,8 @@ class DeleteAnyProjectsHandler:
 
         # log
         setActorContext(user_id=self.user.id)
+
+        await self.system_cache.clear_stats_cache()
 
         return ApiSingletonResponse(
             status="success",

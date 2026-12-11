@@ -7,6 +7,9 @@ init:
 dev:
 	uv run fastapi dev
 
+prod: 
+	uv run uvicorn src.main:app --host 0.0.0.0 --port 9000
+
 sync:
 	uv sync 
 

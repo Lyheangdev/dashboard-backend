@@ -21,9 +21,8 @@ class StatsService:
         self.cache_manager = cache_manager
         self.redis = redis
 
-    async def get_general_stats_total(self) -> int:
+    async def query_general_stats(self) -> GeneralStatsTotalDto:
         cache_key = CacheKey.get_general_stats_cache_key()
-
         cached_data = await self.cache_manager.obtain_cache(
             key=cache_key, parse_schema=GeneralStatsTotalDto
         )
@@ -61,28 +60,27 @@ class StatsService:
                     .label(name="joborders"),
                 )
 
-            run_script = await self.async_session.execute(stmt)
-            counter = run_script.one()
+                run_script = await self.async_session.execute(stmt)
+                counter = run_script.one()
+                sql_mapper = dict(counter._mapping)
+                cached_data = GeneralStatsTotalDto(
+                    total_joborders=sql_mapper.get("joborders", 0),
+                    total_line_owners=sql_mapper.get("line_owners", 0),
+                    total_lines=sql_mapper.get("lines", 0),
+                    total_processes=sql_mapper.get("processes", 0),
+                    total_projects=sql_mapper.get("projects", 0),
+                    total_workorders=sql_mapper.get("workorders", 0),
+                    total_customers=sql_mapper.get("customers", 0),
+                )
 
-            sql_mapper = dict(counter._mapping)
+        await self.cache_manager.save_into_cache(key=cache_key, payload=cached_data)
+        return cached_data
 
-            data = GeneralStatsTotalDto(
-                total_joborders=sql_mapper.get("joborders", 0),
-                total_line_owners=sql_mapper.get("line_owners", 0),
-                total_lines=sql_mapper.get("lines", 0),
-                total_processes=sql_mapper.get("processes", 0),
-                total_projects=sql_mapper.get("projects", 0),
-                total_workorders=sql_mapper.get("workorders", 0),
-                total_customers=sql_mapper.get("cusomters", 0),
-            )
-
-            await self.cache_manager.save_into_cache(key=cache_key, payload=data)
-
-        else:
-            data = cached_data
+    async def get_general_stats_total(self):
+        response = await self.query_general_stats()
 
         return ApiSingletonResponse(
             status="success",
             message="Retrieved total stats successfully.",
-            data=data,
+            data=response,
         )

@@ -2,6 +2,7 @@ from fastapi import HTTPException, Request, status
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
 
+from src.infrastructure.config.settings import settings
 from src.infrastructure.logging.config import get_logger
 
 """
@@ -12,19 +13,13 @@ logger = get_logger(__name__)
 
 
 class RedisConnector:
-    HOST = "localhost"
-    PORT = 6379
-    PASSWORD = "sviaec_dashboard"
-    DECODE_RESPONSE = True
-
     def __init__(self):
         # Check whether redis client hasn't initialize
-
         self.redis_client = Redis(
-            host=self.HOST,
-            port=self.PORT,
-            password=self.PASSWORD,
-            decode_responses=self.DECODE_RESPONSE,
+            host=settings.REDIS_HOST,
+            port=settings.REDIS_PORT,
+            password=settings.REDIS_PASSWORD,
+            decode_responses=settings.REDIS_DECODE_RESPONSE,
         )
 
         logger.info("✅ Redis start successfully.")

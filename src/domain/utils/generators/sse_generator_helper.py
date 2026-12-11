@@ -6,7 +6,14 @@ from redis.asyncio import Redis
 
 from src.domain.enums.pub_sub_key_enum import BasePubSubWildcardKey
 
-WILDCARD_SUBSCRIBE_KEYS = [BasePubSubWildcardKey.USER, BasePubSubWildcardKey.LINE]
+WILDCARD_SUBSCRIBE_KEYS = [
+    BasePubSubWildcardKey.USER,
+    BasePubSubWildcardKey.LINE,
+    BasePubSubWildcardKey.STATS,
+    BasePubSubWildcardKey.OUTPUT,
+    BasePubSubWildcardKey.SUMMARY,
+    BasePubSubWildcardKey.SYSTEM,
+]
 
 
 async def sseGenerator(*, request: Request, redis_client: Redis):
@@ -25,6 +32,7 @@ async def sseGenerator(*, request: Request, redis_client: Redis):
         print(f"[SSE connected: {agent} - {host}:{port}]")
 
         last_ping = time.monotonic()
+
         while True:
             # Check request connection
             if await request.is_disconnected():
@@ -39,6 +47,7 @@ async def sseGenerator(*, request: Request, redis_client: Redis):
                     data = data.decode("utf-8")
 
                 channel = message.get("channel")
+
                 if isinstance(channel, bytes):
                     channel = channel.decode("utf-8")
 

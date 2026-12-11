@@ -7,14 +7,16 @@ from src.domain.entities.user_entity import UserEntity
 from src.domain.registry.command_query_registry import RegisterApplicationCQType
 from src.domain.registry.dependency_registry import RegisterApplicationDependenciesType
 from src.domain.registry.dependency_sentimen_type import AsyncSession, DependencySpec
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 
 # Add global dependency here, please not, it must be singleton
-global_singleton_instances = {
+global_register_instances = {
     AsyncSession: AsyncSession,
     CacheManager: CacheManager,
     UserEntity: UserEntity,
     Redis: Redis,
+    SystemCacheService: SystemCacheService,
 }
 
 type DependencyPlanType = dict[type, tuple[DependencySpec]]
@@ -51,7 +53,7 @@ def load_ioc_container(
                     continue
                 raise TypeError(f"Missing annotation: {handler_cls.__name__}.{name}")
 
-            if deps_type in global_singleton_instances:
+            if deps_type in global_register_instances:
                 deps_factory = None
 
             else:

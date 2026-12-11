@@ -9,3 +9,11 @@ class CacheKey:
     @staticmethod
     def get_general_stats_cache_key() -> str:
         return "GENERAL_STATS"
+
+    @staticmethod
+    def get_config_output_key() -> str:
+        return "CONFIG_OUTPUT"
+
+    @staticmethod
+    def get_config_summary_yields_key() -> str:
+        return "CONFIG_SUMMARY_YIELDS"

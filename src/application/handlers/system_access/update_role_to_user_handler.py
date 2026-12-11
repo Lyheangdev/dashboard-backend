@@ -1,5 +1,3 @@
-import json
-
 from fastapi import HTTPException, status
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,13 +5,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.application.commands.system_access.update_role_to_user_command import (
     UpdateRoleToUserCommand,
 )
+from src.domain.dtos.pub_sub_dtos import SSEEventBroker
 from src.domain.dtos.response_dtos import ApiSingletonResponse
+from src.domain.dtos.user.user_dtos import BaseUserDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.api_entities.api_auditing_status_entity_enum import EAuditingStatus
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.enums.pub_sub_key_enum import PubSubKey
 from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
+from src.domain.utils.publish_helper import publish_event
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.auditing.auditing_model import AuditingModel
 from src.infrastructure.repositories.auditting.auditting_repository import AudittingRepositoy
@@ -65,18 +66,22 @@ class UpdateRoleToUserHandler:
                     status_code=status.HTTP_404_NOT_FOUND, detail="Role is not found!"
                 )
 
-            data = {
-                "type": PubSubKey.USER_UPDATE_ROLE,
-                "message": {
-                    "code": user.code,
-                    "email": user.email,
-                    "message": """
-                        You role has been updated.
-                    """,
-                },
-            }
+            # --- Publish to redis and send to frontend through SSE event
+            await publish_event(
+                channel=PubSubKey.USER_UPDATE_ROLE,
+                redis=self.redis,
+                schema=SSEEventBroker(
+                    event=PubSubKey.USER_DELETE_ROLE,
+                    message=BaseUserDto(
+                        first_name=user.first_name,
+                        last_name=user.last_name,
+                        email=user.email,
+                        code=user.code,
+                        bio=user.bio,
+                    ),
+                ),
+            )
 
-            await self.redis.publish(PubSubKey.USER_UPDATE_ROLE, message=json.dumps(data))
             await self.cache_manager.wipe_out_cache(
                 key=CacheKey.get_user_info_cache_key(email=user.email)
             )

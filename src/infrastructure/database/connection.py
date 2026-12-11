@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.orm import DeclarativeBase
 
+from src.infrastructure.config.settings import settings
 from src.infrastructure.logging.config import get_logger
 
 logger = get_logger(__name__)
@@ -16,15 +17,7 @@ class BaseModel(DeclarativeBase):
 
 
 class PostGresConnector:
-    HOST = "localhost"
-    PORT = 5432
-    USERNAME = "minghua"
-    PASSWORD = "progres_test"
-    INITIAL_DATABASE = "production_system"
-
-    CONNECTION_STRING = (
-        f"postgresql+asyncpg://{USERNAME}:{PASSWORD}@{HOST}:{PORT}/{INITIAL_DATABASE}"
-    )
+    CONNECTION_STRING = f"postgresql+asyncpg://{settings.POSTGRES_USERNAME}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DATABASE}"
 
     def __init__(self):
 

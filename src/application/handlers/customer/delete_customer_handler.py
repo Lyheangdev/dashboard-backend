@@ -7,6 +7,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.customer.customer_repository import CustomerRepositoy
@@ -21,6 +22,7 @@ class DeleteCustomerHandler:
         auditting_service: AudittingService,
         user: UserEntity,
         customer_repo: CustomerRepositoy,
+        system_cache: SystemCacheService
     ):
         self.async_session = async_session
         self.user = user
@@ -28,6 +30,7 @@ class DeleteCustomerHandler:
         self.auditting_service = auditting_service
         self.cache_manager = cache_manager
         self.customer_repo = customer_repo
+        self.system_cache = system_cache
 
     async def handle(self, command: DeleteCustomerCommand):
         async with self.async_session.begin():
@@ -57,6 +60,7 @@ class DeleteCustomerHandler:
 
         # log
         setActorContext(user_id=self.user.id)
+        await self.system_cache.clear_stats_cache()
 
         return ApiSingletonResponse(
             status="success", message="Delete customer successfully.", data=None

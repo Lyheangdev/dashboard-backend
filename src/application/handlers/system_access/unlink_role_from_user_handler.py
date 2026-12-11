@@ -1,5 +1,3 @@
-import json
-
 from fastapi import HTTPException, status
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -7,13 +5,16 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.application.commands.system_access.unlink_role_from_user_command import (
     UnlinkRoleFromUserCommand,
 )
+from src.domain.dtos.pub_sub_dtos import SSEEventBroker
 from src.domain.dtos.response_dtos import ApiSingletonResponse
+from src.domain.dtos.user.user_dtos import BaseUserDto
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.api_entities.api_auditing_status_entity_enum import EAuditingStatus
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.enums.pub_sub_key_enum import PubSubKey
 from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
+from src.domain.utils.publish_helper import publish_event
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.auditing.auditing_model import AuditingModel
 from src.infrastructure.repositories.auditting.auditting_repository import AudittingRepositoy
@@ -59,25 +60,27 @@ class UnlinkRoleFromUserHandler:
             auditting_model.status = EAuditingStatus.SUCCESS.value
             await self.auditting_repo.create_auditing(auditting_model)
 
-        data = {
-            "type": PubSubKey.USER_DELETE_ROLE,
-            "message": {
-                "code": user.code,
-                "email": user.email,
-                "message": """
-                You can not access the system for further request since someone removed
-                your role from system.
-                """,
-            },
-        }
-
-        await self.redis.publish(PubSubKey.USER_DELETE_ROLE, message=json.dumps(data))
+        # --- Publish to redis and send to frontend through SSE event
+        await publish_event(
+            channel=PubSubKey.USER_DELETE_ROLE,
+            redis=self.redis,
+            schema=SSEEventBroker(
+                event=PubSubKey.USER_DELETE_ROLE,
+                message=BaseUserDto(
+                    first_name=user.first_name,
+                    last_name=user.last_name,
+                    email=user.email,
+                    code=user.code,
+                    bio=user.bio,
+                ),
+            ),
+        )
 
         await self.cache_manager.wipe_out_cache(
             key=CacheKey.get_user_info_cache_key(email=user.email)
         )
 
-        # log
+        # --- log
         setActorContext(user_id=self.user.id)
 
         return ApiSingletonResponse(

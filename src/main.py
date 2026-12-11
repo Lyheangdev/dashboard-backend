@@ -25,6 +25,7 @@ from src.domain.utils.cache.redis_helper import CacheManager
 
 # @! CORE SERVICES
 from src.infrastructure.cache.connection import RedisConnector
+from src.infrastructure.config.settings import settings
 from src.infrastructure.database.connection import PostGresConnector
 from src.infrastructure.logging.config import get_logger, setup_logging, shut_down_logging
 
@@ -53,6 +54,7 @@ from src.infrastructure.models.role.role_model import RoleModel
 from src.infrastructure.models.user.user_model import UserModel
 from src.infrastructure.models.view.view_model import ViewModel
 from src.infrastructure.models.workorder.workorder_model import WorkorderModel
+from src.infrastructure.schedules.schedule import start_scheduler, stop_scheduler
 
 SERVE_PATH = Path(__file__).resolve().parent.parent / "assets"
 SERVE_PATH.mkdir(parents=True, exist_ok=True)
@@ -63,7 +65,9 @@ logger = get_logger("Main")
 @asynccontextmanager
 async def preConfiguration(app: FastAPI):
     # *-- initialize log
-    setup_logging(mode="development")
+    mode = "development" if settings.MODE == "development" else "production"
+    setup_logging(mode=mode)
+
     # *-- initialize database
     alchemy_instance = PostGresConnector()
     await alchemy_instance.initilizeConnection()
@@ -89,6 +93,9 @@ async def preConfiguration(app: FastAPI):
     app.state.dependencies_registry = dependencies_registry
     app.state.ioc_container_plan = ioc_container_plan
 
+    # --- Register scheduler
+    start_scheduler(redis=redis_instance.redis_client)
+
     logger.info(msg="🏁 Production Dashboard System Up and Running.")
 
     yield
@@ -96,6 +103,8 @@ async def preConfiguration(app: FastAPI):
     #! REALEASE RESOURCE & CLEAN UP
     await alchemy_instance.releaseAlchemyInstance()
     await redis_instance.releaseRedisClient()
+    stop_scheduler()
+
     logger.info("🔚 Application Stop.")
     shut_down_logging()
 
@@ -251,10 +260,7 @@ async def handleHttpException(__: Request, exc: StarletteException):
 
 
 #! CORS CONFIGURATION
-allowed_origins = [
-    "http://localhost:3000",
-    "http://127.0.0.1:3000",
-]
+allowed_origins = settings.ALLOW_ORIGINS
 
 app.add_middleware(
     CORSMiddleware,

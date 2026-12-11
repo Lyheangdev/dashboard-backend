@@ -35,4 +35,5 @@ def get_cache_manager(request: Request, redis_client: RedisClientDeps):
     cache_manager.supplyRedis(redis_client)
     return cache_manager
 
+
 CacheManagerDeps = Annotated[CacheManager, Depends(get_cache_manager)]

@@ -8,6 +8,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.line_owner.line_owner_model import LineOwnerModel
@@ -23,6 +24,7 @@ class CreateLineOwnerHandler:
         user: UserEntity,
         auditting_service: AudittingService,
         line_owner_repo: LineOwnerRepository,
+        system_cache: SystemCacheService,
     ):
         self.async_session = async_session
         self.user = user
@@ -30,6 +32,7 @@ class CreateLineOwnerHandler:
         self.auditting_service = auditting_service
         self.cache_manager = cache_manager
         self.line_owner_repo = line_owner_repo
+        self.system_cache = system_cache
 
     async def handle(self, command: CreateLineOwnerCommand):
         async with self.async_session.begin():
@@ -60,6 +63,7 @@ class CreateLineOwnerHandler:
 
         # log
         setActorContext(user_id=self.user.id)
+        await self.system_cache.clear_stats_cache()
 
         return ApiSingletonResponse(
             status="success",

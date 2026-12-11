@@ -9,11 +9,13 @@ authors = [
 requires-python = ">=3.13"
 dependencies = [
     "alembic>=1.20.0",
+    "apscheduler>=3.10,<4",
     "asyncpg>=0.31.0",
     "fastapi[standard]>=0.142.2",
     "httpx>=0.28.1",
     "psycopg2-binary>=2.9.13",
     "pwdlib[argon2]>=0.3.1",
+    "pydantic-settings>=2.15.0",
     "pyjwt>=2.15.1",
     "python-multipart>=0.0.32",
     "redis>=8.1.0",

@@ -24,6 +24,7 @@ class BaseUserDto(BaseModel):
     last_name: str | None = None
     email: str | None = None
     bio: str | None = None
+    code: str | None = None
 
 
 class UserDto(BaseUserDto):
@@ -32,7 +33,6 @@ class UserDto(BaseUserDto):
     role: RoleDto | None = None
     views: list[ViewDto] = Field(default_factory=list)
     asset_identifier: str | None = None
-    code: str | None = None
     status: int | None = None
     isBanned: bool = False
     created_at: datetime | None = None

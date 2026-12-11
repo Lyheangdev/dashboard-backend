@@ -8,6 +8,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.process.process_model import ProcessModel
@@ -23,6 +24,7 @@ class CreateProcessHandler:
         user: UserEntity,
         auditting_service: AudittingService,
         process_repo: ProcessRepositoy,
+        system_cache: SystemCacheService,
     ):
         self.async_session = async_session
         self.user = user
@@ -30,6 +32,7 @@ class CreateProcessHandler:
         self.auditting_service = auditting_service
         self.cache_manager = cache_manager
         self.process_repo = process_repo
+        self.system_cache = system_cache
 
     async def handle(self, command: CreateProcessCommand):
         async with self.async_session.begin():
@@ -39,7 +42,7 @@ class CreateProcessHandler:
                 raise HTTPException(
                     status_code=status.HTTP_409_CONFLICT, detail="Process is already existed."
                 )
-            
+
             process_model = ProcessModel()
             process_model.process = command.process
             process_model.note = command.note
@@ -56,6 +59,7 @@ class CreateProcessHandler:
 
         # log
         setActorContext(user_id=self.user.id)
+        await self.system_cache.clear_stats_cache()
 
         return ApiSingletonResponse(
             status="success",

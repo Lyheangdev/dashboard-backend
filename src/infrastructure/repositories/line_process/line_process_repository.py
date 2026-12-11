@@ -17,6 +17,19 @@ class LineProcessRepository:
         await self.session.refresh(model)
         return model
 
+    # Find line process by process id
+    async def find_line_process_by_process_id(self, process_id: int):
+        stmt = (
+            select(LineProcessModel)
+            .where(LineProcessModel.process_id == process_id)
+            .options(
+                selectinload(LineProcessModel.process),
+                selectinload(LineProcessModel.line),
+            )
+        )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
+
     # Find all line processes
     async def find_all(self) -> list[LineProcessModel]:
         return (

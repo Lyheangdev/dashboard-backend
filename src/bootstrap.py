@@ -306,6 +306,23 @@ async def executeAddRole():
             EPermission.ACCOUNT_UPDATE.value,
             EPermission.ACCOUNT_READ.value,
             EPermission.ACCOUNT_DELETE.value,
+            # add new
+            EPermission.LINE_PROCESS_READ.value,
+            EPermission.LINE_PROCESS_UPDATE.value,
+            EPermission.LINE_PROCESS_DELETE.value,
+            EPermission.LINE_PROCESS_WRITE.value,
+            EPermission.DEFECTION_INFO_DELETE.value,
+            EPermission.DEFECTION_INFO_READ.value,
+            EPermission.DEFECTION_INFO_UPDATE.value,
+            EPermission.DEFECTION_INFO_WRITE.value,
+            EPermission.DOWNTIME_INFO_DELETE.value,
+            EPermission.DOWNTIME_INFO_READ.value,
+            EPermission.DOWNTIME_INFO_UPDATE.value,
+            EPermission.DOWNTIME_INFO_WRITE.value,
+            EPermission.LOCATION_DELETE.value,
+            EPermission.LOCATION_READ.value,
+            EPermission.LOCATION_UPDATE.value,
+            EPermission.LOCATION_WRITE.value,
         ]
 
         admin_permissions = [
@@ -364,6 +381,23 @@ async def executeAddRole():
             EPermission.ACCOUNT_UPDATE.value,
             EPermission.ACCOUNT_READ.value,
             EPermission.ACCOUNT_DELETE.value,
+            # add new
+            EPermission.LINE_PROCESS_READ.value,
+            EPermission.LINE_PROCESS_UPDATE.value,
+            EPermission.LINE_PROCESS_DELETE.value,
+            EPermission.LINE_PROCESS_WRITE.value,
+            EPermission.DEFECTION_INFO_DELETE.value,
+            EPermission.DEFECTION_INFO_READ.value,
+            EPermission.DEFECTION_INFO_UPDATE.value,
+            EPermission.DEFECTION_INFO_WRITE.value,
+            EPermission.DOWNTIME_INFO_DELETE.value,
+            EPermission.DOWNTIME_INFO_READ.value,
+            EPermission.DOWNTIME_INFO_UPDATE.value,
+            EPermission.DOWNTIME_INFO_WRITE.value,
+            EPermission.LOCATION_DELETE.value,
+            EPermission.LOCATION_READ.value,
+            EPermission.LOCATION_UPDATE.value,
+            EPermission.LOCATION_WRITE.value,
         ]
 
         editor_permissions = [

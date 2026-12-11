@@ -9,6 +9,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.line_process.line_process_repository import (
@@ -25,6 +26,7 @@ class DeleteAnyLineProcessesProcessHandler:
         auditting_service: AudittingService,
         user: UserEntity,
         line_process_repo: LineProcessRepository,
+        system_cache: SystemCacheService,
     ):
         self.async_session = async_session
         self.user = user
@@ -32,6 +34,7 @@ class DeleteAnyLineProcessesProcessHandler:
         self.auditting_service = auditting_service
         self.cache_manager = cache_manager
         self.line_process_repo = line_process_repo
+        self.system_cache = system_cache
 
     async def handle(self, command: DeleteAnyLineProcessesCommand):
         async with self.async_session.begin():
@@ -72,6 +75,8 @@ class DeleteAnyLineProcessesProcessHandler:
 
         # Log actor context
         setActorContext(user_id=self.user.id)
+
+        await self.system_cache.clear_stats_cache()
 
         return ApiSingletonResponse(
             status="success",

@@ -1,12 +1,13 @@
 from datetime import date
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import and_, delete, func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.line_process.line_process_model import LineProcessModel
 from src.infrastructure.models.output.output_model import OutputModel
+from src.infrastructure.models.process.process_model import ProcessModel
 from src.infrastructure.models.workorder.workorder_model import WorkorderModel
 
 
@@ -14,12 +15,69 @@ class OutputRepository:
     def __init__(self, async_session: AsyncSession):
         self.session = async_session
 
-    # Create outputƒ
+    # Summary yield for all processes from outputs
+    async def summary_yeilds(self):
+        shifts = (
+            select(literal(1).label("shift"))
+            .union_all(select(literal(2).label("shift")))
+            .subquery()
+        )
+
+        stmt = (
+            select(
+                ProcessModel.id.label("process_id"),
+                ProcessModel.process.label("process_name"),
+                shifts.c.shift.label("shift"),
+                func.coalesce(func.avg(OutputModel.output_yield), 0).label("overall_yield"),
+            )
+            .select_from(ProcessModel)
+            .join(shifts, literal(True))
+            .outerjoin(
+                OutputModel,
+                and_(
+                    OutputModel.process_id == ProcessModel.id,
+                    OutputModel.shift == shifts.c.shift,
+                    OutputModel.publish_date == date.today(),
+                ),
+            )
+            .group_by(ProcessModel.id, ProcessModel.process, shifts.c.shift)
+            .order_by(ProcessModel.id, shifts.c.shift)
+        )
+
+        run_script = await self.session.execute(stmt)
+        return run_script.all()
+
+    # Create output
     async def create_output(self, model: OutputModel) -> OutputModel:
         self.session.add(model)
         await self.session.flush()
         await self.session.refresh(model)
         return model
+
+    # Find output by process lines
+    async def find_latest_outputs_by_process_lines(
+        self, line_process_ids: list[int], today: date
+    ):
+        stmt = (
+            select(OutputModel)
+            .distinct(OutputModel.line_process_id)
+            .where(
+                OutputModel.line_process_id.in_(line_process_ids),
+                OutputModel.publish_date == today,
+            )
+            .options(
+                selectinload(OutputModel.process),
+                selectinload(OutputModel.project),
+                selectinload(OutputModel.workorder),
+                selectinload(OutputModel.joborder),
+                selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
+                selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
+            )
+            .order_by(OutputModel.line_process_id, OutputModel.created_at.desc())
+        )
+
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
 
     # Find all outputs
     async def find_all_outputs(
@@ -120,14 +178,11 @@ class OutputRepository:
         )
 
     # Find output by name
-    async def find_output_by_combination(
-        self, process_id: int, wo_id: int, jo_id: int
-    ) -> OutputModel | None:
+    async def find_output_by_combination(self, process_id: int, wo_id: int) -> OutputModel | None:
         return await self.session.scalar(
             select(OutputModel).where(
                 OutputModel.process_id == process_id,
                 OutputModel.workorder_id == wo_id,
-                OutputModel.joborder_id == jo_id,
             )
         )
 
