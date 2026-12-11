@@ -1,0 +1,478 @@
+2026-12-11 15:20:42,887 | INFO | [ src.infrastructure.database.connection ] - ✅ SQLALCHYMY Start initializing.
+2026-12-11 15:20:42,938 | INFO | [ sqlalchemy.engine.Engine ] - select pg_catalog.version()
+2026-12-11 15:20:42,938 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:20:42,940 | INFO | [ sqlalchemy.engine.Engine ] - select current_schema()
+2026-12-11 15:20:42,940 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:20:42,942 | INFO | [ sqlalchemy.engine.Engine ] - show standard_conforming_strings
+2026-12-11 15:20:42,942 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:20:42,943 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:20:42,943 | INFO | [ sqlalchemy.engine.Engine ] - SELECT 1
+2026-12-11 15:20:42,943 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00005s] ()
+2026-12-11 15:20:42,944 | INFO | [ sqlalchemy.engine.Engine ] - ROLLBACK
+2026-12-11 15:20:42,945 | INFO | [ src.infrastructure.database.connection ] - ✅ Test postgres connection get successfully.
+2026-12-11 15:20:42,946 | INFO | [ src.infrastructure.cache.connection ] - ✅ Redis start successfully.
+2026-12-11 15:20:42,948 | INFO | [ src.infrastructure.cache.connection ] - ✅ Redis connection is healthy.
+2026-12-11 15:20:42,951 | INFO | [ apscheduler.scheduler ] - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-11 15:20:42,951 | INFO | [ apscheduler.scheduler ] - Added job "refresh_system" to job store "default"
+2026-12-11 15:20:42,951 | INFO | [ apscheduler.scheduler ] - Scheduler started
+2026-12-11 15:20:42,951 | INFO | [ Main ] - 🏁 Production Dashboard System Up and Running.
+2026-12-11 15:21:14,498 | INFO | [ src.infrastructure.database.connection ] - 🔚 SQLALCHYMY Released.
+2026-12-11 15:21:14,498 | INFO | [ src.infrastructure.cache.connection ] - 🔚 Redis released.
+2026-12-11 15:21:14,498 | INFO | [ Main ] - 🔚 Application Stop.
+2026-12-11 15:21:19,335 | INFO | [ src.infrastructure.database.connection ] - ✅ SQLALCHYMY Start initializing.
+2026-12-11 15:21:19,380 | INFO | [ sqlalchemy.engine.Engine ] - select pg_catalog.version()
+2026-12-11 15:21:19,380 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:21:19,382 | INFO | [ sqlalchemy.engine.Engine ] - select current_schema()
+2026-12-11 15:21:19,382 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:21:19,384 | INFO | [ sqlalchemy.engine.Engine ] - show standard_conforming_strings
+2026-12-11 15:21:19,384 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:21:19,385 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:21:19,385 | INFO | [ sqlalchemy.engine.Engine ] - SELECT 1
+2026-12-11 15:21:19,385 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00006s] ()
+2026-12-11 15:21:19,386 | INFO | [ sqlalchemy.engine.Engine ] - ROLLBACK
+2026-12-11 15:21:19,387 | INFO | [ src.infrastructure.database.connection ] - ✅ Test postgres connection get successfully.
+2026-12-11 15:21:19,387 | INFO | [ src.infrastructure.cache.connection ] - ✅ Redis start successfully.
+2026-12-11 15:21:19,390 | INFO | [ src.infrastructure.cache.connection ] - ✅ Redis connection is healthy.
+2026-12-11 15:21:19,392 | INFO | [ apscheduler.scheduler ] - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-11 15:21:19,393 | INFO | [ apscheduler.scheduler ] - Added job "refresh_system" to job store "default"
+2026-12-11 15:21:19,393 | INFO | [ apscheduler.scheduler ] - Scheduler started
+2026-12-11 15:21:19,393 | INFO | [ Main ] - 🏁 Production Dashboard System Up and Running.
+2026-12-11 15:23:05,081 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:23:05,082 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 347ee182-14f5-4a77-a990-6a2508307713 | 
+2026-12-11 15:23:05,177 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:23:05,192 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:23:05,192 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00007s] ()
+2026-12-11 15:23:05,198 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:23:05,198 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 8dc0fedd-7b45-4cfa-950e-67dcdafa8652 | 
+2026-12-11 15:23:05,203 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:23:05,204 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:23:05,204 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00007s] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:23:05,209 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:23:05,209 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 17dcc37b-e784-4343-accb-2640f3d52500 | 
+2026-12-11 15:23:05,246 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:23:05,246 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 5ef479ce-92b3-43f1-89a3-2cdf008fef08 | 
+2026-12-11 15:23:05,248 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:23:05,249 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:23:05,249 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 0.05692s ago] ()
+2026-12-11 15:23:05,249 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:23:05,250 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: a56faf0f-ecc9-4139-a076-289dd17cf678 | 
+2026-12-11 15:23:05,252 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:23:05,252 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:23:05,252 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 0.04835s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:23:05,253 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:23:05,253 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 629bb881-94d8-48eb-807a-612c8fdaa17e | 
+2026-12-11 15:25:31,983 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:25:31,983 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: af5d0d47-2ae7-416e-a11e-87962b4feef2 | 
+2026-12-11 15:25:31,990 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:25:31,991 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:25:31,991 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 146.8s ago] ()
+2026-12-11 15:25:31,992 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:25:31,993 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 12e65a34-2ccb-4925-b89f-25deebe6f201 | 
+2026-12-11 15:25:31,996 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:25:31,996 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:25:31,996 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 146.8s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:25:31,998 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:25:31,998 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 8ff103d6-b0c0-4768-9512-23862ed4bc46 | 
+2026-12-11 15:26:10,680 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:26:10,681 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: bb24462e-aca7-4f53-a469-8323d96c7956 | 
+2026-12-11 15:26:10,688 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:26:10,688 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:26:10,688 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 185.5s ago] ()
+2026-12-11 15:26:10,690 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:26:10,691 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 6546d6c5-2dd8-43a5-996b-6b970add1875 | 
+2026-12-11 15:26:10,694 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:26:10,694 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:26:10,694 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 185.5s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:26:10,696 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:26:10,696 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 74b9e8b8-914d-4bb8-aee8-eb6a9c19b491 | 
+2026-12-11 15:26:15,846 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: a7bfc60f-65b6-4054-9ece-a681e509ced9 | 
+2026-12-11 15:26:18,488 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:26:18,489 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 1393b3a1-63d7-45cf-a409-2715173b44e1 | 
+2026-12-11 15:26:18,500 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:26:18,500 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:26:18,500 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 193.3s ago] ()
+2026-12-11 15:26:18,507 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:26:18,508 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 7cc47361-afae-49e0-8003-578ba87d75fa | 
+2026-12-11 15:26:18,515 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:26:18,515 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:26:18,516 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 193.3s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:26:18,517 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:26:18,519 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: a10759d6-ebd5-4a51-a220-1ebc49d15133 | 
+2026-12-11 15:26:19,273 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:26:19,274 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 74659e59-98d5-423b-a5df-ba216f04e39b | 
+2026-12-11 15:26:19,281 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:26:19,281 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:26:19,281 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 194.1s ago] ()
+2026-12-11 15:26:19,283 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:26:19,284 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 1e636707-c790-4d29-8b1d-47b7accf126d | 
+2026-12-11 15:26:19,290 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:26:19,291 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:26:19,291 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 194.1s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:26:19,293 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:26:19,295 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 0d71bb30-b77c-4a99-97f8-7406306120c5 | 
+2026-12-11 15:26:23,687 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: 71057aaa-84df-4c38-9511-4353c1297ac1 | 
+2026-12-11 15:26:24,401 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: 12f480a6-d71d-4c23-9391-52909202a522 | 
+2026-12-11 15:27:07,465 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:07,467 | INFO | [ sqlalchemy.engine.Engine ] - SELECT internal_user.id, internal_user.first_name, internal_user.last_name, internal_user.email, internal_user.password, internal_user.bio, internal_user.asset_identifier, internal_user.code, internal_user."isBanned", internal_user.status, internal_user.created_by_id, internal_user.created_at, internal_user.updated_at, internal_user.created_by, internal_user.updated_by 
+FROM internal_user 
+WHERE internal_user.id = $1::INTEGER
+2026-12-11 15:27:07,468 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00055s] (1,)
+2026-12-11 15:27:07,475 | INFO | [ sqlalchemy.engine.Engine ] - SELECT asset.user_id, asset.id, asset.file_name, asset.file_type, asset.file_size, asset.file_extension, asset.file_path, asset.created_at, asset.updated_at, asset.created_by, asset.updated_by 
+FROM asset 
+WHERE asset.user_id IN ($1::INTEGER)
+2026-12-11 15:27:07,475 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00012s] (1,)
+2026-12-11 15:27:07,479 | INFO | [ sqlalchemy.engine.Engine ] - SELECT user_role.user_id, role.id, role.role, role.remark 
+FROM user_role JOIN role ON role.id = user_role.role_id 
+WHERE user_role.user_id IN ($1::INTEGER)
+2026-12-11 15:27:07,479 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00023s] (1,)
+2026-12-11 15:27:07,483 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_view.role_id, view.id, view.menu, view.miscellaneous, view.note 
+FROM role_view JOIN view ON view.id = role_view.view_id 
+WHERE role_view.role_id IN ($1::INTEGER)
+2026-12-11 15:27:07,483 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00008s] (1,)
+2026-12-11 15:27:07,486 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_permission.role_id, permission.id, permission.action, permission.resource 
+FROM role_permission JOIN permission ON permission.id = role_permission.permission_id 
+WHERE role_permission.role_id IN ($1::INTEGER)
+2026-12-11 15:27:07,487 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00007s] (1,)
+2026-12-11 15:27:07,489 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:07,491 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: e16d2972-f8aa-46f6-906d-680c5f859c7e | 
+2026-12-11 15:27:07,495 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:07,495 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:07,495 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 242.3s ago] ()
+2026-12-11 15:27:07,496 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:07,496 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 1daf8757-65c2-4b58-bb8e-f3912da673c0 | 
+2026-12-11 15:27:07,499 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:07,499 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:07,499 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 242.3s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:07,500 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:07,501 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 681dd6b0-7dfb-47ce-8d9a-9af1b76be357 | 
+2026-12-11 15:27:07,510 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:07,512 | INFO | [ sqlalchemy.engine.Engine ] - SELECT (SELECT count(*) AS count_1 
+FROM customer) AS customers, (SELECT count(*) AS count_2 
+FROM project) AS projects, (SELECT count(*) AS count_3 
+FROM process) AS processes, (SELECT count(*) AS count_4 
+FROM line_process) AS lines, (SELECT count(*) AS count_5 
+FROM line_owner) AS line_owners, (SELECT count(*) AS count_6 
+FROM workorder) AS workorders, (SELECT count(*) AS count_7 
+FROM joborder) AS joborders
+2026-12-11 15:27:07,512 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00008s] ()
+2026-12-11 15:27:07,520 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:07,521 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/stats/general | user_id: Unknown | request_id: 12369324-fb8c-4250-8328-421130d678e5 | 
+2026-12-11 15:27:11,724 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: bea38109-e018-4373-958b-532f3830e0be | 
+2026-12-11 15:27:11,733 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:11,733 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:11,733 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 246.5s ago] ()
+2026-12-11 15:27:11,736 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:11,737 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 3215cf30-d87c-437a-8dc0-5f247847cd82 | 
+2026-12-11 15:27:11,743 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:11,743 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:11,743 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 246.5s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:11,745 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:11,746 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 28059c1f-23f7-4c4c-a0cf-e0062a6708cf | 
+2026-12-11 15:27:11,754 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/stats/general | user_id: Unknown | request_id: 2666b955-00ff-43ee-9800-4f12079f4d56 | 
+2026-12-11 15:27:11,764 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: 1bd1cfbe-9823-4406-8774-9c6cbfa3221b | 
+2026-12-11 15:27:15,313 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 676cade5-47e0-4c09-a64a-cdddfc3613b6 | 
+2026-12-11 15:27:15,317 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:15,318 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:15,318 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 250.1s ago] ()
+2026-12-11 15:27:15,319 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:15,320 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 40c41365-d5eb-4f3f-a46f-307e81fe97c3 | 
+2026-12-11 15:27:15,325 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:15,325 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:15,325 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 250.1s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:15,327 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:15,328 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 197e3360-6c7c-4091-949d-42e3cde05cbe | 
+2026-12-11 15:27:30,999 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 29932628-bc68-4a88-9943-6e7adb5586c7 | 
+2026-12-11 15:27:31,007 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:31,008 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:31,008 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 265.8s ago] ()
+2026-12-11 15:27:31,010 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:31,012 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: c3e7f092-4d04-42ac-883e-ded2e0e91f0b | 
+2026-12-11 15:27:31,017 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:31,018 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:31,018 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 265.8s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:31,020 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:31,021 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: eb69ce65-47bc-468c-b069-a6a3c1ae4986 | 
+2026-12-11 15:27:31,034 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: b72e213e-946e-41a7-ba79-c9439c910319 | 
+2026-12-11 15:27:31,039 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:31,039 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:31,039 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 265.8s ago] ()
+2026-12-11 15:27:31,041 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:31,042 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: eab38a5a-c0d7-45cb-a512-5ed2d445cba1 | 
+2026-12-11 15:27:31,047 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:31,047 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:31,047 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 265.8s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:31,049 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:31,050 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 348e7b00-dab4-47bf-80a0-adb636917e97 | 
+2026-12-11 15:27:31,511 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/stats/general | user_id: Unknown | request_id: f74ff834-30ee-4c03-a5c4-78470e86d71d | 
+2026-12-11 15:27:33,677 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:33,678 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:33,678 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 268.5s ago] ()
+2026-12-11 15:27:33,682 | INFO | [ sqlalchemy.engine.Engine ] - SELECT line_process.id, line_process.process_id, line_process.line_id, line_process.creator_id, line_process.status, line_process.remark, line_process.created_at, line_process.updated_at 
+FROM line_process
+2026-12-11 15:27:33,682 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00013s] ()
+2026-12-11 15:27:33,684 | INFO | [ sqlalchemy.engine.Engine ] - SELECT workorder.id, workorder.creator_id, workorder.project_id, workorder.code, workorder.status, workorder.note, workorder.created_at, workorder.updated_at 
+FROM workorder
+2026-12-11 15:27:33,684 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00011s] ()
+2026-12-11 15:27:33,687 | INFO | [ sqlalchemy.engine.Engine ] - SELECT project.id, project.creator_id, project.customer_id, project.name, project.unit_per_hour, project.note, project.created_at, project.updated_at 
+FROM project
+2026-12-11 15:27:33,687 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00010s] ()
+2026-12-11 15:27:33,689 | INFO | [ sqlalchemy.engine.Engine ] - SELECT location.id, location.location, location.remark, location.creator_id, location.created_at, location.updated_at 
+FROM location
+2026-12-11 15:27:33,690 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00011s] ()
+2026-12-11 15:27:33,694 | INFO | [ sqlalchemy.engine.Engine ] - SELECT joborder.id, joborder.creator_id, joborder.workorder_id, joborder.code, joborder.qty, joborder.note, joborder.created_at, joborder.updated_at 
+FROM joborder
+2026-12-11 15:27:33,694 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00017s] ()
+2026-12-11 15:27:33,697 | INFO | [ sqlalchemy.engine.Engine ] - SELECT downtime_info.id, downtime_info.code, downtime_info.symptom, downtime_info.remark, downtime_info.creator_id, downtime_info.created_at, downtime_info.updated_at 
+FROM downtime_info
+2026-12-11 15:27:33,697 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00011s] ()
+2026-12-11 15:27:33,701 | INFO | [ sqlalchemy.engine.Engine ] - SELECT defection_info.id, defection_info.mode, defection_info.note, defection_info.creator_id, defection_info.created_at, defection_info.updated_at 
+FROM defection_info
+2026-12-11 15:27:33,701 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00013s] ()
+2026-12-11 15:27:33,703 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:33,705 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/output | user_id: Unknown | request_id: 61ff1d22-38f2-4de7-a77d-c60ad5941435 | 
+2026-12-11 15:27:33,719 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:33,729 | INFO | [ sqlalchemy.engine.Engine ] - SELECT output.id, output.creator_id, output.process_id, output.workorder_id, output.project_id, output.joborder_id, output.downtime_info_id, output.defection_info_id, output.location_id, output.line_process_id, output.shift, output.start_datetime, output.status, output.end_datetime, output.publish_date, output.cycle_time, output.operation_ratio, output.output_actual, output.output_yield, output.downtime_minutes, output.defect_qty, output.remark, output.created_at, output.updated_at 
+FROM output 
+WHERE (EXISTS (SELECT 1 
+FROM workorder 
+WHERE workorder.id = output.workorder_id AND workorder.code ILIKE $1::VARCHAR)) OR (EXISTS (SELECT 1 
+FROM joborder 
+WHERE joborder.id = output.joborder_id AND joborder.code ILIKE $2::VARCHAR)) ORDER BY output.created_at DESC 
+ LIMIT $3::INTEGER OFFSET $4::INTEGER
+2026-12-11 15:27:33,729 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00022s] ('%%', '%%', 25, 0)
+2026-12-11 15:27:33,735 | INFO | [ sqlalchemy.engine.Engine ] - SELECT count(output.id) AS count_1 
+FROM output 
+WHERE (EXISTS (SELECT 1 
+FROM workorder 
+WHERE workorder.id = output.workorder_id AND workorder.code ILIKE $1::VARCHAR)) OR (EXISTS (SELECT 1 
+FROM joborder 
+WHERE joborder.id = output.joborder_id AND joborder.code ILIKE $2::VARCHAR))
+2026-12-11 15:27:33,735 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00014s] ('%%', '%%')
+2026-12-11 15:27:33,737 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:33,738 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/outputs | user_id: 1 | request_id: 5cffbabc-a82b-484b-9895-c54ee5639434 | 
+2026-12-11 15:27:34,364 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:34,364 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-12-11 15:27:34,364 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00011s] (20, 0)
+2026-12-11 15:27:34,366 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:34,367 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/processes | user_id: 1 | request_id: 198287e5-ce50-444a-8f67-8ab7cc3aca9e | 
+2026-12-11 15:27:35,763 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:35,763 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role.id, role.role, role.remark 
+FROM role
+2026-12-11 15:27:35,763 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00010s] ()
+2026-12-11 15:27:35,766 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_view.role_id, view.id, view.menu, view.miscellaneous, view.note 
+FROM role_view JOIN view ON view.id = role_view.view_id 
+WHERE role_view.role_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER)
+2026-12-11 15:27:35,766 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00015s] (1, 2, 3, 4)
+2026-12-11 15:27:35,769 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_permission.role_id, permission.id, permission.action, permission.resource 
+FROM role_permission JOIN permission ON permission.id = role_permission.permission_id 
+WHERE role_permission.role_id IN ($1::INTEGER, $2::INTEGER, $3::INTEGER, $4::INTEGER)
+2026-12-11 15:27:35,769 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00018s] (1, 2, 3, 4)
+2026-12-11 15:27:35,773 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:35,775 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/roles | user_id: Unknown | request_id: ecc00bc7-cf50-4fd5-b47e-d2832089cefb | 
+2026-12-11 15:27:36,865 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:36,865 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process 
+ LIMIT $1::INTEGER OFFSET $2::INTEGER
+2026-12-11 15:27:36,865 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 2.501s ago] (20, 0)
+2026-12-11 15:27:36,868 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:36,869 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/processes | user_id: 1 | request_id: 01dd5501-22ba-4ee8-ac0b-fb2b5127a262 | 
+2026-12-11 15:27:37,376 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:37,376 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:37,376 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 272.2s ago] ()
+2026-12-11 15:27:37,379 | INFO | [ sqlalchemy.engine.Engine ] - SELECT line_process.id, line_process.process_id, line_process.line_id, line_process.creator_id, line_process.status, line_process.remark, line_process.created_at, line_process.updated_at 
+FROM line_process
+2026-12-11 15:27:37,379 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.697s ago] ()
+2026-12-11 15:27:37,381 | INFO | [ sqlalchemy.engine.Engine ] - SELECT workorder.id, workorder.creator_id, workorder.project_id, workorder.code, workorder.status, workorder.note, workorder.created_at, workorder.updated_at 
+FROM workorder
+2026-12-11 15:27:37,381 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.697s ago] ()
+2026-12-11 15:27:37,382 | INFO | [ sqlalchemy.engine.Engine ] - SELECT project.id, project.creator_id, project.customer_id, project.name, project.unit_per_hour, project.note, project.created_at, project.updated_at 
+FROM project
+2026-12-11 15:27:37,382 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.695s ago] ()
+2026-12-11 15:27:37,383 | INFO | [ sqlalchemy.engine.Engine ] - SELECT location.id, location.location, location.remark, location.creator_id, location.created_at, location.updated_at 
+FROM location
+2026-12-11 15:27:37,383 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.693s ago] ()
+2026-12-11 15:27:37,384 | INFO | [ sqlalchemy.engine.Engine ] - SELECT joborder.id, joborder.creator_id, joborder.workorder_id, joborder.code, joborder.qty, joborder.note, joborder.created_at, joborder.updated_at 
+FROM joborder
+2026-12-11 15:27:37,384 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.69s ago] ()
+2026-12-11 15:27:37,385 | INFO | [ sqlalchemy.engine.Engine ] - SELECT downtime_info.id, downtime_info.code, downtime_info.symptom, downtime_info.remark, downtime_info.creator_id, downtime_info.created_at, downtime_info.updated_at 
+FROM downtime_info
+2026-12-11 15:27:37,386 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.689s ago] ()
+2026-12-11 15:27:37,387 | INFO | [ sqlalchemy.engine.Engine ] - SELECT defection_info.id, defection_info.mode, defection_info.note, defection_info.creator_id, defection_info.created_at, defection_info.updated_at 
+FROM defection_info
+2026-12-11 15:27:37,387 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.687s ago] ()
+2026-12-11 15:27:37,389 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:37,391 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/output | user_id: Unknown | request_id: 37978b14-74cf-423c-9d21-77a66648ad63 | 
+2026-12-11 15:27:37,401 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:37,402 | INFO | [ sqlalchemy.engine.Engine ] - SELECT output.id, output.creator_id, output.process_id, output.workorder_id, output.project_id, output.joborder_id, output.downtime_info_id, output.defection_info_id, output.location_id, output.line_process_id, output.shift, output.start_datetime, output.status, output.end_datetime, output.publish_date, output.cycle_time, output.operation_ratio, output.output_actual, output.output_yield, output.downtime_minutes, output.defect_qty, output.remark, output.created_at, output.updated_at 
+FROM output 
+WHERE (EXISTS (SELECT 1 
+FROM workorder 
+WHERE workorder.id = output.workorder_id AND workorder.code ILIKE $1::VARCHAR)) OR (EXISTS (SELECT 1 
+FROM joborder 
+WHERE joborder.id = output.joborder_id AND joborder.code ILIKE $2::VARCHAR)) ORDER BY output.created_at DESC 
+ LIMIT $3::INTEGER OFFSET $4::INTEGER
+2026-12-11 15:27:37,402 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 3.674s ago] ('%%', '%%', 25, 0)
+2026-12-11 15:27:37,407 | INFO | [ sqlalchemy.engine.Engine ] - SELECT count(output.id) AS count_1 
+FROM output 
+WHERE (EXISTS (SELECT 1 
+FROM workorder 
+WHERE workorder.id = output.workorder_id AND workorder.code ILIKE $1::VARCHAR)) OR (EXISTS (SELECT 1 
+FROM joborder 
+WHERE joborder.id = output.joborder_id AND joborder.code ILIKE $2::VARCHAR))
+2026-12-11 15:27:37,407 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00020s] ('%%', '%%')
+2026-12-11 15:27:37,409 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:37,411 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/outputs | user_id: 1 | request_id: a412acf2-6681-4b22-a75c-4b78d858c497 | 
+2026-12-11 15:27:40,923 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/logout | user_id: Unknown | request_id: a87fbff4-a665-46ca-9b7c-465c5c0d331d | 
+2026-12-11 15:27:43,657 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:27:43,658 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 5ccb88a0-feab-41dd-8ff1-a0dc906b1bc1 | 
+2026-12-11 15:27:43,667 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:43,668 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:43,668 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 278.5s ago] ()
+2026-12-11 15:27:43,670 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:43,671 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 9c979d7d-b529-439a-800f-22544103a8a7 | 
+2026-12-11 15:27:43,676 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:43,677 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:43,677 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 278.5s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:43,678 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:43,679 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: e5650148-6115-4586-968e-75bb371b4dd2 | 
+2026-12-11 15:27:43,690 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: eb9e73c3-88f0-46e9-bcd2-17f909b77f1f | 
+2026-12-11 15:27:44,874 | ERROR | [ Main ] - Unauthorized access, please login!
+2026-12-11 15:27:44,875 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 60fe3280-9735-4d6c-b34f-ef850db7c18b | 
+2026-12-11 15:27:44,880 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:44,880 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:27:44,880 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 279.7s ago] ()
+2026-12-11 15:27:44,882 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:44,884 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: c2db66ae-95f7-42c1-b806-70f9c6c3add9 | 
+2026-12-11 15:27:44,893 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:44,893 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:27:44,893 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 279.7s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:27:44,895 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:44,896 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: ee0c681e-997d-48cf-9a60-8136365ebc40 | 
+2026-12-11 15:27:44,904 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: c1d1b70d-b205-4ea2-b9ba-4165496c34ce | 
+2026-12-11 15:27:58,723 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:27:58,725 | INFO | [ sqlalchemy.engine.Engine ] - SELECT internal_user.id, internal_user.first_name, internal_user.last_name, internal_user.email, internal_user.password, internal_user.bio, internal_user.asset_identifier, internal_user.code, internal_user."isBanned", internal_user.status, internal_user.created_by_id, internal_user.created_at, internal_user.updated_at, internal_user.created_by, internal_user.updated_by 
+FROM internal_user 
+WHERE internal_user.email = $1::VARCHAR
+2026-12-11 15:27:58,725 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00021s] ('superadmin@svi-aec.com',)
+2026-12-11 15:27:58,731 | INFO | [ sqlalchemy.engine.Engine ] - SELECT asset.user_id, asset.id, asset.file_name, asset.file_type, asset.file_size, asset.file_extension, asset.file_path, asset.created_at, asset.updated_at, asset.created_by, asset.updated_by 
+FROM asset 
+WHERE asset.user_id IN ($1::INTEGER)
+2026-12-11 15:27:58,731 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 51.26s ago] (1,)
+2026-12-11 15:27:58,733 | INFO | [ sqlalchemy.engine.Engine ] - SELECT user_role.user_id, role.id, role.role, role.remark 
+FROM user_role JOIN role ON role.id = user_role.role_id 
+WHERE user_role.user_id IN ($1::INTEGER)
+2026-12-11 15:27:58,733 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 51.25s ago] (1,)
+2026-12-11 15:27:58,735 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_view.role_id, view.id, view.menu, view.miscellaneous, view.note 
+FROM role_view JOIN view ON view.id = role_view.view_id 
+WHERE role_view.role_id IN ($1::INTEGER)
+2026-12-11 15:27:58,735 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 51.25s ago] (1,)
+2026-12-11 15:27:58,737 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_permission.role_id, permission.id, permission.action, permission.resource 
+FROM role_permission JOIN permission ON permission.id = role_permission.permission_id 
+WHERE role_permission.role_id IN ($1::INTEGER)
+2026-12-11 15:27:58,737 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 51.25s ago] (1,)
+2026-12-11 15:27:58,741 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:27:58,803 | INFO | [ HTTP Request ] - method: POST | path: /api/v1/auth/login | user_id: 1 | request_id: 66ed2fdb-2fd4-4c9a-bc32-a204cc4832c8 | 
+2026-12-11 15:27:58,878 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/stats/general | user_id: Unknown | request_id: bd78047f-9cb0-4075-966c-e024a0bdc1d4 | 
+2026-12-11 15:28:03,219 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:28:03,220 | INFO | [ sqlalchemy.engine.Engine ] - SELECT internal_user.id, internal_user.first_name, internal_user.last_name, internal_user.email, internal_user.password, internal_user.bio, internal_user.asset_identifier, internal_user.code, internal_user."isBanned", internal_user.status, internal_user.created_by_id, internal_user.created_at, internal_user.updated_at, internal_user.created_by, internal_user.updated_by 
+FROM internal_user 
+WHERE internal_user.id = $1::INTEGER
+2026-12-11 15:28:03,220 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 55.75s ago] (1,)
+2026-12-11 15:28:03,223 | INFO | [ sqlalchemy.engine.Engine ] - SELECT asset.user_id, asset.id, asset.file_name, asset.file_type, asset.file_size, asset.file_extension, asset.file_path, asset.created_at, asset.updated_at, asset.created_by, asset.updated_by 
+FROM asset 
+WHERE asset.user_id IN ($1::INTEGER)
+2026-12-11 15:28:03,223 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 55.75s ago] (1,)
+2026-12-11 15:28:03,225 | INFO | [ sqlalchemy.engine.Engine ] - SELECT user_role.user_id, role.id, role.role, role.remark 
+FROM user_role JOIN role ON role.id = user_role.role_id 
+WHERE user_role.user_id IN ($1::INTEGER)
+2026-12-11 15:28:03,225 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 55.75s ago] (1,)
+2026-12-11 15:28:03,227 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_view.role_id, view.id, view.menu, view.miscellaneous, view.note 
+FROM role_view JOIN view ON view.id = role_view.view_id 
+WHERE role_view.role_id IN ($1::INTEGER)
+2026-12-11 15:28:03,228 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 55.74s ago] (1,)
+2026-12-11 15:28:03,229 | INFO | [ sqlalchemy.engine.Engine ] - SELECT role_permission.role_id, permission.id, permission.action, permission.resource 
+FROM role_permission JOIN permission ON permission.id = role_permission.permission_id 
+WHERE role_permission.role_id IN ($1::INTEGER)
+2026-12-11 15:28:03,229 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 55.74s ago] (1,)
+2026-12-11 15:28:03,232 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:28:03,236 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 135588d3-3c37-4a46-88b4-e3348126e46c | 
+2026-12-11 15:28:03,244 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:28:03,244 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:28:03,244 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 298.1s ago] ()
+2026-12-11 15:28:03,246 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:28:03,248 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: 2dfaac6b-0c14-4912-8ef9-b2e23c3a939a | 
+2026-12-11 15:28:03,253 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:28:03,253 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:28:03,253 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 298s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:28:03,255 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:28:03,256 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: c7a2e402-a8d2-45bd-ae6e-d681c00bce52 | 
+2026-12-11 15:28:03,263 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/stats/general | user_id: Unknown | request_id: bb73fb03-f666-4bc4-8c7d-4ddc77b5bef5 | 
+2026-12-11 15:28:07,168 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/auth/readme | user_id: Unknown | request_id: 82f9515e-721b-4770-a4a7-c419c05a0dd3 | 
+2026-12-11 15:28:07,176 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:28:07,177 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id, process.creator_id, process.process, process.note, process.created_at, process.updated_at 
+FROM process
+2026-12-11 15:28:07,177 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 302s ago] ()
+2026-12-11 15:28:07,179 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:28:07,180 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/processes | user_id: Unknown | request_id: d9c715da-831c-4f70-8a2b-712eaca1297b | 
+2026-12-11 15:28:07,188 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:28:07,189 | INFO | [ sqlalchemy.engine.Engine ] - SELECT process.id AS process_id, process.process AS process_name, anon_1.shift AS shift, coalesce(avg(output.output_yield), $1::INTEGER) AS overall_yield 
+FROM process JOIN (SELECT $2::INTEGER AS shift UNION ALL SELECT $3::INTEGER AS shift) AS anon_1 ON $4::BOOLEAN LEFT OUTER JOIN output ON output.process_id = process.id AND output.shift = anon_1.shift AND output.publish_date = $5::DATE GROUP BY process.id, process.process, anon_1.shift ORDER BY process.id, anon_1.shift
+2026-12-11 15:28:07,189 | INFO | [ sqlalchemy.engine.Engine ] - [cached since 302s ago] (0, 1, 2, True, datetime.date(2026, 12, 11))
+2026-12-11 15:28:07,191 | INFO | [ sqlalchemy.engine.Engine ] - COMMIT
+2026-12-11 15:28:07,193 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/config/summary-yields | user_id: Unknown | request_id: 07ad45e4-bf08-4af3-afbf-25bed5d540cc | 
+2026-12-11 15:28:07,203 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/admin/stats/general | user_id: Unknown | request_id: 43901242-0879-4805-86e4-ee7a44273551 | 
+2026-12-11 15:28:07,213 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: 0f9c8b83-5123-41ef-95b7-72fcd2fd8d40 | 
+2026-12-11 15:28:31,077 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: 2a768784-346d-4fb9-b4cf-038667fd7590 | 
+2026-12-11 15:28:39,451 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: e249b95f-609f-433e-a662-3a39794c1b87 | 
+2026-12-11 15:28:39,459 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: bc05dd55-edfe-4b5f-9b10-5e3cf0365322 | 
+2026-12-11 15:28:39,461 | INFO | [ HTTP Request ] - method: GET | path: /api/v1/sse/stream | user_id: Unknown | request_id: 69f0674c-31f6-42b3-8c15-4db431bf746e | 
+2026-12-11 15:28:46,435 | INFO | [ src.infrastructure.database.connection ] - ✅ SQLALCHYMY Start initializing.
+2026-12-11 15:28:46,489 | INFO | [ sqlalchemy.engine.Engine ] - select pg_catalog.version()
+2026-12-11 15:28:46,489 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:28:46,491 | INFO | [ sqlalchemy.engine.Engine ] - select current_schema()
+2026-12-11 15:28:46,491 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:28:46,493 | INFO | [ sqlalchemy.engine.Engine ] - show standard_conforming_strings
+2026-12-11 15:28:46,493 | INFO | [ sqlalchemy.engine.Engine ] - [raw sql] ()
+2026-12-11 15:28:46,494 | INFO | [ sqlalchemy.engine.Engine ] - BEGIN (implicit)
+2026-12-11 15:28:46,494 | INFO | [ sqlalchemy.engine.Engine ] - SELECT 1
+2026-12-11 15:28:46,494 | INFO | [ sqlalchemy.engine.Engine ] - [generated in 0.00006s] ()
+2026-12-11 15:28:46,495 | INFO | [ sqlalchemy.engine.Engine ] - ROLLBACK
+2026-12-11 15:28:46,496 | INFO | [ src.infrastructure.database.connection ] - ✅ Test postgres connection get successfully.
+2026-12-11 15:28:46,497 | INFO | [ src.infrastructure.cache.connection ] - ✅ Redis start successfully.
+2026-12-11 15:28:46,500 | INFO | [ src.infrastructure.cache.connection ] - ✅ Redis connection is healthy.
+2026-12-11 15:28:46,502 | INFO | [ apscheduler.scheduler ] - Adding job tentatively -- it will be properly scheduled when the scheduler starts
+2026-12-11 15:28:46,503 | INFO | [ apscheduler.scheduler ] - Added job "refresh_system" to job store "default"
+2026-12-11 15:28:46,503 | INFO | [ apscheduler.scheduler ] - Scheduler started
+2026-12-11 15:28:46,503 | INFO | [ Main ] - 🏁 Production Dashboard System Up and Running.

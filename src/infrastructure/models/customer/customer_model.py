@@ -21,7 +21,7 @@ class CustomerModel(TimestampModel):
         ForeignKey("internal_user.id", ondelete="SET NULL"),
         nullable=True,
     )
-    
+
     projects: Mapped[list["ProjectModel"]] = relationship(
         back_populates="customer", passive_deletes=True
     )

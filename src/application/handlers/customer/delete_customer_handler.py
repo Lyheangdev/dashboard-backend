@@ -22,7 +22,7 @@ class DeleteCustomerHandler:
         auditting_service: AudittingService,
         user: UserEntity,
         customer_repo: CustomerRepositoy,
-        system_cache: SystemCacheService
+        system_cache: SystemCacheService,
     ):
         self.async_session = async_session
         self.user = user

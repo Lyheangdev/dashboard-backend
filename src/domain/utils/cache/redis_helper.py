@@ -82,5 +82,3 @@ class CacheManager:
         if len(keys) == 0:
             return
         await self.redis.delete(*keys)
-
-

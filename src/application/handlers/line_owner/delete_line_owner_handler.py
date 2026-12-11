@@ -65,7 +65,7 @@ class DeleteLineOwnerHandler:
         # log
         setActorContext(user_id=self.user.id)
         await self.system_cache.clear_stats_cache()
-        
+
         return ApiSingletonResponse(
             status="success",
             message="Delete line owner successfully.",
