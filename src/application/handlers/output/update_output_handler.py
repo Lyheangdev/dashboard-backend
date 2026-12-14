@@ -109,22 +109,20 @@ class UpdateOutputHandler:
                 if field == "status":
                     if value == EProdStatus.RUNNING:
                         line_process.status = ELineStatus.RUNNING
-                        await self.async_session.flush()
-                        await self.system_cache.clear_line_processes_cache(
-                            process_id=output_model.process_id
-                        )
+
                     elif value == EProdStatus.CUT_OFF_MAINTENANCE:
                         line_process.status = ELineStatus.MAINTENANCE
-                        await self.async_session.flush()
-                        await self.system_cache.clear_line_processes_cache(
-                            process_id=output_model.process_id
-                        )
+
                     elif value == EProdStatus.CUT_OFF_DOWNTIME:
                         line_process.status = ELineStatus.DOWNTIME
-                        await self.async_session.flush()
-                        await self.system_cache.clear_line_processes_cache(
-                            process_id=output_model.process_id
-                        )
+
+                    elif value == EProdStatus.CLOSED:
+                        line_process.status = ELineStatus.UPTIME
+
+                    await self.async_session.flush()
+                    await self.system_cache.clear_line_processes_cache(
+                        process_id=output_model.process_id
+                    )
 
                 setattr(output_model, field, value)
 

@@ -122,9 +122,6 @@ class SystemCacheService:
         )
 
     async def run_outputs_processsing(self, process_id: int, today: date):
-        # --- clear general stats
-        # stats_key = CacheKey.get_general_stats_cache_key()
-        # await self.cache_manager.wipe_out_cache(key=stats_key)
         # --- revalidate general stats
         config_service = ConfigService(
             async_session=self.async_session, cache_manager=self.cache_manager, redis=self.redis
@@ -136,10 +133,10 @@ class SystemCacheService:
 
         # --- Publish to redis and send to frontend through SSE event
         await publish_event(
-            channel=PubSubKey.OUTPUTS,
+            channel=PubSubKey.OUTPUTS_LINE_PROCESS,
             redis=self.redis,
             schema=SSEEventBroker(
-                event=PubSubKey.OUTPUTS,
+                event=PubSubKey.OUTPUTS_LINE_PROCESS,
                 message=[
                     OutputDto(
                         id=o.id,

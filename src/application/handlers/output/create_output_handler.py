@@ -61,7 +61,7 @@ class CreateOutputHandler:
                 elif output.status == EProdStatus.CLOSED:
                     raise HTTPException(
                         status_code=status.HTTP_409_CONFLICT,
-                        detail="This output was already run before, and it is already closed.",
+                        detail="Sorry you can not run output which is already closed.",
                     )
 
                 elif output.status == EProdStatus.CUT_OFF_MAINTENANCE:
@@ -100,10 +100,13 @@ class CreateOutputHandler:
                     detail="Sorry, there is no line exists, please check your line",
                 )
 
-            if line_process.status != ELineStatus.RUNNING:
+            if line_process.status != ELineStatus.UPTIME:
+                local_status = (
+                    f" Currently,line is not ready to run for {line_process.status} status mode"
+                )
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="Currently,line is not in running mode, please check line status.",
+                    detail=f"{local_status}, please check line status.",
                 )
 
             output_model = OutputModel()
@@ -143,6 +146,8 @@ class CreateOutputHandler:
             )
 
         # System automatically set today !
+        await self.system_cache.clear_line_processes_cache(process_id=command.process_id)
+
         await self.system_cache.clear_outputs_cache(
             process_id=command.process_id, today=date.today()
         )

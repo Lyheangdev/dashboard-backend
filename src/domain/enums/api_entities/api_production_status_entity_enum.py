@@ -12,4 +12,5 @@ class ELineStatus(IntEnum):
     RUNNING = 1
     DOWNTIME = 2
     MAINTENANCE = 3
-    STOPPED = 4
+    UPTIME = 4
+    STOPPED = 5
