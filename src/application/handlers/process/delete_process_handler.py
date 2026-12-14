@@ -61,6 +61,7 @@ class DeleteProcessHandler:
         # log
         setActorContext(user_id=self.user.id)
         await self.system_cache.clear_stats_cache()
+        await self.system_cache.clear_summary_yields_cache()
 
         return ApiSingletonResponse(
             status="success", message="Delete process successfully.", data=None

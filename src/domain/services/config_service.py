@@ -52,8 +52,6 @@ class ConfigService:
             key=summary_yield_key, parse_schema=SummaryYieldTotalDot
         )
 
-        print("----------------- Fuck you ---------")
-
         if cache_data is None:
             async with self.async_session.begin():
                 output_repo = OutputRepository(async_session=self.async_session)
