@@ -89,7 +89,7 @@ class UpdateAssetHandler:
             while binary_chunk := await file.read(1024 * 1024):
                 upload_destination.write(binary_chunk)
 
-        cache_key = CacheKey.get_user_info_cache_key(email=self.user.email)
+        cache_key = CacheKey.get_user_info_cache_key(code=self.user.code)
         await self.cache_manager.wipe_out_cache(key=cache_key)
 
         return ApiSingletonResponse(

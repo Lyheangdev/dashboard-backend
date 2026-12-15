@@ -45,10 +45,10 @@ class UpdateUserStatusHandler:
                     detail=f"User is already in {status_text} mode!",
                 )
 
-            user_email = user.email
+            user_code = user.code
             user.status = command.user_status.value
             await self.cache_manager.wipe_out_cache(
-                key=CacheKey.get_user_info_cache_key(email=user_email)
+                key=CacheKey.get_user_info_cache_key(code=user_code)
             )
 
             await self.async_session.flush()
@@ -67,5 +67,5 @@ class UpdateUserStatusHandler:
 
         return ApiSingletonResponse(
             status="success",
-            message=f"User: {user_email} has already updated status to {status_text}",
+            message=f"User: {user_code} has already updated status to {status_text}",
         )

@@ -45,7 +45,7 @@ class DeleteAssetHandler:
         file_dest_absolute_path = UPLOAD_PATH / file_name
         file_dest_absolute_path.unlink(missing_ok=True)
 
-        cache_key = CacheKey.get_user_info_cache_key(self.user.email)
+        cache_key = CacheKey.get_user_info_cache_key(code=self.user.code)
         await self.cache_manager.wipe_out_cache(key=cache_key)
 
         return ApiSingletonResponse(

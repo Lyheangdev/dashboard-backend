@@ -1,7 +1,6 @@
 import jwt
 from fastapi import HTTPException, Request, Response, status
 from fastapi.security import OAuth2PasswordRequestForm
-from pydantic import EmailStr, TypeAdapter, ValidationError
 from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -19,8 +18,6 @@ from src.domain.utils.security.jwt_security_helper import (
 from src.domain.utils.security.rate_limit_helper import RateLimiter
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.user.user_repository import UserRepositoy
-
-email_validator = TypeAdapter(type=EmailStr)
 
 
 class AuthenticationService:
@@ -72,21 +69,13 @@ class AuthenticationService:
         """
 
         self.__checkDependenciesSupplied()
-        email = form.username
+        code = form.username
         password = form.password
-        rate_limit_key = f"rate_limit_{EResource.LOGIN.value.lower()}_{email}"
-
-        try:
-            email_validator.validate_python(email)
-        except ValidationError:
-            await self.__checkLoginAttemp(
-                rate_limit_key=rate_limit_key, request=self.request, redis=self.redis
-            )
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid emial!")
+        rate_limit_key = f"rate_limit_{EResource.LOGIN.value.lower()}_{code}"
 
         async with self.async_session.begin():
             repository = UserRepositoy(self.async_session)
-            user_model = await repository.find_user_by_email(email)
+            user_model = await repository.find_user_by_code(code=(code or "").upper())
 
         user = user_model_entity_adapter(user=user_model)
 
@@ -96,7 +85,7 @@ class AuthenticationService:
             )
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found!")
 
-        if not user.checkIsCredentialsVerified(email=email, password=password):
+        if not user.checkIsCredentialsVerified(code=code, password=password):
             await self.__checkLoginAttemp(
                 rate_limit_key=rate_limit_key, request=self.request, redis=self.redis
             )
@@ -105,7 +94,7 @@ class AuthenticationService:
             )
 
         # Generate short-live 30 minutes access token
-        access_token = generateToken(user_id=user.id, email=email)
+        access_token = generateToken(user_id=user.id, code=code)
         setActorContext(user_id=user.id)
         return LocalAccessTokenDto(access_token=access_token)
 
@@ -113,20 +102,20 @@ class AuthenticationService:
         """
         @description: Login any client device
 
-        @params: form[email: str , password: str]
+        @params: form[code: str , password: str]
 
         @return: AuthUserDto
         """
 
         self.__checkDependenciesSupplied()
 
-        email = form.email
+        code = form.code
         password = form.password
-        rate_limit_key = f"rate_limit_{EResource.LOGIN.value.lower()}_{email}"
+        rate_limit_key = f"rate_limit_{EResource.LOGIN.value.lower()}_{code}"
 
         async with self.async_session.begin():
             repo = UserRepositoy(self.async_session)
-            user_model = await repo.find_user_by_email(email)
+            user_model = await repo.find_user_by_code(code=(code or "").upper())
 
         user = user_model_entity_adapter(user=user_model)
 
@@ -136,7 +125,7 @@ class AuthenticationService:
             )
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found!")
 
-        if not user.checkIsCredentialsVerified(email=email, password=password):
+        if not user.checkIsCredentialsVerified(code=code, password=password):
             await self.__checkLoginAttemp(
                 rate_limit_key=rate_limit_key, request=self.request, redis=self.redis
             )
@@ -171,7 +160,7 @@ class AuthenticationService:
                 detail="Access restricted due to lack of role and permissions!",
             )
 
-        access_token = generateToken(user_id=user.id, email=user.email)
+        access_token = generateToken(user_id=user.id, code=user.code)
 
         self.response.set_cookie(
             key="access_token",
@@ -187,20 +176,20 @@ class AuthenticationService:
         response_dto = AuthUserDto.model_validate(user)
         return response_dto
 
-    async def logout(self, email: str | None):
+    async def logout(self, code: str | None):
         """
         @description: Logout system
 
-        @params: email: str | None
+        @params: code: str | None
 
         @return: None
         """
-        if email is None:
+        if code is None:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 detail="Unthenticated user is trying to logout!",
             )
-        cache_key = CacheKey.get_user_info_cache_key(email=email)
+        cache_key = CacheKey.get_user_info_cache_key(code=code)
         await self.cache_manager.wipe_out_cache(key=cache_key)
         self.response.delete_cookie(
             key="access_token", httponly=True, secure=False, samesite="lax", path="/"
@@ -261,15 +250,15 @@ class AuthenticationGuardService:
                 self.__raise_credentials_error()
 
             subject = payload.get("sub")
-            email = payload.get("email", None)
+            code = payload.get("code", None)
 
-            if (not isinstance(subject, str) or not subject.isdecimal()) or email is None:
+            if (not isinstance(subject, str) or not subject.isdecimal()) or code is None:
                 self.__raise_credentials_error()
 
             user_id = int(subject)
-            email = str(email)
+            code = str(code)
 
-            cache_key = CacheKey.get_user_info_cache_key(email=email)
+            cache_key = CacheKey.get_user_info_cache_key(code=code)
 
             cache_data = await self.cache_manager.obtain_cache(
                 key=cache_key, parse_schema=UserEntity

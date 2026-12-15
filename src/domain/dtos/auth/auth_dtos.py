@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class LocalAccessTokenDto(BaseModel):
@@ -9,7 +9,9 @@ class LocalAccessTokenDto(BaseModel):
 
 
 class LoginDto(BaseModel):
-    email: EmailStr = Field(description="Mail for authenticating user into system")
+    code: str = Field(
+        min=1, max=10, description="Employee code for authenticating user into system"
+    )
     password: str = Field(
         min_length=8, max_length=20, description="Login password must be at least 8 characters"
     )

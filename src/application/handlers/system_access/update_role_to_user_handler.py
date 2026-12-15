@@ -83,7 +83,7 @@ class UpdateRoleToUserHandler:
             )
 
             await self.cache_manager.wipe_out_cache(
-                key=CacheKey.get_user_info_cache_key(email=user.email)
+                key=CacheKey.get_user_info_cache_key(code=user.code)
             )
 
             # Attach current role for current user

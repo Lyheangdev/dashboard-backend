@@ -91,9 +91,11 @@ class UserEntity:
     def checkIsInactive(self) -> bool:
         return self.status == EUserStatus.INACTIVE.value
 
-    # Validate whether credentials is satisy
-    def checkIsCredentialsVerified(self, *, email: str, password: str) -> bool:
-        return email == self.email and verifyPassword(password, self.password or "")
+    # Validate whether credentials is satisfied
+    def checkIsCredentialsVerified(self, *, code: str, password: str) -> bool:
+        return (code or "").lower() == (self.code or "").lower() and verifyPassword(
+            password, self.password or ""
+        )
 
     # Validate only ownership
     def checkIsOwner(self, user_id) -> bool:

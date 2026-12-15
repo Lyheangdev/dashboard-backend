@@ -48,11 +48,11 @@ class UpdateUserAccessibilityHandler:
                     detail=f"User {user.email} has alread been in {ban_text} mode!",
                 )
 
-            user_email = user.email
+            user_code = user.code
             user.isBanned = command.is_bann
 
             await self.cache_manager.wipe_out_cache(
-                key=CacheKey.get_user_info_cache_key(email=user_email)
+                key=CacheKey.get_user_info_cache_key(code=user_code)
             )
 
             await self.async_session.flush()
@@ -70,5 +70,5 @@ class UpdateUserAccessibilityHandler:
 
         return ApiSingletonResponse(
             status="success",
-            message=f"User: {user_email} has already {ban_text} by system.",
+            message=f"User: {user_code} has already {ban_text} by system.",
         )

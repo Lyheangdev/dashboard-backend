@@ -126,6 +126,20 @@ class UserRepositoy:
         submit_script = await self.session.execute(stmt)
         return submit_script.scalars().all()
 
+    # @! find user by code
+    async def find_user_by_code(self, code: str) -> UserModel | None:
+        stmt = (
+            select(UserModel)
+            .where(UserModel.code == code)
+            .options(
+                selectinload(UserModel.roles).selectinload(RoleModel.permissions),
+                selectinload(UserModel.roles).selectinload(RoleModel.views),
+                selectinload(UserModel.asset),
+            )
+        )
+        submit_script = await self.session.execute(stmt)
+        return submit_script.scalar_one_or_none()
+
     # @! find user by email
     async def find_user_by_email(self, email: str) -> UserModel | None:
         stmt = (

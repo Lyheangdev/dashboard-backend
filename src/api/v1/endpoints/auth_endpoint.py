@@ -51,5 +51,5 @@ async def login(form: LoginDto, authenticationService: AuthenticationServiceDeps
     name="Logot authenticated user | 注销登录用户",
 )
 async def logout(user: AuthenticationDeps, auth_service: AuthenticationServiceDeps):
-    await auth_service.logout(email=user.email)
+    await auth_service.logout(code=user.email)
     return ApiSingletonResponse(status="success", message="Logout success.", data=None)

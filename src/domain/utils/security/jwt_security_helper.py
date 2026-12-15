@@ -8,7 +8,7 @@ JWT_ALGORITHSM = "HS256"
 JWT_EXPIRY = 30
 
 
-def generateToken(user_id: str, email: str | None, expired_delta: timedelta | None = None):
+def generateToken(user_id: str, code: str | None, expired_delta: timedelta | None = None):
     now = dt.now(timezone.utc)
     expire_at = now + (
         expired_delta if expired_delta is not None else timedelta(minutes=JWT_EXPIRY)
@@ -20,7 +20,7 @@ def generateToken(user_id: str, email: str | None, expired_delta: timedelta | No
         "iat": now,
         "exp": expire_at,
         "type": "access",
-        "email": email,
+        "code": code,
     }
 
     return jwt.encode(payload=payload, key=JWT_SECRET_KEY, algorithm=JWT_ALGORITHSM)

@@ -64,7 +64,7 @@ class UpdateUserHandler:
                 setattr(user_model, field, value)
 
             await self.cache_manager.wipe_out_cache(
-                key=CacheKey.get_user_info_cache_key(email=user_model.email)
+                key=CacheKey.get_user_info_cache_key(code=user_model.code)
             )
 
             await self.async_session.flush()
