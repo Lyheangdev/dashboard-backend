@@ -13,6 +13,7 @@ WILDCARD_SUBSCRIBE_KEYS = [
     BasePubSubWildcardKey.OUTPUTS,
     BasePubSubWildcardKey.SUMMARY,
     BasePubSubWildcardKey.SYSTEM,
+    BasePubSubWildcardKey.CONFIG,
 ]
 
 

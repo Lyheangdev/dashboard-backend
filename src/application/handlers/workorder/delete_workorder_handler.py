@@ -63,6 +63,7 @@ class DeleteWorkorderHandler:
         # Log actor context
         setActorContext(user_id=self.user.id)
         await self.system_cache.clear_stats_cache()
+        await self.system_cache.clear_output_config_cache()
 
         return ApiSingletonResponse(
             status="success",

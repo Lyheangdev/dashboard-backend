@@ -87,7 +87,6 @@ class UpdateLineProcessHandler:
 
         # Log actor context
         setActorContext(user_id=self.user.id)
-
         await self.system_cache.clear_line_processes_cache(
             process_id=line_process_model.process_id
         )

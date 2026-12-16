@@ -8,6 +8,7 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
+from src.domain.services.system_cache_service import SystemCacheService
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.process.process_repository import ProcessRepositoy
@@ -22,6 +23,7 @@ class UpdateProcessHandler:
         auditting_service: AudittingService,
         user: UserEntity,
         process_repo: ProcessRepositoy,
+        system_cache: SystemCacheService,
     ):
         self.async_session = async_session
         self.user = user
@@ -29,6 +31,7 @@ class UpdateProcessHandler:
         self.auditting_service = auditting_service
         self.cache_manager = cache_manager
         self.process_repo = process_repo
+        self.system_cache = system_cache
 
     async def handle(self, command: UpdateProcessCommand):
         async with self.async_session.begin():
@@ -76,8 +79,9 @@ class UpdateProcessHandler:
                 action=EAction.UPDATE,
             )
 
-        # log
+        # --- log
         setActorContext(user_id=self.user.id)
+        await self.system_cache.clear_processes_cache()
 
         return ApiSingletonResponse(
             status="success", message="Update process successfully.", data=None

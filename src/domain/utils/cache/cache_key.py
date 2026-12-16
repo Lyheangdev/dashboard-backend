@@ -17,3 +17,11 @@ class CacheKey:
     @staticmethod
     def get_config_summary_yields_key() -> str:
         return "CONFIG_SUMMARY_YIELDS"
+
+    @staticmethod
+    def get_all_processes_key() -> str:
+        return "ALL_PROCESSES"
+
+    @staticmethod
+    def get_all_lines_process_by_process(*, process_id: int) -> str:
+        return f"LINES_PROCESSES_BELONG_TO_PROCESS{process_id}"

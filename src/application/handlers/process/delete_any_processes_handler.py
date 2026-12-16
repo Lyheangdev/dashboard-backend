@@ -35,6 +35,7 @@ class DeleteAnyProcessesHandler:
         self.system_cache = system_cache
 
     async def handle(self, command: DeleteAnyProcessesCommand):
+
         async with self.async_session.begin():
             process_models = await self.process_repo.find_any_processes_by_ids(
                 process_ids=command.process_ids
@@ -67,6 +68,7 @@ class DeleteAnyProcessesHandler:
 
         # --- log
         setActorContext(user_id=self.user.id)
+        await self.system_cache.clear_processes_cache()
         await self.system_cache.clear_stats_cache()
         await self.system_cache.clear_summary_yields_cache()
 

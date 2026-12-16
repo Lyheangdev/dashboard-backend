@@ -21,7 +21,7 @@ router = APIRouter(prefix="/admin/config", tags=[EApiTag.CONFIG])
 
 
 @router.get("/output", response_model=ApiSingletonResponse[OutputConfigDto], name="Output Config")
-async def get_config(
+async def get_output_related_config(
     async_session: AlchemySessionDeps, redis: RedisClientDeps, cache_manager: CacheManagerDeps
 ):
     config = ConfigService(async_session=async_session, cache_manager=cache_manager, redis=redis)
@@ -33,35 +33,35 @@ async def get_config(
     response_model=ApiSingletonResponse[LineProcessesOutputsConfigDto],
     name="lines and outputs Config",
 )
-async def get_lines_outputs(
+async def get_today_lines_outputs(
     params: Annotated[LineProcessesOutputsParams, Query()],
     async_session: AlchemySessionDeps,
     redis: RedisClientDeps,
     cache_manager: CacheManagerDeps,
 ):
     config = ConfigService(async_session=async_session, cache_manager=cache_manager, redis=redis)
-    return await config.get_output_by_process_config(
-        process_id=params.process_id, today=params.today
+    return await config.get_outputs_by_process(
+        process_id=params.process_id, today=params.today, shift=params.shift
     )
 
 
 @router.get(
-    "/processes", response_model=ApiSingletonResponse[list[ProcessDto]], name="Process Config"
+    "/processes", response_model=ApiSingletonResponse[list[ProcessDto]], name="All process"
 )
-async def get_processes_config(
+async def get_all_processes(
     async_session: AlchemySessionDeps, redis: RedisClientDeps, cache_manager: CacheManagerDeps
 ):
     config = ConfigService(async_session=async_session, cache_manager=cache_manager, redis=redis)
-    return await config.get_process_configs()
+    return await config.get_all_processes_config()
 
 
 @router.get(
     "/summary-yields",
     response_model=ApiSingletonResponse[SummaryYieldTotalDot],
-    name="Summary Yields Config",
+    name="Get all area summary yield's outputs",
 )
-async def get_summary_yields(
+async def get_today_all_area_summary_yields(
     async_session: AlchemySessionDeps, redis: RedisClientDeps, cache_manager: CacheManagerDeps
 ):
     config = ConfigService(async_session=async_session, cache_manager=cache_manager, redis=redis)
-    return await config.get_summary_yields()
+    return await config.get_summary_yield_for_all_area()

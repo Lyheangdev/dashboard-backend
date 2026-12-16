@@ -147,11 +147,7 @@ class CreateOutputHandler:
 
         # System automatically set today !
         await self.system_cache.clear_line_processes_cache(process_id=command.process_id)
-
-        await self.system_cache.clear_outputs_cache(
-            process_id=command.process_id, today=date.today()
-        )
-
+        await self.system_cache.clear_outputs_cache(process_id=command.process_id)
         await self.system_cache.clear_summary_yields_cache()
 
         # --- log

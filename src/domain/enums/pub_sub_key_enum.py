@@ -8,6 +8,7 @@ class BasePubSubWildcardKey(StrEnum):
     OUTPUTS = "OUTPUTS_*"
     SUMMARY = "SUMMARY_*"
     SYSTEM = "SYSTEM_*"
+    CONFIG = "CONFIG_*"
 
 
 class PubSubKey(StrEnum):
@@ -19,3 +20,4 @@ class PubSubKey(StrEnum):
     OUTPUTS_LINE_PROCESS = "OUTPUTS_LINE_PROCESS"
     SUMMARY_YEILD = "SUMMARY_YEILD"
     SYSTEM_REFRESH = "SYSTEM_REFRESH"
+    CONFIG_PROCESSES = "CONFIG_PROCESSES"

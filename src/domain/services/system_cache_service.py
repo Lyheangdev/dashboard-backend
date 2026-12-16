@@ -5,19 +5,14 @@ from redis.asyncio import Redis
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from src.domain.dtos.config.config_dtos import ClientContextDto
-from src.domain.dtos.joborder.joborder_dtos import JobOrderDto
-from src.domain.dtos.line_process.line_process_dtos import LineProcessFlatDto
-from src.domain.dtos.output.output_dtos import OutputDto
-from src.domain.dtos.process.process_dtos import ProcessDto
-from src.domain.dtos.project.project_dtos import ProjectDto
 from src.domain.dtos.pub_sub_dtos import SSEEventBroker
-from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
 from src.domain.enums.pub_sub_key_enum import PubSubKey
 from src.domain.services.config_service import ConfigService
 from src.domain.services.stats_service import StatsService
 from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.domain.utils.publish_helper import publish_event
+from src.domain.utils.time_helper import get_system_determine_shift, get_system_determine_today
 
 
 class SystemCacheService:
@@ -42,7 +37,7 @@ class SystemCacheService:
             async_session=self.async_session, cache_manager=self.cache_manager, redis=self.redis
         )
 
-        summary_yield_result = await output_config_service.query_summary_yields()
+        summary_yield_result = await output_config_service.query_all_area_summary_yields()
 
         # --- Publish to redis and send to frontend through SSE event
         await publish_event(
@@ -90,14 +85,16 @@ class SystemCacheService:
 
     async def run_line_processes_processsing(self, process_id: int):
         # --- clear general stats
-        # stats_key = CacheKey.get_general_stats_cache_key()
-        # await self.cache_manager.wipe_out_cache(key=stats_key)
-        # --- revalidate general stats
+        cache_key = CacheKey.get_all_lines_process_by_process(process_id=process_id)
+        await self.cache_manager.wipe_out_cache(key=cache_key)
+
         config_service = ConfigService(
-            async_session=self.async_session, cache_manager=self.cache_manager, redis=self.redis
+            async_session=self.async_session,
+            cache_manager=self.cache_manager,
+            redis=self.redis,
         )
 
-        line_processes = await config_service.query_line_processes(process_id=process_id)
+        line_processes = await config_service.query_current_process_lines(process_id=process_id)
 
         # --- Publish to redis and send to frontend through SSE event
         await publish_event(
@@ -105,30 +102,19 @@ class SystemCacheService:
             redis=self.redis,
             schema=SSEEventBroker(
                 event=PubSubKey.LINE_PROCESSES,
-                message=[
-                    LineProcessFlatDto(
-                        line_id=lp.id,
-                        line_name=lp.line.name if lp.line is not None else None,
-                        line_status=lp.status if lp.line is not None else None,
-                        process_id=lp.process.id if lp.process is not None else None,
-                        process_name=lp.process.process if lp.process is not None else None,
-                    )
-                    for lp in line_processes
-                ]
-                if len(line_processes) > 0
-                else [],
+                message=line_processes,
                 optional=ClientContextDto(process_id=process_id),
             ),
         )
 
-    async def run_outputs_processsing(self, process_id: int, today: date):
+    async def run_outputs_processsing(self, process_id: int, today: date, shift: int):
         # --- revalidate general stats
         config_service = ConfigService(
             async_session=self.async_session, cache_manager=self.cache_manager, redis=self.redis
         )
 
         (__, outputs) = await config_service.query_line_processes_and_outputs(
-            process_id=process_id, today=today
+            process_id=process_id, today=today, shift=shift
         )
 
         # --- Publish to redis and send to frontend through SSE event
@@ -137,81 +123,27 @@ class SystemCacheService:
             redis=self.redis,
             schema=SSEEventBroker(
                 event=PubSubKey.OUTPUTS_LINE_PROCESS,
-                message=[
-                    OutputDto(
-                        id=o.id,
-                        process=ProcessDto(
-                            id=o.process.id,
-                            process=o.process.process,
-                            note=o.process.note,
-                        )
-                        if o.process is not None
-                        else None,
-                        workorder=WorkOrderDto(
-                            id=o.workorder.id,
-                            project_id=o.project_id,
-                            code=o.workorder.code,
-                            status=o.workorder.status,
-                            note=o.workorder.note,
-                        )
-                        if o.workorder is not None
-                        else None,
-                        joborder=JobOrderDto(
-                            id=o.joborder.id,
-                            workorder_id=o.workorder_id,
-                            code=o.joborder.code,
-                            qty=o.joborder.qty,
-                            note=o.joborder.note,
-                        )
-                        if o.joborder is not None
-                        else None,
-                        project=ProjectDto(
-                            id=o.project.id,
-                            name=o.project.name,
-                            customer_id=None,
-                            note=o.project.note,
-                            unit_per_hour=o.project.unit_per_hour or 0,
-                        )
-                        if o.project is not None
-                        else None,
-                        downtime_info_id=o.downtime_info_id,
-                        defection_info_id=o.defection_info_id,
-                        location_id=o.location_id,
-                        line_process=LineProcessFlatDto(
-                            line_id=o.line_process.id,
-                            process_id=o.line_process.process_id
-                            if o.line_process is not None
-                            else None,
-                            line_name=o.line_process.line.name
-                            if o.line_process.line is not None
-                            else None,
-                            line_status=o.line_process.status,
-                            process_name=o.line_process.process.process
-                            if o.line_process.process
-                            else None,
-                        )
-                        if o.line_process is not None
-                        else None,
-                        shift=o.shift,
-                        cycle_time=o.cycle_time,
-                        operation_ratio=o.operation_ratio,
-                        output_actual=o.output_actual,
-                        output_yield=o.output_yield,
-                        downtime_minutes=o.downtime_minutes,
-                        defect_qty=o.defect_qty,
-                        publish_date=o.publish_date,
-                        remark=o.remark,
-                        status=o.status,
-                        start_datetime=o.start_datetime,
-                        end_datetime=o.end_datetime,
-                        created_at=o.created_at,
-                    )
-                    for o in (outputs or [])
-                ]
-                if len(outputs) > 0
-                else [],
+                message=outputs,
                 optional=ClientContextDto(process_id=process_id),
             ),
+        )
+
+    async def run_processes_processing(self):
+        # --- revalidate general stats
+        cache_key = CacheKey.get_all_processes_key()
+        await self.cache_manager.wipe_out_cache(key=cache_key)
+
+        config_service = ConfigService(
+            async_session=self.async_session, cache_manager=self.cache_manager, redis=self.redis
+        )
+
+        all_processes = await config_service.query_all_processes_config()
+
+        # --- Publish to redis and send to frontend through SSE event
+        await publish_event(
+            channel=PubSubKey.CONFIG_PROCESSES,
+            redis=self.redis,
+            schema=SSEEventBroker(event=PubSubKey.CONFIG_PROCESSES, message=all_processes),
         )
 
     # --- run stats processing in background
@@ -230,15 +162,22 @@ class SystemCacheService:
         # --- run configs processing in background
         self.backgroundTask.add_task(self.run_line_processes_processsing, process_id=process_id)
 
-    async def clear_outputs_cache(self, *, process_id: int, today: date):
+    async def clear_outputs_cache(self, *, process_id: int):
+        # Noted important for today and shift, system is automatically determined based on
+        # Time defined, please check it in time_helper.py file for more detail
+        today = get_system_determine_today()
+        shift = get_system_determine_shift()
+
         # --- run configs processing in background
         self.backgroundTask.add_task(
-            self.run_outputs_processsing, process_id=process_id, today=today
+            self.run_outputs_processsing, process_id=process_id, today=today, shift=shift
         )
+
+    async def clear_processes_cache(self):
+        self.backgroundTask.add_task(self.run_processes_processing)
 
     async def clear_common_caches(self):
         # --- run stats processing in background
         self.backgroundTask.add_task(self.run_general_stats_cache_processing)
-
         # --- run configs processing in background
         self.backgroundTask.add_task(self.run_general_output_config_processing)

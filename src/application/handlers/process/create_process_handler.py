@@ -9,6 +9,7 @@ from src.domain.entities.user_entity import UserEntity
 from src.domain.enums.authorities_enum import EAction, EResource
 from src.domain.services.auditing_service import AudittingService
 from src.domain.services.system_cache_service import SystemCacheService
+from src.domain.utils.cache.cache_key import CacheKey
 from src.domain.utils.cache.redis_helper import CacheManager
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.models.process.process_model import ProcessModel
@@ -59,6 +60,7 @@ class CreateProcessHandler:
 
         # log
         setActorContext(user_id=self.user.id)
+        await self.system_cache.clear_processes_cache()
         await self.system_cache.clear_stats_cache()
         await self.system_cache.clear_summary_yields_cache()
 

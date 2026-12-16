@@ -13,6 +13,7 @@ from src.domain.dtos.output.output_dtos import OutputDto
 from src.domain.dtos.process.process_dtos import ProcessDto
 from src.domain.dtos.project.project_dtos import ProjectDto
 from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
+from src.domain.enums.api_entities.api_shift_entiry_enum import EShift
 
 
 class OutputConfigDto(BaseModel):
@@ -29,6 +30,7 @@ class OutputConfigDto(BaseModel):
 class LineProcessesOutputsParams(BaseModel):
     process_id: int = Field(ge=0, description="Process id, ex: 1,2,3 ...")
     today: date = Field(description="Supported format:YYYY-MM-DD, ex: 2026-12-09")
+    shift: EShift = Field(default=EShift.DAY_SHIFT, description="1 = Day shift, 2 = Night shift")
 
 
 class LineProcessesOutputsConfigDto(BaseModel):

@@ -4,6 +4,7 @@ from sqlalchemy import and_, delete, func, literal, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
+from src.domain.enums.api_entities.api_shift_entiry_enum import EShift
 from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.line_process.line_process_model import LineProcessModel
 from src.infrastructure.models.output.output_model import OutputModel
@@ -16,7 +17,7 @@ class OutputRepository:
         self.session = async_session
 
     # Summary yield for all processes from outputs
-    async def summary_yeilds(self):
+    async def summary_yeilds(self, today: date):
         shifts = (
             select(literal(1).label("shift"))
             .union_all(select(literal(2).label("shift")))
@@ -37,7 +38,7 @@ class OutputRepository:
                 and_(
                     OutputModel.process_id == ProcessModel.id,
                     OutputModel.shift == shifts.c.shift,
-                    OutputModel.publish_date == date.today(),
+                    OutputModel.publish_date == today,
                 ),
             )
             .group_by(ProcessModel.id, ProcessModel.process, shifts.c.shift)
@@ -55,8 +56,8 @@ class OutputRepository:
         return model
 
     # Find output by process lines
-    async def find_latest_outputs_by_process_lines(
-        self, line_process_ids: list[int], today: date
+    async def find_latest_outputs_by_process(
+        self, line_process_ids: list[int], today: date, shift: int = EShift.DAY_SHIFT
     ):
         stmt = (
             select(OutputModel)
@@ -64,6 +65,7 @@ class OutputRepository:
             .where(
                 OutputModel.line_process_id.in_(line_process_ids),
                 OutputModel.publish_date == today,
+                OutputModel.shift == shift,
             )
             .options(
                 selectinload(OutputModel.process),
