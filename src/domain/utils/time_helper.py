@@ -24,7 +24,7 @@ def get_system_determine_today():
 
 
 def get_system_determine_shift():
-    current_time = datetime.now().time()
+    current_time = datetime.now(ZoneInfo("Asia/Phnom_Penh")).time()
 
     if time(8, 0) <= current_time < time(20, 0):
         return EShift.DAY_SHIFT
