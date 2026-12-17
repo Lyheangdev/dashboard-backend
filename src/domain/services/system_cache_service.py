@@ -113,9 +113,6 @@ class SystemCacheService:
             async_session=self.async_session, cache_manager=self.cache_manager, redis=self.redis
         )
 
-        print("------------ xxxx ---------")
-        print(f"today: {today} -- shift: {shift}")
-
         (__, outputs) = await config_service.query_line_processes_and_outputs(
             process_id=process_id, today=today, shift=shift
         )
