@@ -11,7 +11,6 @@ def getCurrentTime() -> str:
 
 CAMBODIA_TZ = ZoneInfo("Asia/Phnom_Penh")
 
-
 def to_utc(dt: datetime):
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=CAMBODIA_TZ)

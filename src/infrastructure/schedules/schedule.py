@@ -1,3 +1,5 @@
+from zoneinfo import ZoneInfo
+
 from apscheduler.schedulers.asyncio import AsyncIOScheduler
 from apscheduler.triggers.cron import CronTrigger
 
@@ -9,7 +11,9 @@ from src.domain.dtos.pub_sub_dtos import SSEEventBroker
 from src.domain.enums.pub_sub_key_enum import PubSubKey
 from src.domain.utils.publish_helper import publish_event
 
-scheduler = AsyncIOScheduler(timezone="Asia/Phnom_Penh")
+# Explicitly define Cambodia timezone
+CAMBODIA_TZ = ZoneInfo("Asia/Phnom_Penh")
+scheduler = AsyncIOScheduler(timezone=CAMBODIA_TZ)
 
 
 # --- Just temperary
@@ -35,7 +39,7 @@ def start_scheduler(redis: Redis):
 
     scheduler.add_job(
         refresh_system,
-        trigger=CronTrigger(hour="8,20", minute=0),
+        trigger=CronTrigger(hour="8,20", minute=0, timezone=CAMBODIA_TZ),
         id="schedule-run-twice-daily",
         replace_existing=True,
         max_instances=1,
