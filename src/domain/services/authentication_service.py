@@ -16,6 +16,7 @@ from src.domain.utils.security.jwt_security_helper import (
     generateToken,
 )
 from src.domain.utils.security.rate_limit_helper import RateLimiter
+from src.infrastructure.config.settings import settings
 from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.user.user_repository import UserRepositoy
 
@@ -167,8 +168,8 @@ class AuthenticationService:
             value=access_token,
             max_age=1800,
             httponly=True,
-            secure=False,
-            samesite="lax",
+            secure=True if settings.MODE == "production" else False,
+            samesite="none" if settings.MODE == "production" else "lax",
             path="/",
         )
 
