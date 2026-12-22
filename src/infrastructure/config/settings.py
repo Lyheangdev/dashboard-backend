@@ -10,11 +10,17 @@ class Settings(BaseSettings):
     POSTGRES_USERNAME: str
     POSTGRES_PASSWORD: str
     POSTGRES_DATABASE: str
+    POSTGRES_SSLMODE: bool = False
+    POSTGRES_CHANNEL_BINDING: bool = False
 
     REDIS_HOST: str = "localhost"
     REDIS_PORT: int = 6379
     REDIS_PASSWORD: str
     REDIS_DECODE_RESPONSE: bool = True
+    REDIS_ENABLE_SSL: bool = False
+
+    # sse: seconds
+    SSE_PING_INTERVAL: int = 30
 
     model_config = SettingsConfigDict(
         env_file=".env",

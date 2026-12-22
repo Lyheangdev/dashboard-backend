@@ -1,3 +1,4 @@
+import certifi
 from fastapi import HTTPException, Request, status
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
@@ -19,6 +20,8 @@ class RedisConnector:
             host=settings.REDIS_HOST,
             port=settings.REDIS_PORT,
             password=settings.REDIS_PASSWORD,
+            ssl=True,
+            ssl_ca_certs=certifi.where(),
             decode_responses=settings.REDIS_DECODE_RESPONSE,
         )
 

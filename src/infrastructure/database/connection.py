@@ -17,7 +17,15 @@ class BaseModel(DeclarativeBase):
 
 
 class PostGresConnector:
-    CONNECTION_STRING = f"postgresql+asyncpg://{settings.POSTGRES_USERNAME}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DATABASE}"
+    IS_SSL_MODE_SSL_RQUIRE = bool(settings.POSTGRES_SSLMODE) if "sslmode=require" else ""
+
+    IS_CHANNEL_BINDING_REQUIRE = (
+        bool(settings.POSTGRES_CHANNEL_BINDING) if "&channel_binding=require" else ""
+    )
+
+    QUERY_STRING_CONFIG = f"{IS_SSL_MODE_SSL_RQUIRE}${IS_CHANNEL_BINDING_REQUIRE}"
+
+    CONNECTION_STRING = f"postgresql+asyncpg://{settings.POSTGRES_USERNAME}:{settings.POSTGRES_PASSWORD}@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}/{settings.POSTGRES_DATABASE}?{QUERY_STRING_CONFIG}"
 
     def __init__(self):
 

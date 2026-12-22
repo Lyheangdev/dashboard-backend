@@ -5,6 +5,7 @@ from fastapi import Request
 from redis.asyncio import Redis
 
 from src.domain.enums.pub_sub_key_enum import BasePubSubWildcardKey
+from src.infrastructure.config.settings import settings
 
 WILDCARD_SUBSCRIBE_KEYS = [
     BasePubSubWildcardKey.USER,
@@ -52,14 +53,14 @@ async def sseGenerator(*, request: Request, redis_client: Redis):
                 if isinstance(channel, bytes):
                     channel = channel.decode("utf-8")
 
-                print(f"[REDIS EVENT] Channel: {channel}")
+                # print(f"[REDIS EVENT] Channel: {channel}")
 
                 # Ensure valid SSE formatting
                 yield f"data: {data}\n\n"
 
                 last_ping = time.monotonic()
 
-            elif time.monotonic() - last_ping >= 10:
+            elif time.monotonic() - last_ping >= (settings.SSE_PING_INTERVAL or 30):
                 yield ": ping\n\n"
                 last_ping = time.monotonic()
 
