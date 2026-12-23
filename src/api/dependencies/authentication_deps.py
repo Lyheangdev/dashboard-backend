@@ -11,7 +11,9 @@ from src.domain.services.authentication_service import (
     AuthenticationService,
 )
 
-authorization_scheme = OAuth2PasswordBearer(tokenUrl="/api/v1/auth/local/login", auto_error=False)
+authorization_scheme = OAuth2PasswordBearer(
+    tokenUrl="/backend/api/v1/auth/local/login", auto_error=False
+)
 
 
 def getBearerToken(token: Annotated[str, Depends(authorization_scheme)]):
