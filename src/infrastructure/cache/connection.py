@@ -20,8 +20,8 @@ class RedisConnector:
             host=settings.REDIS_HOST,
             port=settings.REDIS_PORT,
             password=settings.REDIS_PASSWORD,
-            ssl=True,
-            ssl_ca_certs=certifi.where(),
+            ssl=bool(settings.REDIS_ENABLE_SSL) or False,
+            ssl_ca_certs=certifi.where() if bool(settings.REDIS_ENABLE_SSL) else None,
             decode_responses=settings.REDIS_DECODE_RESPONSE,
         )
 
