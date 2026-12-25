@@ -34,7 +34,7 @@ class DeleteCustomerHandler:
 
     async def handle(self, command: DeleteCustomerCommand):
         async with self.async_session.begin():
-            customer_model = await self.customer_repo.find_customer_by_id(
+            customer_model = await self.customer_repo.find_one_by_id(
                 customer_id=command.customer_id
             )
 
@@ -50,7 +50,7 @@ class DeleteCustomerHandler:
                     detail="Ownership restriction, you can not update others's record!.",
                 )
 
-            await self.customer_repo.delete_customer_by_id(customer_id=command.customer_id)
+            await self.customer_repo.delete_one_by_id(customer_id=command.customer_id)
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,
                 role=self.user.role,

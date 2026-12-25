@@ -27,7 +27,7 @@ class GetWorkorderHandler:
 
     async def handle(self, query: GetWorkorderQuery):
         async with self.async_session.begin():
-            workorder = await self.workorder_repo.find_workorder_by_id(
+            workorder = await self.workorder_repo.find_one_by_id(
                 workorder_id=query.workorder_id
             )
 

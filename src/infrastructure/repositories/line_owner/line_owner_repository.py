@@ -10,15 +10,13 @@ class LineOwnerRepository:
     def __init__(self, async_session: AsyncSession):
         self.session = async_session
 
-    # Create line owner
-    async def create_line_owner(self, model: LineOwnerModel) -> LineOwnerModel:
+    async def insert_one(self, model: LineOwnerModel) -> LineOwnerModel:
         self.session.add(model)
         await self.session.flush()
         await self.session.refresh(model)
         return model
 
-    # Find all line owners
-    async def find_all_line_owners(self, page_size: int, offset: int) -> list[LineOwnerModel]:
+    async def find_all_with_pagination(self, page_size: int, offset: int) -> list[LineOwnerModel]:
         stmt = (
             select(LineOwnerModel)
             .options(
@@ -26,28 +24,28 @@ class LineOwnerRepository:
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.process),
             )
+            .order_by(LineOwnerModel.created_at.desc())
             .offset(offset)
             .limit(page_size)
         )
-        return (await self.session.scalars(stmt)).all()
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
 
-    # Find line owner by ID
-    async def find_line_owner_by_owner_and_line_process(
+    async def find_one_by_id_and_line_process_id(
         self, owner_id: int, line_process_id: int
     ) -> LineOwnerModel | None:
-        return await self.session.scalar(
-            select(LineOwnerModel).where(
-                LineOwnerModel.owner_id == owner_id,
-                LineOwnerModel.line_process_id == line_process_id,
-            )
+        stmt = select(LineOwnerModel).where(
+            LineOwnerModel.owner_id == owner_id,
+            LineOwnerModel.line_process_id == line_process_id,
         )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalar_one_or_none()
 
-    # Find line owner by id
-    async def find_line_owner_by_id(
+    async def find_one_by_id(
         self,
         line_owner_id: int,
     ) -> LineOwnerModel | None:
-        return await self.session.scalar(
+        stmt = (
             select(LineOwnerModel)
             .where(LineOwnerModel.id == line_owner_id)
             .options(
@@ -56,28 +54,30 @@ class LineOwnerRepository:
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.process),
             )
         )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalar_one_or_none()
 
-    # Find line owners by IDs
-    async def find_any_line_owners_by_ids(
+    async def find_some_by_ids(
         self,
         line_owner_ids: list[int],
     ) -> list[LineOwnerModel]:
-        stmt = select(LineOwnerModel).where(LineOwnerModel.id.in_(line_owner_ids))
-        return (await self.session.scalars(stmt)).all()
-
-    # Delete line owner by ID
-    async def delete_line_owner_by_id(self, line_owner_id: int) -> None:
-        await self.session.execute(
-            delete(LineOwnerModel).where(LineOwnerModel.id == line_owner_id)
+        stmt = (
+            select(LineOwnerModel)
+            .where(LineOwnerModel.id.in_(line_owner_ids))
+            .order_by(LineOwnerModel.created_at.desc())
         )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
+
+    async def delete_one_by_id(self, line_owner_id: int) -> None:
+        stmt = delete(LineOwnerModel).where(LineOwnerModel.id == line_owner_id)
+        await self.session.execute(stmt)
         await self.session.flush()
 
-    # Delete line owners by IDs
-    async def delete_any_line_owners_by_ids(
+    async def delete_any_by_ids(
         self,
         line_owner_ids: list[int],
     ) -> None:
-        await self.session.execute(
-            delete(LineOwnerModel).where(LineOwnerModel.id.in_(line_owner_ids))
-        )
+        stmt = delete(LineOwnerModel).where(LineOwnerModel.id.in_(line_owner_ids))
+        await self.session.execute(stmt)
         await self.session.flush()

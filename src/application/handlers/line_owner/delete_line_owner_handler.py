@@ -34,7 +34,7 @@ class DeleteLineOwnerHandler:
 
     async def handle(self, command: DeleteLineOwnerCommand):
         async with self.async_session.begin():
-            line_owner_model = await self.line_owner_repo.find_line_owner_by_id(
+            line_owner_model = await self.line_owner_repo.find_one_by_id(
                 line_owner_id=command.line_owner_id
             )
 
@@ -51,7 +51,7 @@ class DeleteLineOwnerHandler:
                     detail="Only the record owner can perform this action.",
                 )
 
-            await self.line_owner_repo.delete_line_owner_by_id(
+            await self.line_owner_repo.delete_one_by_id(
                 line_owner_id=command.line_owner_id
             )
 

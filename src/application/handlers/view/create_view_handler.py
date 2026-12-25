@@ -14,7 +14,7 @@ class CreateViewHandler:
 
     async def handle(self, command: CreateViewCommand):
         async with self.async_session.begin():
-            view_model = await self.view_repo.find_view_by_menu(menu=command.menu)
+            view_model = await self.view_repo.find_one_by_name(menu=command.menu)
 
             if view_model is not None:
                 raise HTTPException(
@@ -26,7 +26,7 @@ class CreateViewHandler:
             view_new_model.note = command.note
             view_new_model.miscellaneous = command.miscellaneous
 
-            await self.view_repo.create_view(model=view_new_model)
+            await self.view_repo.insert_one(model=view_new_model)
 
         return ApiSingletonResponse(
             status="success",

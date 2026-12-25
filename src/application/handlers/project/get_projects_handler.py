@@ -28,7 +28,7 @@ class GetProjectsHandler:
 
     async def handle(self, query: GetProjectsQuery):
         async with self.async_session.begin():
-            projects = await self.project_repo.find_all_projects(
+            projects = await self.project_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),

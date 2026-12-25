@@ -46,7 +46,7 @@ class UpdateOutputHandler:
 
     async def handle(self, command: UpdateOutputCommand):
         async with self.async_session.begin():
-            output_model = await self.output_repo.find_output_by_id(output_id=command.output_id)
+            output_model = await self.output_repo.find_one_by_id(output_id=command.output_id)
 
             if output_model is None:
                 raise HTTPException(
@@ -71,7 +71,7 @@ class UpdateOutputHandler:
                     detail="Sorry, this output is already closed.",
                 )
 
-            line_process = await self.line_process_repo.find_line_process_by_id(
+            line_process = await self.line_process_repo.find_one_by_id(
                 line_process_id=output_model.line_process_id
             )
 

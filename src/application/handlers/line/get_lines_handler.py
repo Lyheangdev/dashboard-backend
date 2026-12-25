@@ -28,7 +28,7 @@ class GetLinesHandler:
 
     async def handle(self, query: GetLinesQuery):
         async with self.async_session.begin():
-            lines = await self.line_repo.find_all_lines(
+            lines = await self.line_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(

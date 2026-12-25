@@ -39,7 +39,7 @@ class UpdateLineProcessHandler:
 
     async def handle(self, command: UpdateLineProcessCommand):
         async with self.async_session.begin():
-            line_process_model = await self.line_process_repo.find_line_process_by_id(
+            line_process_model = await self.line_process_repo.find_one_by_id(
                 line_process_id=command.line_process_id
             )
 

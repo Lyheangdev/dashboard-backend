@@ -37,7 +37,7 @@ class DeleteAnyProcessesHandler:
     async def handle(self, command: DeleteAnyProcessesCommand):
 
         async with self.async_session.begin():
-            process_models = await self.process_repo.find_any_processes_by_ids(
+            process_models = await self.process_repo.find_some_by_ids(
                 process_ids=command.process_ids
             )
 
@@ -58,7 +58,7 @@ class DeleteAnyProcessesHandler:
                     detail="Ownership restriction, there are some others's records!.",
                 )
 
-            await self.process_repo.delete_any_processes_by_ids(process_ids=command.process_ids)
+            await self.process_repo.delete_any_by_ids(process_ids=command.process_ids)
             await self.audittig_service.snapshot_auditting(
                 name=self.user.full_name,
                 role=self.user.role,

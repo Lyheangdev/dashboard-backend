@@ -31,7 +31,7 @@ class DeleteAnyLinesHandler:
 
     async def handle(self, command: DeleteAnyLinesCommand):
         async with self.async_session.begin():
-            line_models = await self.line_repo.find_any_lines_by_ids(line_ids=command.line_ids)
+            line_models = await self.line_repo.find_some_by_ids(line_ids=command.line_ids)
 
             if len(line_models) == 0:
                 raise HTTPException(
@@ -51,7 +51,7 @@ class DeleteAnyLinesHandler:
                     detail="Ownership restriction, there are some others' records!",
                 )
 
-            await self.line_repo.delete_any_lines_by_ids(line_ids=command.line_ids)
+            await self.line_repo.delete_any_by_ids(line_ids=command.line_ids)
 
             await self.audittig_service.snapshot_auditting(
                 name=self.user.full_name,

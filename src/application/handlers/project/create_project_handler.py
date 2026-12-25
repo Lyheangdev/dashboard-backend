@@ -36,7 +36,7 @@ class CreateProjectHandler:
 
     async def handle(self, command: CreateProjectCommand):
         async with self.async_session.begin():
-            project = await self.project_repo.find_project_by_name(name=command.name)
+            project = await self.project_repo.find_one_by_name(name=command.name)
 
             if project is not None:
                 raise HTTPException(
@@ -50,7 +50,7 @@ class CreateProjectHandler:
             project_model.note = command.note
             project_model.creator_id = self.user.id
 
-            result = await self.project_repo.create_project(model=project_model)
+            result = await self.project_repo.insert_one(model=project_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

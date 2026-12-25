@@ -36,7 +36,7 @@ class CreateWorkOrderHandler:
 
     async def handle(self, command: CreateWorkorderCommand):
         async with self.async_session.begin():
-            workorder = await self.workorder_repo.find_workorder_by_project_id_and_code(
+            workorder = await self.workorder_repo.find_one_by_params(
                 project_id=command.project_id, code=command.code
             )
 
@@ -53,7 +53,7 @@ class CreateWorkOrderHandler:
             workorder_model.note = command.note
             workorder_model.creator_id = self.user.id
 
-            result = await self.workorder_repo.create_workorder(model=workorder_model)
+            result = await self.workorder_repo.insert_one(model=workorder_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

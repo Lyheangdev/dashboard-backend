@@ -34,7 +34,7 @@ class DeleteProcessHandler:
 
     async def handle(self, command: DeleteProcessCommand):
         async with self.async_session.begin():
-            process_model = await self.process_repo.find_process_by_id(
+            process_model = await self.process_repo.find_one_by_id(
                 process_id=command.process_id
             )
 
@@ -50,7 +50,7 @@ class DeleteProcessHandler:
                     detail="Ownership restriction, you can not update others's record!.",
                 )
 
-            await self.process_repo.delete_process_by_id(process_id=command.process_id)
+            await self.process_repo.delete_one_by_id(process_id=command.process_id)
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,
                 role=self.user.role,

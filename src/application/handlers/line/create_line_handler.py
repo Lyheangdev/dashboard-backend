@@ -33,7 +33,7 @@ class CreateLineHandler:
 
     async def handle(self, command: CreateLineCommand):
         async with self.async_session.begin():
-            line = await self.line_repo.find_line_by_name(name=command.name)
+            line = await self.line_repo.find_one_by_name(name=command.name)
 
             if line is not None:
                 raise HTTPException(
@@ -46,7 +46,7 @@ class CreateLineHandler:
             line_model.note = command.note
             line_model.creator_id = self.user.id
 
-            result = await self.line_repo.create_line(model=line_model)
+            result = await self.line_repo.insert_one(model=line_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

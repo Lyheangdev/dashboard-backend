@@ -29,7 +29,7 @@ class GetDefectionInfoHandler:
 
     async def handle(self, query: GetDefectionInfoQuery):
         async with self.async_session.begin():
-            defection_info = await self.defection_info_repo.find_defection_info_by_id(
+            defection_info = await self.defection_info_repo.find_one_by_id(
                 defection_info_id=query.defection_info_id
             )
 

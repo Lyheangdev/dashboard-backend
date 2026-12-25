@@ -40,7 +40,7 @@ class CreateLineProcessHandler:
 
     async def handle(self, command: CreateLineProcessCommand):
         async with self.async_session.begin():
-            line_process = await self.line_process_repo.find_line_process_by_process_and_line(
+            line_process = await self.line_process_repo.find_one_by_id_and_line_id(
                 process_id=command.process_id, line_id=command.line_id
             )
 
@@ -57,7 +57,7 @@ class CreateLineProcessHandler:
             line_process_model.remark = command.remark
             line_process_model.creator_id = self.user.id
 
-            result = await self.line_process_repo.create_line_process(model=line_process_model)
+            result = await self.line_process_repo.insert_one(model=line_process_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

@@ -5,7 +5,7 @@ init:
 	uv init
 
 dev:
-	uv run fastapi dev --host 0.0.0.0 --port 8000
+	uv run fastapi dev --host localhost --port 8000
 
 prod: 
 	uv run uvicorn src.main:app --host 0.0.0.0 --port 8000

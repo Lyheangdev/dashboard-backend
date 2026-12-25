@@ -27,7 +27,7 @@ class GetCustomerHandler:
 
     async def handle(self, query: GetCustomerQuery):
         async with self.async_session.begin():
-            customer = await self.customer_repo.find_customer_by_id(customer_id=query.customer_id)
+            customer = await self.customer_repo.find_one_by_id(customer_id=query.customer_id)
 
         # log
         setActorContext(user_id=self.user.id)

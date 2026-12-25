@@ -33,7 +33,7 @@ class DeleteAnyJobOrdersHandler:
 
     async def handle(self, command: DeleteAnyJobOrdersCommand):
         async with self.async_session.begin():
-            joborder_models = await self.joborder_repo.find_any_joborders_by_ids(
+            joborder_models = await self.joborder_repo.find_some_by_ids(
                 joborder_ids=command.joborder_ids
             )
 
@@ -55,7 +55,7 @@ class DeleteAnyJobOrdersHandler:
                     detail="Ownership restriction, there are some others' records!",
                 )
 
-            await self.joborder_repo.delete_any_joborders_by_ids(
+            await self.joborder_repo.delete_any_by_ids(
                 joborder_ids=command.joborder_ids
             )
 

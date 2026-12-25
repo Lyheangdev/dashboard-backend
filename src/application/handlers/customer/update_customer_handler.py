@@ -32,7 +32,7 @@ class UpdateCustomerHandler:
 
     async def handle(self, command: UpdateCustomerCommand):
         async with self.async_session.begin():
-            customer_model = await self.customer_repo.find_customer_by_id(
+            customer_model = await self.customer_repo.find_one_by_id(
                 customer_id=command.customer_id
             )
 

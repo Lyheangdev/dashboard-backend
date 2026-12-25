@@ -38,7 +38,7 @@ class DeleteAnyLineProcessesProcessHandler:
 
     async def handle(self, command: DeleteAnyLineProcessesCommand):
         async with self.async_session.begin():
-            line_process_models = await self.line_process_repo.find_any_line_processes_by_ids(
+            line_process_models = await self.line_process_repo.find_some_by_ids(
                 line_process_ids=command.line_process_ids
             )
 
@@ -62,7 +62,7 @@ class DeleteAnyLineProcessesProcessHandler:
                     detail="Ownership restriction, there are some others' records!",
                 )
 
-            await self.line_process_repo.delete_any_line_processes_by_ids(
+            await self.line_process_repo.delete_any_by_ids(
                 line_process_ids=command.line_process_ids
             )
 

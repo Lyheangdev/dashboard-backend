@@ -29,7 +29,7 @@ class GetLineOwnersHandler:
 
     async def handle(self, query: GetLineOwnersQuery):
         async with self.async_session.begin():
-            line_owners = await self.line_owner_repo.find_all_line_owners(
+            line_owners = await self.line_owner_repo.find_all_with_pagination(
                 page_size=query.page_size,
                 offset=calculateOffset(
                     page=query.page,

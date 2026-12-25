@@ -37,7 +37,7 @@ class CreateCustomerHandler:
 
     async def handle(self, command: CreateCustomerCommand):
         async with self.async_session.begin():
-            customer = await self.customer_repo.find_customer_by_name(name=command.name)
+            customer = await self.customer_repo.find_one_by_name(name=command.name)
 
             if customer is not None:
                 raise HTTPException(
@@ -49,7 +49,7 @@ class CreateCustomerHandler:
             customer_model.description = command.description
             customer_model.creator_id = self.user.id
 
-            result = await self.customer_repo.create_customer(model=customer_model)
+            result = await self.customer_repo.insert_one(model=customer_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

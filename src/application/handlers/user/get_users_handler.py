@@ -18,7 +18,7 @@ class GetUsersHandler:
 
     async def handle(self, query: GetUsersQuery):
         async with self.async_session.begin():
-            result = await self.user_repo.find_all_users_with_filter(
+            result = await self.user_repo.find_all_with_pagination(
                 is_superadmin=self.user.checkIsSuperadmin,
                 user_id=self.user.id,
                 page_size=query.page_size,

@@ -33,7 +33,7 @@ class GetLineProcessHandler:
 
     async def handle(self, query: GetLineProcessQuery):
         async with self.async_session.begin():
-            line_process = await self.line_process_repo.find_line_process_by_id(
+            line_process = await self.line_process_repo.find_one_by_id(
                 line_process_id=query.line_process_id
             )
 

@@ -31,7 +31,7 @@ class AddRoleToUserHandler:
     async def handle(self, command: AddRoleToUserCommand):
 
         async with self.async_session.begin():
-            user = await self.user_repo.find_user_by_id(id=command.user_id)
+            user = await self.user_repo.fine_one_by_id(id=command.user_id)
 
             if user is None:
                 raise HTTPException(

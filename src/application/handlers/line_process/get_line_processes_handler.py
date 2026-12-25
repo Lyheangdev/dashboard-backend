@@ -37,7 +37,7 @@ class GetLineProcessesHandler:
 
     async def handle(self, query: GetLineProcessesQuery):
         async with self.async_session.begin():
-            line_processes = await self.line_process_repo.find_all_line_processes(
+            line_processes = await self.line_process_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(

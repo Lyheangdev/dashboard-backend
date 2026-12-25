@@ -34,7 +34,7 @@ class DeleteProjectHandler:
 
     async def handle(self, command: DeleteProjectCommand):
         async with self.async_session.begin():
-            project_model = await self.project_repo.find_project_by_id(
+            project_model = await self.project_repo.find_one_by_ids(
                 project_id=command.project_id
             )
 
@@ -51,7 +51,7 @@ class DeleteProjectHandler:
                     detail="Ownership restriction, you can not update others's record!.",
                 )
 
-            await self.project_repo.delete_project_by_id(project_id=command.project_id)
+            await self.project_repo.delete_one_by_id(project_id=command.project_id)
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,
                 role=self.user.role,

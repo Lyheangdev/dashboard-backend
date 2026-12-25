@@ -29,7 +29,7 @@ class GetJobOrdersHandler:
 
     async def handle(self, query: GetJobOrdersQuery):
         async with self.async_session.begin():
-            joborders = await self.joborder_repo.find_all_joborders(
+            joborders = await self.joborder_repo.find_all_with_pagination(
                 page_size=query.page_size,
                 offset=calculateOffset(
                     page=query.page,

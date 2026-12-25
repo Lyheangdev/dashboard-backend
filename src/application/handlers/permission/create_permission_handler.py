@@ -20,7 +20,7 @@ class CreatePermissionHandler:
 
         async with self.async_session.begin():
             # Look for existing permission
-            exiting_permission = await self.repository.find_permission_by_resource_and_action(
+            exiting_permission = await self.repository.find_one_by_params(
                 action=action, resource=resource
             )
 
@@ -34,7 +34,7 @@ class CreatePermissionHandler:
             permission_model.action = f"{action}:{resource}"
             permission_model.resource = command.resource
 
-            permission = await self.repository.create_permission(permission_model)
+            permission = await self.repository.insert_one(permission_model)
 
         return ApiSingletonResponse(
             status="success",

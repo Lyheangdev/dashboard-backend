@@ -28,7 +28,7 @@ class GetLocationsHandler:
 
     async def handle(self, query: GetLocationsQuery):
         async with self.async_session.begin():
-            locations = await self.location_repo.find_all_locations(
+            locations = await self.location_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),

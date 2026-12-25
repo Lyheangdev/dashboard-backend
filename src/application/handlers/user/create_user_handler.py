@@ -30,7 +30,7 @@ class CreateUserHandler:
 
     async def handle(self, command: CreateUserCommmand):
         async with self.async_session.begin():
-            user = await self.user_repo.find_user_by_email(email=command.email)
+            user = await self.user_repo.find_one_by_email(email=command.email)
 
             if user is not None:
                 raise HTTPException(
@@ -54,7 +54,7 @@ class CreateUserHandler:
             user_model.code = command.code
             user_model.created_by_id = self.user.id
             user_model.created_by = f"{self.user.first_name} {self.user.last_name}"
-            await self.user_repo.create_user(user_model)
+            await self.user_repo.insert_one(user_model)
 
             # Write audit log
             auditting_model = AuditingModel()

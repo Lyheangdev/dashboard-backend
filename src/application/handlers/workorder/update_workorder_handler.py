@@ -35,7 +35,7 @@ class UpdateWorkorderHandler:
 
     async def handle(self, command: UpdateWorkorderCommand):
         async with self.async_session.begin():
-            workorder_model = await self.workorder_repo.find_workorder_by_id(
+            workorder_model = await self.workorder_repo.find_one_by_id(
                 workorder_id=command.workorder_id
             )
 

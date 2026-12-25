@@ -33,7 +33,7 @@ class CreateLocationHandler:
 
     async def handle(self, command: CreateLocationCommand):
         async with self.async_session.begin():
-            location = await self.location_repo.find_location_by_name(name=command.location)
+            location = await self.location_repo.fine_one_by_name(name=command.location)
 
             if location is not None:
                 raise HTTPException(
@@ -45,7 +45,7 @@ class CreateLocationHandler:
             location_model.remark = command.remark
             location_model.creator_id = self.user.id
 
-            result = await self.location_repo.create_location(model=location_model)
+            result = await self.location_repo.insert_one(model=location_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

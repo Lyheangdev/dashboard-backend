@@ -33,7 +33,7 @@ class DeleteAnyLocationsHandler:
 
     async def handle(self, command: DeleteAnyLocationsCommand):
         async with self.async_session.begin():
-            location_models = await self.location_repo.find_any_locations_by_ids(
+            location_models = await self.location_repo.find_some_by_ids(
                 location_ids=command.location_ids
             )
 
@@ -54,7 +54,7 @@ class DeleteAnyLocationsHandler:
                     detail="Ownership restriction, there are some others's records!.",
                 )
 
-            await self.location_repo.delete_any_locations_by_ids(
+            await self.location_repo.delete_any_by_ids(
                 location_ids=command.location_ids
             )
 

@@ -27,7 +27,7 @@ class GetProcessHandler:
 
     async def handle(self, query: GetProcessQuery):
         async with self.async_session.begin():
-            process = await self.process_repo.find_process_by_id(process_id=query.process_id)
+            process = await self.process_repo.find_one_by_id(process_id=query.process_id)
 
         # log
         setActorContext(user_id=self.user.id)

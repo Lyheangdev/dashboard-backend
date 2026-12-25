@@ -61,7 +61,7 @@ class ConfigService:
         if cache_data is None:
             async with self.async_session.begin():
                 output_repo = OutputRepository(async_session=self.async_session)
-                result = await output_repo.summary_yeilds(today=today)
+                result = await output_repo.analyse_summary_all_area_yields(today=today)
                 grouped_result = defaultdict(list)
 
                 for row in result:
@@ -108,7 +108,9 @@ class ConfigService:
         )
         if cached_data is None:
             async with self.async_session.begin():
-                processes = await ProcessRepositoy(async_session=self.async_session).find_all()
+                processes = await ProcessRepositoy(
+                    async_session=self.async_session
+                ).find_all_without_pagination()
                 cached_data = (
                     [ProcessDto(id=p.id, process=p.process, note=p.note) for p in processes]
                     if len(processes) > 0
@@ -137,22 +139,32 @@ class ConfigService:
         # )
         # if cache_data is None:
         async with self.async_session.begin():
-            processes = await ProcessRepositoy(async_session=self.async_session).find_all()
+            processes = await ProcessRepositoy(
+                async_session=self.async_session
+            ).find_all_without_pagination()
             line_processes = await LineProcessRepository(
                 async_session=self.async_session
-            ).find_all()
-            workorders = await WorkOrderRepository(async_session=self.async_session).find_all()
-            projects = await ProjectRepository(async_session=self.async_session).find_all()
-            locations = await LocationRepositoy(asyn_session=self.async_session).find_all()
-            joborders = await JobOrderRepository(async_session=self.async_session).find_all()
+            ).find_all_without_pagination()
+            workorders = await WorkOrderRepository(
+                async_session=self.async_session
+            ).find_all_without_pagination()
+            projects = await ProjectRepository(
+                async_session=self.async_session
+            ).find_all_without_pagination()
+            locations = await LocationRepositoy(
+                asyn_session=self.async_session
+            ).find_all_without_pagination()
+            joborders = await JobOrderRepository(
+                async_session=self.async_session
+            ).find_all_without_pagination()
 
             downtime_infos = await DowntimeInfoRepositoy(
                 asyn_session=self.async_session
-            ).find_all()
+            ).find_all_without_pagination()
 
             defection_infos = await DefectionInfoRepositoy(
                 asyn_session=self.async_session
-            ).find_all()
+            ).find_all_without_pagination()
 
             cache_data = OutputConfigDto(
                 processes=[ProcessDto(id=p.id, process=p.process, note=p.note) for p in processes]
@@ -247,7 +259,7 @@ class ConfigService:
         if cached_data is None:
             async with self.async_session.begin():
                 line_process_repo = LineProcessRepository(async_session=self.async_session)
-                process_lines = await line_process_repo.find_line_process_by_process_id(
+                process_lines = await line_process_repo.find_some_by_process_id(
                     process_id=process_id
                 )
                 cached_data = (
@@ -275,7 +287,7 @@ class ConfigService:
         """
         async with self.async_session.begin():
             output_repo = OutputRepository(async_session=self.async_session)
-            outputs = await output_repo.find_latest_outputs_by_process(
+            outputs = await output_repo.find_some_by_params(
                 line_process_ids=process_line_ids, today=today, shift=shift
             )
         return outputs

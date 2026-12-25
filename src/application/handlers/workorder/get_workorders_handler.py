@@ -28,7 +28,7 @@ class GetWorkordersHandler:
 
     async def handle(self, query: GetWorkordersQuery):
         async with self.async_session.begin():
-            workorders = await self.workorder_repo.find_all_workorders(
+            workorders = await self.workorder_repo.find_all_with_pagination(
                 page_size=query.page_size,
                 offset=calculateOffset(
                     page=query.page,

@@ -38,7 +38,7 @@ class DeleteLineProcessHandler:
 
     async def handle(self, command: DeleteLineProcessCommand):
         async with self.async_session.begin():
-            line_process_model = await self.line_process_repo.find_line_process_by_id(
+            line_process_model = await self.line_process_repo.find_one_by_id(
                 line_process_id=command.line_process_id
             )
 
@@ -57,7 +57,7 @@ class DeleteLineProcessHandler:
 
             process_id = line_process_model.process_id
 
-            await self.line_process_repo.delete_line_process_by_id(
+            await self.line_process_repo.delete_one_by_id(
                 line_process_id=command.line_process_id
             )
 

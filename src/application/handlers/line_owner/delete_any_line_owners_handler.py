@@ -36,7 +36,7 @@ class DeleteAnyLineOwnersHandler:
 
     async def handle(self, command: DeleteAnyLineOwnersCommand):
         async with self.async_session.begin():
-            line_owner_models = await self.line_owner_repo.find_any_line_owners_by_ids(
+            line_owner_models = await self.line_owner_repo.find_some_by_ids(
                 line_owner_ids=command.line_owner_ids
             )
 
@@ -58,7 +58,7 @@ class DeleteAnyLineOwnersHandler:
                     detail="Ownership restriction, there are some others' records!",
                 )
 
-            await self.line_owner_repo.delete_any_line_owners_by_ids(
+            await self.line_owner_repo.delete_any_by_ids(
                 line_owner_ids=command.line_owner_ids
             )
 

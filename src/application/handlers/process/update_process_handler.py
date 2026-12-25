@@ -35,7 +35,7 @@ class UpdateProcessHandler:
 
     async def handle(self, command: UpdateProcessCommand):
         async with self.async_session.begin():
-            process_model = await self.process_repo.find_process_by_id(
+            process_model = await self.process_repo.find_one_by_id(
                 process_id=command.process_id
             )
 

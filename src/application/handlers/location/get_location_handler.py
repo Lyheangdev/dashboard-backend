@@ -27,7 +27,7 @@ class GetLocationHandler:
 
     async def handle(self, query: GetLocationQuery):
         async with self.async_session.begin():
-            location = await self.location_repo.find_location_by_id(location_id=query.location_id)
+            location = await self.location_repo.find_one_by_id(location_id=query.location_id)
 
         # log
         setActorContext(user_id=self.user.id)

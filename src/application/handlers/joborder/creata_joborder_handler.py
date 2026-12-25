@@ -33,7 +33,7 @@ class CreateJobOrderHandler:
 
     async def handle(self, command: CreateJobOrderCommand):
         async with self.async_session.begin():
-            joborder = await self.joborder_repo.find_joborder_by_workorder_id(
+            joborder = await self.joborder_repo.find_one_by_workorder_id(
                 workorder_id=command.workorder_id,
             )
 
@@ -50,7 +50,7 @@ class CreateJobOrderHandler:
             joborder_model.note = command.note
             joborder_model.creator_id = self.user.id
 
-            result = await self.joborder_repo.create_joborder(model=joborder_model)
+            result = await self.joborder_repo.insert_one(model=joborder_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

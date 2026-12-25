@@ -9,49 +9,47 @@ class CustomerRepositoy:
     def __init__(self, asyn_session: AsyncSession):
         self.session = asyn_session
 
-    # @! Create customer
-    async def create_customer(self, model: CustomerModel):
+    async def insert_one(self, model: CustomerModel):
         self.session.add(model)
         await self.session.flush()
         await self.session.refresh(model)
         return model
 
-    # @! Find all customeres
-    async def find_all_customeres(self, page: int, page_size: int, offset: int):
+    async def find_all_with_pagination(self, page: int, page_size: int, offset: int):
         stmt = (
             select(CustomerModel)
+            .order_by(CustomerModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
         )
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
-    # !@ Find customer by id
-    async def find_customer_by_id(self, customer_id: int) -> CustomerModel | None:
+    async def find_one_by_id(self, customer_id: int) -> CustomerModel | None:
         stmt = select(CustomerModel).where(CustomerModel.id == customer_id)
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 
-    # !@ Find customer by name
-    async def find_customer_by_name(self, name: str) -> CustomerModel | None:
+    async def find_one_by_name(self, name: str) -> CustomerModel | None:
         stmt = select(CustomerModel).where(CustomerModel.name == name)
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 
-    # !@ Find anay customeres by ids
-    async def find_any_customeres_by_ids(self, customer_ids: list[int]):
-        stmt = select(CustomerModel).where(CustomerModel.id.in_(customer_ids))
+    async def find_some_by_ids(self, customer_ids: list[int]):
+        stmt = (
+            select(CustomerModel)
+            .where(CustomerModel.id.in_(customer_ids))
+            .order_by(CustomerModel.created_at.desc())
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
-    # !@ Delete customer by id
-    async def delete_customer_by_id(self, customer_id: int):
+    async def delete_one_by_id(self, customer_id: int):
         stmt = delete(CustomerModel).where(CustomerModel.id == customer_id)
         await self.session.execute(stmt)
         await self.session.flush()
 
-    # !@ Delete any customeres by ids
-    async def delete_any_customeres_by_ids(self, customer_ids: list[int]):
+    async def delete_any_by_ids(self, customer_ids: list[int]):
         stmt = delete(CustomerModel).where(CustomerModel.id.in_(customer_ids))
         await self.session.execute(stmt)
         await self.session.flush()

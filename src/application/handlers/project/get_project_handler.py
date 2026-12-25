@@ -27,7 +27,7 @@ class GetProjectHandler:
 
     async def handle(self, query: GetProjectQuery):
         async with self.async_session.begin():
-            project = await self.project_repo.find_project_by_id(project_id=query.project_id)
+            project = await self.project_repo.find_one_by_ids(project_id=query.project_id)
 
         # log
         setActorContext(user_id=self.user.id)

@@ -38,7 +38,7 @@ class DeleteAssetHandler:
 
         # @! Create asset object
         async with self.async_session.begin():
-            await self.asset_repo.delete_asset_by_id(asset_id=self.user.profile_id)
+            await self.asset_repo.delete_one_by_id(asset_id=self.user.profile_id)
 
         # @! Delete file from disk first
         file_name = self.user.profile_file_name

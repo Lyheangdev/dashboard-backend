@@ -30,7 +30,7 @@ class GetDowntimeInfosHandler:
 
     async def handle(self, query: GetDowntimeInfosQuery):
         async with self.async_session.begin():
-            downtime_infos = await self.downtime_info_repo.find_all_downtime_infos(
+            downtime_infos = await self.downtime_info_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),

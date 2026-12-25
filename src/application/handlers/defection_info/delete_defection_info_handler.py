@@ -35,7 +35,7 @@ class DeleteDefectionInfoHandler:
 
     async def handle(self, command: DeleteDefectionInfoCommand):
         async with self.async_session.begin():
-            defection_info_model = await self.defection_info_repo.find_defection_info_by_id(
+            defection_info_model = await self.defection_info_repo.find_one_by_id(
                 defection_info_id=command.defection_info_id
             )
 
@@ -51,7 +51,7 @@ class DeleteDefectionInfoHandler:
                     detail="Ownership restriction, you can not update others's record!.",
                 )
 
-            await self.defection_info_repo.delete_defection_info_by_id(
+            await self.defection_info_repo.delete_one_by_id(
                 defection_info_id=command.defection_info_id
             )
 

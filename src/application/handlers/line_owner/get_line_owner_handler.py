@@ -28,7 +28,7 @@ class GetLineOwnerHandler:
 
     async def handle(self, query: GetLineOwnerQuery):
         async with self.async_session.begin():
-            line_owner = await self.line_owner_repo.find_line_owner_by_id(
+            line_owner = await self.line_owner_repo.find_one_by_id(
                 line_owner_id=query.line_owner_id
             )
 

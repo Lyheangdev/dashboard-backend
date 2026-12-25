@@ -32,7 +32,7 @@ class UpdateLineHandler:
 
     async def handle(self, command: UpdateLineCommand):
         async with self.async_session.begin():
-            line_model = await self.line_repo.find_line_by_id(line_id=command.line_id)
+            line_model = await self.line_repo.find_one_by_id(line_id=command.line_id)
 
             if line_model is None:
                 raise HTTPException(

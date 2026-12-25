@@ -35,7 +35,7 @@ class DeleteDowntimeInfoHandler:
 
     async def handle(self, command: DeleteDowntimeInfoCommand):
         async with self.async_session.begin():
-            downtime_info_model = await self.downtime_info_repo.find_downtime_info_by_id(
+            downtime_info_model = await self.downtime_info_repo.find_one_by_id(
                 downtime_info_id=command.downtime_info_id
             )
 
@@ -51,7 +51,7 @@ class DeleteDowntimeInfoHandler:
                     detail="Ownership restriction, you can not update others's record!.",
                 )
 
-            await self.downtime_info_repo.delete_downtime_info_by_id(
+            await self.downtime_info_repo.delete_one_by_id(
                 downtime_info_id=command.downtime_info_id
             )
             await self.auditting_service.snapshot_auditting(

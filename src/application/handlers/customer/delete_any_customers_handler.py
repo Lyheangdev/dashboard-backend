@@ -36,7 +36,7 @@ class DeleteAnyCustomerHandler:
 
     async def handle(self, command: DeleteAnyCustomerCommand):
         async with self.async_session.begin():
-            customer_models = await self.customer_repo.find_any_customeres_by_ids(
+            customer_models = await self.customer_repo.find_some_by_ids(
                 customer_ids=command.customer_ids
             )
 
@@ -57,7 +57,7 @@ class DeleteAnyCustomerHandler:
                     detail="Ownership restriction, there are some others's records!.",
                 )
 
-            await self.customer_repo.delete_any_customeres_by_ids(
+            await self.customer_repo.delete_any_by_ids(
                 customer_ids=command.customer_ids
             )
 

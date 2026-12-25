@@ -34,7 +34,7 @@ class DeleteOutputHandler:
 
     async def handle(self, command: DeleteOutputCommand):
         async with self.async_session.begin():
-            output_model = await self.output_repo.find_output_by_id(output_id=command.output_id)
+            output_model = await self.output_repo.find_one_by_id(output_id=command.output_id)
 
             if output_model is None:
                 raise HTTPException(
@@ -51,7 +51,7 @@ class DeleteOutputHandler:
 
             process_id = output_model.process_id
 
-            await self.output_repo.delete_output_by_id(output_id=command.output_id)
+            await self.output_repo.delete_one_by_id(output_id=command.output_id)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,

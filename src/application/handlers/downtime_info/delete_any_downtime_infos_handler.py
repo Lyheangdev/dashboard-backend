@@ -35,7 +35,7 @@ class DeleteAnyDowntimeInfoHandler:
 
     async def handle(self, command: DeleteAnyDowntimeInfosCommand):
         async with self.async_session.begin():
-            downtime_info_models = await self.downtime_info_repo.find_any_downtime_infos_by_ids(
+            downtime_info_models = await self.downtime_info_repo.find_some_by_ids(
                 downtime_info_ids=command.downtime_info_ids
             )
 
@@ -58,7 +58,7 @@ class DeleteAnyDowntimeInfoHandler:
                     detail="Ownership restriction, there are some others's records!.",
                 )
 
-            await self.downtime_info_repo.delete_any_downtime_infoes_by_ids(
+            await self.downtime_info_repo.delete_any_by_ids(
                 downtime_info_ids=command.downtime_info_ids
             )
 

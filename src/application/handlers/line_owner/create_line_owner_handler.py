@@ -36,7 +36,7 @@ class CreateLineOwnerHandler:
 
     async def handle(self, command: CreateLineOwnerCommand):
         async with self.async_session.begin():
-            line_owner = await self.line_owner_repo.find_line_owner_by_owner_and_line_process(
+            line_owner = await self.line_owner_repo.find_one_by_id_and_line_process_id(
                 owner_id=command.owner_id, line_process_id=command.line_process_id
             )
 
@@ -52,7 +52,7 @@ class CreateLineOwnerHandler:
             line_owner_model.remark = command.remark
             line_owner_model.creator_id = self.user.id
 
-            result = await self.line_owner_repo.create_line_owner(model=line_owner_model)
+            result = await self.line_owner_repo.insert_one(model=line_owner_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

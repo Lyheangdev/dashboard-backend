@@ -34,7 +34,7 @@ class DeleteWorkorderHandler:
 
     async def handle(self, command: DeleteWorkorderCommand):
         async with self.async_session.begin():
-            workorder_model = await self.workorder_repo.find_workorder_by_id(
+            workorder_model = await self.workorder_repo.find_one_by_id(
                 workorder_id=command.workorder_id
             )
 
@@ -51,7 +51,7 @@ class DeleteWorkorderHandler:
                     detail="Only the record owner can perform this action.",
                 )
 
-            await self.workorder_repo.delete_workorder_by_id(workorder_id=command.workorder_id)
+            await self.workorder_repo.delete_one_by_id(workorder_id=command.workorder_id)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,

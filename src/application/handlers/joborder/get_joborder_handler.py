@@ -28,7 +28,7 @@ class GetJobOrderHandler:
 
     async def handle(self, query: GetJobOrderQuery):
         async with self.async_session.begin():
-            joborder = await self.joborder_repo.find_joborder_by_id(joborder_id=query.joborder_id)
+            joborder = await self.joborder_repo.find_one_by_id(joborder_id=query.joborder_id)
 
         # log
         setActorContext(user_id=self.user.id)

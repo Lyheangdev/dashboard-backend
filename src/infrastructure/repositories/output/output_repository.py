@@ -16,8 +16,7 @@ class OutputRepository:
     def __init__(self, async_session: AsyncSession):
         self.session = async_session
 
-    # Summary yield for all processes from outputs
-    async def summary_yeilds(self, today: date):
+    async def analyse_summary_all_area_yields(self, today: date):
         shifts = (
             select(literal(1).label("shift"))
             .union_all(select(literal(2).label("shift")))
@@ -48,15 +47,13 @@ class OutputRepository:
         run_script = await self.session.execute(stmt)
         return run_script.all()
 
-    # Create output
-    async def create_output(self, model: OutputModel) -> OutputModel:
+    async def inset_one(self, model: OutputModel) -> OutputModel:
         self.session.add(model)
         await self.session.flush()
         await self.session.refresh(model)
         return model
 
-    # Find output by process lines
-    async def find_latest_outputs_by_process(
+    async def find_some_by_params(
         self, line_process_ids: list[int], today: date, shift: int = EShift.DAY_SHIFT
     ):
         stmt = (
@@ -81,8 +78,7 @@ class OutputRepository:
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
-    # Find all outputs
-    async def find_all_outputs(
+    async def find_all_with_pagination(
         self,
         page_size: int,
         offset: int,
@@ -164,9 +160,8 @@ class OutputRepository:
 
         return (outputs, total)
 
-    # Find output by ID
-    async def find_output_by_id(self, output_id: int) -> OutputModel | None:
-        return await self.session.scalar(
+    async def find_one_by_id(self, output_id: int) -> OutputModel | None:
+        stmt = (
             select(OutputModel)
             .options(
                 selectinload(OutputModel.process),
@@ -178,28 +173,32 @@ class OutputRepository:
             )
             .where(OutputModel.id == output_id)
         )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalar_one_or_none()
 
-    # Find output by name
-    async def find_output_by_combination(self, process_id: int, wo_id: int) -> OutputModel | None:
-        return await self.session.scalar(
-            select(OutputModel).where(
-                OutputModel.process_id == process_id,
-                OutputModel.workorder_id == wo_id,
-            )
+    async def find_one_by_params(self, process_id: int, wo_id: int) -> OutputModel | None:
+        stmt = select(OutputModel).where(
+            OutputModel.process_id == process_id,
+            OutputModel.workorder_id == wo_id,
         )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalar_one_or_none()
 
-    # Find outputs by IDs
-    async def find_any_outputs_by_ids(self, output_ids: list[int]) -> list[OutputModel]:
-        return (
-            await self.session.scalars(select(OutputModel).where(OutputModel.id.in_(output_ids)))
-        ).all()
+    async def find_some_by_ids(self, output_ids: list[int]) -> list[OutputModel]:
+        stmt = (
+            select(OutputModel)
+            .where(OutputModel.id.in_(output_ids))
+            .order_by(OutputModel.created_at.desc())
+        )
+        run_script = await self.session.execute(stmt)
+        return run_script.scalars().all()
 
-    # Delete output by ID
-    async def delete_output_by_id(self, output_id: int) -> None:
-        await self.session.execute(delete(OutputModel).where(OutputModel.id == output_id))
+    async def delete_one_by_id(self, output_id: int) -> None:
+        stmt = delete(OutputModel).where(OutputModel.id == output_id)
+        await self.session.execute(stmt)
         await self.session.flush()
 
-    # Delete outputs by IDs
-    async def delete_any_outputs_by_ids(self, output_ids: list[int]) -> None:
-        await self.session.execute(delete(OutputModel).where(OutputModel.id.in_(output_ids)))
+    async def delete_any_by_ids(self, output_ids: list[int]) -> None:
+        stmt = delete(OutputModel).where(OutputModel.id.in_(output_ids))
+        await self.session.execute(stmt)
         await self.session.flush()

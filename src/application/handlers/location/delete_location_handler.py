@@ -31,7 +31,7 @@ class DeleteLocationHandler:
 
     async def handle(self, command: DeleteLocationCommand):
         async with self.async_session.begin():
-            location_model = await self.location_repo.find_location_by_id(
+            location_model = await self.location_repo.find_one_by_id(
                 location_id=command.location_id
             )
 
@@ -47,7 +47,7 @@ class DeleteLocationHandler:
                     detail="Ownership restriction, you can not update others's record!.",
                 )
 
-            await self.location_repo.delete_location_by_id(location_id=command.location_id)
+            await self.location_repo.delete_one_by_id(location_id=command.location_id)
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,
                 role=self.user.role,

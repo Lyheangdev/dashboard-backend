@@ -37,7 +37,7 @@ class CreateProcessHandler:
 
     async def handle(self, command: CreateProcessCommand):
         async with self.async_session.begin():
-            process = await self.process_repo.find_process_by_name(name=command.process)
+            process = await self.process_repo.find_one_by_name(name=command.process)
 
             if process is not None:
                 raise HTTPException(
@@ -49,7 +49,7 @@ class CreateProcessHandler:
             process_model.note = command.note
             process_model.creator_id = self.user.id
 
-            result = await self.process_repo.create_process(model=process_model)
+            result = await self.process_repo.insert_one(model=process_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

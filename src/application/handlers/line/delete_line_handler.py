@@ -31,7 +31,7 @@ class DeleteLineHandler:
 
     async def handle(self, command: DeleteLineCommand):
         async with self.async_session.begin():
-            line_model = await self.line_repo.find_line_by_id(line_id=command.line_id)
+            line_model = await self.line_repo.find_one_by_id(line_id=command.line_id)
 
             if line_model is None:
                 raise HTTPException(
@@ -46,7 +46,7 @@ class DeleteLineHandler:
                     detail="Only the record owner can perform this action.",
                 )
 
-            await self.line_repo.delete_line_by_id(line_id=command.line_id)
+            await self.line_repo.delete_one_by_id(line_id=command.line_id)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,

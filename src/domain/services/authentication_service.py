@@ -76,7 +76,7 @@ class AuthenticationService:
 
         async with self.async_session.begin():
             repository = UserRepositoy(self.async_session)
-            user_model = await repository.find_user_by_code(code=(code or "").upper())
+            user_model = await repository.find_one_by_code(code=(code or "").upper())
 
         user = user_model_entity_adapter(user=user_model)
 
@@ -116,7 +116,7 @@ class AuthenticationService:
 
         async with self.async_session.begin():
             repo = UserRepositoy(self.async_session)
-            user_model = await repo.find_user_by_code(code=(code or "").upper())
+            user_model = await repo.find_one_by_code(code=(code or "").upper())
 
         user = user_model_entity_adapter(user=user_model)
 
@@ -270,7 +270,7 @@ class AuthenticationGuardService:
 
             async with self.async_session.begin():
                 repo = UserRepositoy(self.async_session)
-                user_model = await repo.find_user_by_id(user_id)
+                user_model = await repo.fine_one_by_id(user_id)
 
             user = user_model_entity_adapter(user_model)
 

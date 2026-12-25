@@ -36,13 +36,13 @@ class UpdateRoleHandler:
                     status_code=status.HTTP_404_NOT_FOUND, detail="Role not found!"
                 )
 
-            menus_result = await self.view_repo.find_any_views_by_ids(view_ids=menu_ids)
+            menus_result = await self.view_repo.find_some_by_ids(view_ids=menu_ids)
 
             if len(menus_result) >= 0:
                 role_model.views.clear()
                 role_model.views.extend(menus_result)
 
-            permissions_result = await self.permision_repo.find_any_permissions_by_ids(
+            permissions_result = await self.permision_repo.find_some_by_ids(
                 permission_ids=permission_ids
             )
 

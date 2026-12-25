@@ -32,7 +32,7 @@ class AddViewToRoleHandler:
                         detail="Some menus is already existed!",
                     )
 
-            views_model = await self.view_repo.find_any_views_by_ids(view_ids=command.view_ids)
+            views_model = await self.view_repo.find_some_by_ids(view_ids=command.view_ids)
 
             if len(views_model) == 0:
                 raise HTTPException(

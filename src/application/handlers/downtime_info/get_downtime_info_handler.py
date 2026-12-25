@@ -29,7 +29,7 @@ class GetDowtimeInfoHandler:
 
     async def handle(self, query: GetDowntimeInfoQuery):
         async with self.async_session.begin():
-            downtime_info = await self.downtime_info_repo.find_downtime_info_by_id(
+            downtime_info = await self.downtime_info_repo.find_one_by_id(
                 downtime_info_id=query.downtime_info_id
             )
 

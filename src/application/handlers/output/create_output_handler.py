@@ -46,7 +46,7 @@ class CreateOutputHandler:
 
     async def handle(self, command: CreateOutputCommand):
         async with self.async_session.begin():
-            output = await self.output_repo.find_output_by_combination(
+            output = await self.output_repo.find_one_by_params(
                 process_id=command.process_id, wo_id=command.wo_id
             )
 
@@ -90,7 +90,7 @@ class CreateOutputHandler:
             # - Check whether line is in running mode; otherwise, reject output creation
             # """
 
-            line_process = await self.line_process_repo.find_line_process_by_id(
+            line_process = await self.line_process_repo.find_one_by_id(
                 line_process_id=command.line_process_id
             )
 
@@ -132,7 +132,7 @@ class CreateOutputHandler:
             output_model.publish_date = command.publish_date
             output_model.creator_id = self.user.id
 
-            await self.output_repo.create_output(model=output_model)
+            await self.output_repo.inset_one(model=output_model)
 
             # Update line process status
             line_process.status = ELineStatus.RUNNING

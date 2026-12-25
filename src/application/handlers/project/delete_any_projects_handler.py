@@ -34,7 +34,7 @@ class DeleteAnyProjectsHandler:
 
     async def handle(self, command: DeleteAnyProjectsCommand):
         async with self.async_session.begin():
-            project_models = await self.project_repo.find_any_projects_by_ids(
+            project_models = await self.project_repo.find_some_by_ids(
                 project_ids=command.project_ids
             )
 
@@ -56,7 +56,7 @@ class DeleteAnyProjectsHandler:
                     detail="Ownership restriction, there are some others's records!.",
                 )
 
-            await self.project_repo.delete_any_projects_by_ids(project_ids=command.project_ids)
+            await self.project_repo.delete_any_by_ids(project_ids=command.project_ids)
 
             await self.audittig_service.snapshot_auditting(
                 name=self.user.full_name,

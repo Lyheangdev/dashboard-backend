@@ -37,7 +37,7 @@ class CreateDowntimeInfoHandler:
 
     async def handle(self, command: CreatDowtimeInfoCommand):
         async with self.async_session.begin():
-            downtime_info = await self.downtime_info_repo.find_downtime_info_by_code(
+            downtime_info = await self.downtime_info_repo.find_one_by_code(
                 code=command.code
             )
 
@@ -53,7 +53,7 @@ class CreateDowntimeInfoHandler:
             downtime_info_model.remark = command.remark
             downtime_info_model.creator_id = self.user.id
 
-            result = await self.downtime_info_repo.create_downtime_info(model=downtime_info_model)
+            result = await self.downtime_info_repo.insert_one(model=downtime_info_model)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.full_name,

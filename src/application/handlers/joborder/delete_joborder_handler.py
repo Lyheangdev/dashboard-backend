@@ -31,7 +31,7 @@ class DeleteJobOrderHandler:
 
     async def handle(self, command: DeleteJobOrderCommand):
         async with self.async_session.begin():
-            joborder_model = await self.joborder_repo.find_joborder_by_id(
+            joborder_model = await self.joborder_repo.find_one_by_id(
                 joborder_id=command.joborder_id
             )
 
@@ -48,7 +48,7 @@ class DeleteJobOrderHandler:
                     detail="Only the record owner can perform this action.",
                 )
 
-            await self.joborder_repo.delete_joborder_by_id(joborder_id=command.joborder_id)
+            await self.joborder_repo.delete_one_by_id(joborder_id=command.joborder_id)
 
             await self.auditting_service.snapshot_auditting(
                 name=self.user.first_name,

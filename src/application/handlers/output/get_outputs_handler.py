@@ -35,7 +35,7 @@ class GetOutputsHandler:
 
     async def handle(self, query: GetOutputsQuery):
         async with self.async_session.begin():
-            (outputs, total) = await self.output_repo.find_all_outputs(
+            (outputs, total) = await self.output_repo.find_all_with_pagination(
                 page_size=query.page_size,
                 offset=calculateOffset(
                     page=query.page,

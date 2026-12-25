@@ -28,7 +28,7 @@ class GetCustomersHandler:
 
     async def handle(self, query: GetCustomersQuery):
         async with self.async_session.begin():
-            customers = await self.customer_repo.find_all_customeres(
+            customers = await self.customer_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),

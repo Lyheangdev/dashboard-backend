@@ -32,7 +32,7 @@ class UpdateLocationHandler:
 
     async def handle(self, command: UpdateLocationCommand):
         async with self.async_session.begin():
-            location_model = await self.location_repo.find_location_by_id(
+            location_model = await self.location_repo.find_one_by_id(
                 location_id=command.location_id
             )
 

@@ -35,7 +35,7 @@ class GetOutputHandler:
 
     async def handle(self, query: GetOutputQuery):
         async with self.async_session.begin():
-            output = await self.output_repo.find_output_by_id(output_id=query.output_id)
+            output = await self.output_repo.find_one_by_id(output_id=query.output_id)
 
         # log
         setActorContext(user_id=self.user.id)

@@ -32,7 +32,7 @@ class UpdateLineOwnerHandler:
 
     async def handle(self, command: UpdateLineOwnerCommand):
         async with self.async_session.begin():
-            line_owner_model = await self.line_owner_repo.find_line_owner_by_id(
+            line_owner_model = await self.line_owner_repo.find_one_by_id(
                 line_owner_id=command.line_owner_id
             )
 

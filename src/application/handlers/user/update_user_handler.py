@@ -32,7 +32,7 @@ class UpdateUserHandler:
 
     async def handle(self, command: UpdateUserCommand):
         async with self.async_session.begin():
-            user_model = await self.user_repo.find_user_by_id(id=command.user_id)
+            user_model = await self.user_repo.fine_one_by_id(id=command.user_id)
 
             if user_model is None:
                 raise HTTPException(

@@ -28,7 +28,7 @@ class GetProcessesHandler:
 
     async def handle(self, query: GetProcessesQuery):
         async with self.async_session.begin():
-            processes = await self.process_repo.find_all_processes(
+            processes = await self.process_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),

@@ -37,7 +37,7 @@ class CreateDefectionInfoHandler:
 
     async def handle(self, command: CreateDefectionInfoCommand):
         async with self.async_session.begin():
-            defection_info = await self.defection_info_repo.find_defection_info_by_mode(
+            defection_info = await self.defection_info_repo.find_one_by_one(
                 mode=command.mode
             )
 
@@ -52,7 +52,7 @@ class CreateDefectionInfoHandler:
             defection_info_model.note = command.note
             defection_info_model.creator_id = self.user.id
 
-            result = await self.defection_info_repo.create_defection_info(
+            result = await self.defection_info_repo.insert_one(
                 model=defection_info_model
             )
 

@@ -27,7 +27,7 @@ class GetLineHandler:
 
     async def handle(self, query: GetLineQuery):
         async with self.async_session.begin():
-            line = await self.line_repo.find_line_by_id(line_id=query.line_id)
+            line = await self.line_repo.find_one_by_id(line_id=query.line_id)
 
         # log
         setActorContext(user_id=self.user.id)

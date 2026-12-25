@@ -36,7 +36,7 @@ class DeleteAnyOutputsHandler:
 
     async def handle(self, command: DeleteAnyOutputsCommand):
         async with self.async_session.begin():
-            output_models = await self.output_repo.find_any_outputs_by_ids(
+            output_models = await self.output_repo.find_some_by_ids(
                 output_ids=command.output_ids
             )
 
@@ -58,7 +58,7 @@ class DeleteAnyOutputsHandler:
                     detail="Ownership restriction, there are some others' records!",
                 )
 
-            await self.output_repo.delete_any_outputs_by_ids(output_ids=command.output_ids)
+            await self.output_repo.delete_any_by_ids(output_ids=command.output_ids)
 
             await self.audittig_service.snapshot_auditting(
                 name=self.user.full_name,

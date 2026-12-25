@@ -43,7 +43,7 @@ class AddPermissionsToRoleHandler:
                     detail="Can not add duplicate permission!",
                 )
 
-            permissions_result = await self.permision_repo.find_any_permissions_by_ids(
+            permissions_result = await self.permision_repo.find_some_by_ids(
                 permission_ids=command.permission_ids
             )
 

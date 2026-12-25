@@ -32,7 +32,7 @@ class GetDefectionInfosHandler:
 
     async def handle(self, query: GetDefectionInfosQuery):
         async with self.async_session.begin():
-            defection_infos = await self.defection_info_repo.find_all_defection_infos(
+            defection_infos = await self.defection_info_repo.find_all_with_pagination(
                 page=query.page,
                 page_size=query.page_size,
                 offset=calculateOffset(page=query.page, page_size=query.page_size),
