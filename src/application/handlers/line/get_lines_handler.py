@@ -43,7 +43,17 @@ class GetLinesHandler:
         return ApiCollectionResponse(
             status="success",
             message="Retrieved lines successfully.",
-            data=[LineDto(id=m.id, name=m.name, note=m.note) for m in (lines or [])]
+            data=[
+                LineDto(
+                    id=m.id,
+                    name=m.name,
+                    note=m.note,
+                    created_at=m.created_at,
+                    updated_at=m.updated_at,
+                    created_by=f"{m.creator.first_name} {m.creator.last_name}",
+                )
+                for m in (lines or [])
+            ]
             if len(lines) > 0
             else [],
             metadata=calculatePaginationParmas(

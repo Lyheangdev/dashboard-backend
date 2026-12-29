@@ -61,6 +61,9 @@ class GetLineProcessHandler:
                 )
                 if line_process.line is not None
                 else None,
+                created_at=line_process.created_at,
+                updated_at=line_process.updated_at,
+                created_by=f"{line_process.creator.first_name} {line_process.creator.last_name}",
             )
             if line_process is not None
             else None,

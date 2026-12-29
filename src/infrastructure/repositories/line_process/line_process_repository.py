@@ -35,7 +35,11 @@ class LineProcessRepository:
         stmt = (
             select(LineProcessModel)
             .join(LineProcessModel.process)
-            .options(selectinload(LineProcessModel.process), selectinload(LineProcessModel.line))
+            .options(
+                selectinload(LineProcessModel.process),
+                selectinload(LineProcessModel.line),
+                selectinload(LineProcessModel.creator),
+            )
             .order_by(ProcessModel.process.desc(), LineProcessModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
@@ -60,7 +64,11 @@ class LineProcessRepository:
         stmt = (
             select(LineProcessModel)
             .where(LineProcessModel.id == line_process_id)
-            .options(selectinload(LineProcessModel.process), selectinload(LineProcessModel.line))
+            .options(
+                selectinload(LineProcessModel.process),
+                selectinload(LineProcessModel.line),
+                selectinload(LineProcessModel.creator),
+            )
         )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()

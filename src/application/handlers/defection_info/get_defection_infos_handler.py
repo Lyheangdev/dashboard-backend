@@ -45,7 +45,14 @@ class GetDefectionInfosHandler:
             status="success",
             message="Retrieve defection infos successfully.",
             data=[
-                DefectionInfoDto(id=d.id, mode=d.mode, note=d.note)
+                DefectionInfoDto(
+                    id=d.id,
+                    mode=d.mode,
+                    note=d.note,
+                    created_at=d.created_at,
+                    updated_at=d.updated_at,
+                    created_by=f"{d.creator.first_name} {d.creator.last_name}",
+                )
                 for d in (defection_infos or [])
             ]
             if len(defection_infos) > 0

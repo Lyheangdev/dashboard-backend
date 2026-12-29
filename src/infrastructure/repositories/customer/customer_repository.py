@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.customer.customer_model import CustomerModel
@@ -18,6 +19,7 @@ class CustomerRepositoy:
     async def find_all_with_pagination(self, page: int, page_size: int, offset: int):
         stmt = (
             select(CustomerModel)
+            .options(joinedload(CustomerModel.creator))
             .order_by(CustomerModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
@@ -26,7 +28,11 @@ class CustomerRepositoy:
         return run_script.scalars().all()
 
     async def find_one_by_id(self, customer_id: int) -> CustomerModel | None:
-        stmt = select(CustomerModel).where(CustomerModel.id == customer_id)
+        stmt = (
+            select(CustomerModel)
+            .options(joinedload(CustomerModel.creator))
+            .where(CustomerModel.id == customer_id)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 

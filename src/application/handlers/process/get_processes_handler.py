@@ -40,7 +40,17 @@ class GetProcessesHandler:
         return ApiCollectionResponse(
             status="success",
             message="Retrieve processes successfully.",
-            data=[ProcessDto(id=p.id, process=p.process, note=p.note) for p in (processes or [])]
+            data=[
+                ProcessDto(
+                    id=p.id,
+                    process=p.process,
+                    note=p.note,
+                    created_at=p.created_at,
+                    updated_at=p.updated_at,
+                    created_by=f"{p.creator.first_name} {p.creator.last_name}",
+                )
+                for p in (processes or [])
+            ]
             if len(processes) > 0
             else [],
             metadata=calculatePaginationParmas(

@@ -35,7 +35,14 @@ class GetLocationHandler:
         return ApiSingletonResponse(
             status="success",
             message="Retrieved location successfully.",
-            data=LocationDto(id=location.id, location=location.location, remark=location.remark)
+            data=LocationDto(
+                id=location.id,
+                location=location.location,
+                remark=location.remark,
+                created_at=location.created_at,
+                updated_at=location.updated_at,
+                created_by=f"{location.creator.first_name} {location.creator.last_name}",
+            )
             if location is not None
             else None,
         )

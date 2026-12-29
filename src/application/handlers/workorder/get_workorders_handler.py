@@ -44,7 +44,14 @@ class GetWorkordersHandler:
             message="Retrieved workorders successfully.",
             data=[
                 WorkOrderDto(
-                    id=w.id, project_id=w.project_id, code=w.code, status=w.status, note=w.note
+                    id=w.id,
+                    project_id=w.project_id,
+                    code=w.code,
+                    status=w.status,
+                    note=w.note,
+                    created_at=w.created_at,
+                    updated_at=w.updated_at,
+                    created_by=f"{w.creator.first_name} {w.creator.last_name}",
                 )
                 for w in (workorders or [])
             ]

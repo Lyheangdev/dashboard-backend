@@ -41,7 +41,14 @@ class GetCustomersHandler:
             status="success",
             message="Retrieve customers successfully.",
             data=[
-                CustomerDto(id=c.id, name=c.name, description=c.description)
+                CustomerDto(
+                    id=c.id,
+                    name=c.name,
+                    description=c.description,
+                    created_at=c.created_at,
+                    updated_at=c.updated_at,
+                    created_by=f"{c.creator.first_name} {c.creator.last_name}",
+                )
                 for c in (customers or [])
             ]
             if len(customers) > 0

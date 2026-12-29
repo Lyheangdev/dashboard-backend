@@ -65,6 +65,9 @@ class GetLineProcessesHandler:
                     )
                     if lp.process is not None
                     else None,
+                    created_at=lp.created_at,
+                    updated_at=lp.updated_at,
+                    created_by=f"{lp.creator.first_name} {lp.creator.last_name}",
                 )
                 for lp in (line_processes or [])
             ]

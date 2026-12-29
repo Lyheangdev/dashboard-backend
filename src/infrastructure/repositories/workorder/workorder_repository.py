@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.infrastructure.models.workorder.workorder_model import WorkorderModel
 
@@ -20,12 +21,21 @@ class WorkOrderRepository:
         return run_script.scalars().all()
 
     async def find_all_with_pagination(self, page_size: int, offset: int) -> list[WorkorderModel]:
-        stmt = select(WorkorderModel).offset(offset).limit(page_size)
+        stmt = (
+            select(WorkorderModel)
+            .options(joinedload(WorkorderModel.creator))
+            .offset(offset)
+            .limit(page_size)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalars().all()
 
     async def find_one_by_id(self, workorder_id: int) -> WorkorderModel | None:
-        stmt = select(WorkorderModel).where(WorkorderModel.id == workorder_id)
+        stmt = (
+            select(WorkorderModel)
+            .options(joinedload(WorkorderModel.creator))
+            .where(WorkorderModel.id == workorder_id)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 

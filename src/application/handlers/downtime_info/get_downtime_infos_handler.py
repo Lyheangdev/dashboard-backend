@@ -43,7 +43,15 @@ class GetDowntimeInfosHandler:
             status="success",
             message="Retrieve downtime infos successfully.",
             data=[
-                DowntimeInfoDto(id=d.id, code=d.code, symptom=d.symptom, remark=d.remark)
+                DowntimeInfoDto(
+                    id=d.id,
+                    code=d.code,
+                    symptom=d.symptom,
+                    remark=d.remark,
+                    created_at=d.created_at,
+                    updated_at=d.updated_at,
+                    created_by=f"{d.creator.first_name} {d.creator.last_name}",
+                )
                 for d in (downtime_infos or [])
             ]
             if len(downtime_infos) > 0

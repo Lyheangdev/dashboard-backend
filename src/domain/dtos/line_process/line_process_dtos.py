@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.domain.dtos.line.line_dtos import LineDto
@@ -19,6 +21,9 @@ class LineProcessDto(BaseModel):
     process: ProcessDto | None = None
     line: LineDto | None = None
     remark: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    created_by: str | None = None
 
 
 class CreateLineProcessDto(BaseModel):

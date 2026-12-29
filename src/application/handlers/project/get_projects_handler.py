@@ -47,6 +47,9 @@ class GetProjectsHandler:
                     name=p.name,
                     unit_per_hour=p.unit_per_hour,
                     note=p.note,
+                    created_at=p.created_at,
+                    updated_at=p.updated_at,
+                    created_by=f"{p.creator.first_name} {p.creator.last_name}",
                 )
                 for p in (projects or [])
             ]

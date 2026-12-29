@@ -29,7 +29,7 @@ class GetDowtimeInfoHandler:
 
     async def handle(self, query: GetDowntimeInfoQuery):
         async with self.async_session.begin():
-            downtime_info = await self.downtime_info_repo.find_one_by_id(
+            dt_info = await self.downtime_info_repo.find_one_by_id(
                 downtime_info_id=query.downtime_info_id
             )
 
@@ -40,11 +40,14 @@ class GetDowtimeInfoHandler:
             status="success",
             message="Retrieved downtime info successfully.",
             data=DowntimeInfoDto(
-                id=downtime_info.id,
-                code=downtime_info.code,
-                symptom=downtime_info.symptom,
-                remark=downtime_info.remark,
+                id=dt_info.id,
+                code=dt_info.code,
+                symptom=dt_info.symptom,
+                remark=dt_info.remark,
+                created_at=dt_info.created_at,
+                updated_at=dt_info.updated_at,
+                created_by=f"{dt_info.creator.first_name} {dt_info.creator.last_name}",
             )
-            if downtime_info is not None
+            if dt_info is not None
             else None,
         )

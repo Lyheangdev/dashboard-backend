@@ -27,9 +27,7 @@ class GetWorkorderHandler:
 
     async def handle(self, query: GetWorkorderQuery):
         async with self.async_session.begin():
-            workorder = await self.workorder_repo.find_one_by_id(
-                workorder_id=query.workorder_id
-            )
+            workorder = await self.workorder_repo.find_one_by_id(workorder_id=query.workorder_id)
 
         # Log actor context
         setActorContext(user_id=self.user.id)
@@ -43,6 +41,9 @@ class GetWorkorderHandler:
                 code=workorder.code,
                 status=workorder.status,
                 note=workorder.note,
+                created_at=workorder.created_at,
+                updated_at=workorder.updated_at,
+                created_by=f"{workorder.creator.first_name} {workorder.creator.last_name}",
             )
             if workorder is not None
             else None,

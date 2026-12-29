@@ -35,7 +35,14 @@ class GetProcessHandler:
         return ApiSingletonResponse(
             status="success",
             message="Retrieved process successfully.",
-            data=ProcessDto(id=process.id, process=process.process, note=process.note)
+            data=ProcessDto(
+                id=process.id,
+                process=process.process,
+                note=process.note,
+                created_at=process.created_at,
+                updated_at=process.updated_at,
+                created_by=f"{process.creator.first_name} {process.creator.last_name}",
+            )
             if process is not None
             else None,
         )

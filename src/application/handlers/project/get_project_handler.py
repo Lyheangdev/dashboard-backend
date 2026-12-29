@@ -27,7 +27,7 @@ class GetProjectHandler:
 
     async def handle(self, query: GetProjectQuery):
         async with self.async_session.begin():
-            project = await self.project_repo.find_one_by_ids(project_id=query.project_id)
+            project = await self.project_repo.find_one_by_id(project_id=query.project_id)
 
         # log
         setActorContext(user_id=self.user.id)
@@ -41,6 +41,9 @@ class GetProjectHandler:
                 name=project.name,
                 unit_per_hour=project.unit_per_hour,
                 note=project.note,
+                created_at=project.created_at,
+                updated_at=project.updated_at,
+                created_by=f"{project.creator.first_name} {project.creator.last_name}",
             )
             if project is not None
             else None,

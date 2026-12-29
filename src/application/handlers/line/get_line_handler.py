@@ -35,7 +35,14 @@ class GetLineHandler:
         return ApiSingletonResponse(
             status="success",
             message="Retrieved line successfully.",
-            data=LineDto(id=line.id, name=line.name, note=line.note)
+            data=LineDto(
+                id=line.id,
+                name=line.name,
+                note=line.note,
+                created_at=line.created_at,
+                updated_at=line.updated_at,
+                created_by=f"{line.creator.first_name} {line.creator.last_name}",
+            )
             if line is not None
             else None,
         )

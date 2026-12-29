@@ -23,6 +23,7 @@ class LineOwnerRepository:
                 selectinload(LineOwnerModel.owner),
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.process),
+                selectinload(LineOwnerModel.creator),
             )
             .order_by(LineOwnerModel.created_at.desc())
             .offset(offset)
@@ -52,6 +53,7 @@ class LineOwnerRepository:
                 selectinload(LineOwnerModel.owner),
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(LineOwnerModel.line_process).selectinload(LineProcessModel.process),
+                selectinload(LineOwnerModel.creator),
             )
         )
         run_script = await self.session.execute(stmt)

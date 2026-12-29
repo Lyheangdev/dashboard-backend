@@ -57,6 +57,9 @@ class GetLineOwnersHandler:
                     )
                     if lw.owner is not None
                     else None,
+                    created_at=lw.created_at,
+                    updated_at=lw.updated_at,
+                    created_by=f"{lw.creator.first_name} {lw.creator.last_name}",
                     line=OwnerLine(
                         line_id=lw.line_process.line.id
                         if lw.line_process.line is not None

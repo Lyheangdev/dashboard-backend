@@ -29,7 +29,7 @@ class GetDefectionInfoHandler:
 
     async def handle(self, query: GetDefectionInfoQuery):
         async with self.async_session.begin():
-            defection_info = await self.defection_info_repo.find_one_by_id(
+            df_info = await self.defection_info_repo.find_one_by_id(
                 defection_info_id=query.defection_info_id
             )
 
@@ -40,8 +40,13 @@ class GetDefectionInfoHandler:
             status="success",
             message="Retrieved defection info successfully.",
             data=DefectionInfoDto(
-                id=defection_info.id, mode=defection_info.mode, note=defection_info.note
+                id=df_info.id,
+                mode=df_info.mode,
+                note=df_info.note,
+                created_at=df_info.created_at,
+                updated_at=df_info.updated_at,
+                created_by=f"{df_info.creator.first_name} {df_info.creator.last_name}",
             )
-            if defection_info is not None
+            if df_info is not None
             else None,
         )

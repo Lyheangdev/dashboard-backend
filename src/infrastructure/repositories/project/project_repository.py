@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.project.project_model import ProjectModel
@@ -23,6 +24,7 @@ class ProjectRepository:
     async def find_all_with_pagination(self, page: int, page_size: int, offset: int = 0):
         stmt = (
             select(ProjectModel)
+            .options(joinedload(ProjectModel.creator))
             .order_by(ProjectModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
@@ -30,8 +32,12 @@ class ProjectRepository:
         result = await self.session.execute(stmt)
         return result.scalars().all()
 
-    async def find_one_by_ids(self, project_id: int) -> ProjectModel | None:
-        stmt = select(ProjectModel).where(ProjectModel.id == project_id)
+    async def find_one_by_id(self, project_id: int) -> ProjectModel | None:
+        stmt = (
+            select(ProjectModel)
+            .options(joinedload(ProjectModel.creator))
+            .where(ProjectModel.id == project_id)
+        )
         result = await self.session.execute(stmt)
         return result.scalar_one_or_none()
 

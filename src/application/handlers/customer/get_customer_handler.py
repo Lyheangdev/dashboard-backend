@@ -35,7 +35,14 @@ class GetCustomerHandler:
         return ApiSingletonResponse(
             status="success",
             message="Retrieved customer successfully.",
-            data=CustomerDto(id=customer.id, name=customer.name, description=customer.description)
+            data=CustomerDto(
+                id=customer.id,
+                name=customer.name,
+                description=customer.description,
+                created_at=customer.created_at,
+                updated_at=customer.updated_at,
+                created_by=f"{customer.creator.first_name} {customer.creator.last_name}",
+            )
             if customer is not None
             else None,
         )

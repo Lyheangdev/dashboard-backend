@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.location.location_model import LocationModel
@@ -23,6 +24,7 @@ class LocationRepositoy:
     async def find_all_with_pagination(self, page: int, page_size: int, offset: int):
         stmt = (
             select(LocationModel)
+            .options(joinedload(LocationModel.creator))
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
         )
@@ -30,7 +32,11 @@ class LocationRepositoy:
         return run_script.scalars().all()
 
     async def find_one_by_id(self, location_id: int) -> LocationModel | None:
-        stmt = select(LocationModel).where(LocationModel.id == location_id)
+        stmt = (
+            select(LocationModel)
+            .options(joinedload(LocationModel.creator))
+            .where(LocationModel.id == location_id)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 

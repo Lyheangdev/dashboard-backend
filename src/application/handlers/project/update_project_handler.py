@@ -32,7 +32,7 @@ class UpdateProjectHandler:
 
     async def handle(self, command: UpdateProjectCommand):
         async with self.async_session.begin():
-            project_model = await self.project_repo.find_one_by_ids(
+            project_model = await self.project_repo.find_one_by_id(
                 project_id=command.project_id
             )
 

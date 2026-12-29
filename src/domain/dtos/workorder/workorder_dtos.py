@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 
@@ -7,6 +9,9 @@ class WorkOrderDto(BaseModel):
     project_id: int | None = None
     status: int | None = None
     note: str | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    created_by: str | None = None
 
 
 class CreateWorkOrderDto(BaseModel):

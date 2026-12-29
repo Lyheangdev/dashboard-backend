@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.line.line_model import LineModel
@@ -20,6 +21,7 @@ class LineRepository:
     ) -> list[LineModel]:
         stmt = (
             select(LineModel)
+            .options(joinedload(LineModel.creator))
             .order_by(LineModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
@@ -28,7 +30,11 @@ class LineRepository:
         return run_script.scalars().all()
 
     async def find_one_by_id(self, line_id: int) -> LineModel | None:
-        stmt = select(LineModel).where(LineModel.id == line_id)
+        stmt = (
+            select(LineModel)
+            .options(joinedload(LineModel.creator))
+            .where(LineModel.id == line_id)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 

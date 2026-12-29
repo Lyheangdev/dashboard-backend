@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.domain.dtos.user.user_dtos import UserDto
@@ -15,6 +17,9 @@ class LineOwnerDto(BaseModel):
     owner: UserDto | None
     line: OwnerLine | None
     remark: str | None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    created_by: str | None = None
 
 
 class CreateLineOwnerDto(BaseModel):

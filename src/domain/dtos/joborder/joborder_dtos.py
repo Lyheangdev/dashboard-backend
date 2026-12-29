@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from pydantic import BaseModel, ConfigDict, Field
 
 from src.domain.dtos.workorder.workorder_dtos import WorkOrderDto
@@ -10,6 +12,9 @@ class JobOrderDto(BaseModel):
     qty: int | None = None
     note: str | None = None
     workorder: WorkOrderDto | None = None
+    created_at: datetime | None = None
+    updated_at: datetime | None = None
+    created_by: str | None = None
 
 
 class CreateJobOrderDto(BaseModel):

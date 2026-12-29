@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.process.process_model import ProcessModel
@@ -23,6 +24,7 @@ class ProcessRepositoy:
     async def find_all_with_pagination(self, page: int, page_size: int, offset: int):
         stmt = (
             select(ProcessModel)
+            .options(joinedload(ProcessModel.creator))
             .order_by(ProcessModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
@@ -31,7 +33,11 @@ class ProcessRepositoy:
         return run_script.scalars().all()
 
     async def find_one_by_id(self, process_id: int) -> ProcessModel | None:
-        stmt = select(ProcessModel).where(ProcessModel.id == process_id)
+        stmt = (
+            select(ProcessModel)
+            .options(joinedload(ProcessModel.creator))
+            .where(ProcessModel.id == process_id)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 

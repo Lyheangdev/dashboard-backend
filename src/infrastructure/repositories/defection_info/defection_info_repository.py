@@ -1,5 +1,6 @@
 from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import joinedload
 
 from src.domain.utils.pagination_helper import calculateOffset
 from src.infrastructure.models.defection_info.defection_info_model import DefectionInfoModel
@@ -23,6 +24,7 @@ class DefectionInfoRepositoy:
     async def find_all_with_pagination(self, page: int, page_size: int, offset: int):
         stmt = (
             select(DefectionInfoModel)
+            .options(joinedload(DefectionInfoModel.creator))
             .order_by(DefectionInfoModel.created_at.desc())
             .offset(calculateOffset(page=page, page_size=page_size))
             .limit(page_size)
@@ -31,7 +33,11 @@ class DefectionInfoRepositoy:
         return run_script.scalars().all()
 
     async def find_one_by_id(self, defection_info_id: int) -> DefectionInfoModel | None:
-        stmt = select(DefectionInfoModel).where(DefectionInfoModel.id == defection_info_id)
+        stmt = (
+            select(DefectionInfoModel)
+            .options(joinedload(DefectionInfoModel.creator))
+            .where(DefectionInfoModel.id == defection_info_id)
+        )
         run_script = await self.session.execute(stmt)
         return run_script.scalar_one_or_none()
 

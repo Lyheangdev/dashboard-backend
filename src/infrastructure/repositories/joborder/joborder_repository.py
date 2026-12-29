@@ -23,7 +23,7 @@ class JobOrderRepository:
     async def find_all_with_pagination(self, page_size: int, offset: int) -> list[JoborderModel]:
         stmt = (
             select(JoborderModel)
-            .options(selectinload(JoborderModel.workorder))
+            .options(selectinload(JoborderModel.workorder), selectinload(JoborderModel.creator))
             .order_by(JoborderModel.created_at.desc())
             .offset(offset)
             .limit(page_size)
@@ -34,7 +34,7 @@ class JobOrderRepository:
     async def find_one_by_id(self, joborder_id: int) -> JoborderModel | None:
         stmt = (
             select(JoborderModel)
-            .options(selectinload(JoborderModel.workorder))
+            .options(selectinload(JoborderModel.workorder), selectinload(JoborderModel.creator))
             .where(JoborderModel.id == joborder_id)
         )
         run_script = await self.session.execute(stmt)

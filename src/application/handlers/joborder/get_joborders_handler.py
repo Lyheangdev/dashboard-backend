@@ -50,6 +50,9 @@ class GetJobOrdersHandler:
                     workorder_id=m.workorder_id,
                     qty=m.qty,
                     note=m.note,
+                    created_at=m.created_at,
+                    updated_at=m.updated_at,
+                    created_by=f"{m.creator.first_name} {m.creator.last_name}",
                     workorder=WorkOrderDto(
                         id=m.workorder.id,
                         code=m.workorder.code,

@@ -41,7 +41,14 @@ class GetLocationsHandler:
             status="success",
             message="Retrieve locations successfully.",
             data=[
-                LocationDto(id=m.id, location=m.location, remark=m.remark)
+                LocationDto(
+                    id=m.id,
+                    location=m.location,
+                    remark=m.remark,
+                    created_at=m.created_at,
+                    updated_at=m.updated_at,
+                    created_by=f"{m.creator.first_name} {m.creator.last_name}",
+                )
                 for m in (locations or [])
             ]
             if len(locations) > 0
