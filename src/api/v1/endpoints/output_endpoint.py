@@ -49,7 +49,6 @@ async def get_all_outputs(
             project_id=params.project_id,
             process_id=params.process_id,
             workorder_id=params.workorder_id,
-            joborder_id=params.joborder_id,
             line_process_id=params.line_process_id,
             shift=params.shift,
             status=params.status,
@@ -85,7 +84,6 @@ async def create_output(payload: CreateOutputDto, dispatcher: DispatcherDeps):
         CreateOutputCommand(
             process_id=payload.process_id,
             project_id=payload.project_id,
-            jo_id=payload.jo_id,
             wo_id=payload.wo_id,
             output_actual=payload.output_actual,
             output_yield=payload.output_yield,
@@ -124,7 +122,6 @@ async def update_output(
             output_id=output_id,
             process_id=payload.process_id,
             project_id=payload.project_id,
-            jo_id=payload.jo_id,
             wo_id=payload.wo_id,
             output_actual=payload.output_actual,
             output_yield=payload.output_yield,

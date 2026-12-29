@@ -10,7 +10,6 @@ from src.infrastructure.models.core.timestamp_model import TimestampModel
 if TYPE_CHECKING:
     from src.infrastructure.models.defection_info.defection_info_model import DefectionInfoModel
     from src.infrastructure.models.downtime_info.downtime_info_model import DowntimeInfoModel
-    from src.infrastructure.models.joborder.joborder_model import JoborderModel
     from src.infrastructure.models.line_process.line_process_model import LineProcessModel
     from src.infrastructure.models.location.location_model import LocationModel
     from src.infrastructure.models.process.process_model import ProcessModel
@@ -45,11 +44,6 @@ class OutputModel(TimestampModel):
 
     project_id: Mapped[int] = mapped_column(
         ForeignKey("project.id", ondelete="SET NULL"),
-        nullable=True,
-    )
-
-    joborder_id: Mapped[int] = mapped_column(
-        ForeignKey("joborder.id", ondelete="SET NULL"),
         nullable=True,
     )
 
@@ -138,7 +132,6 @@ class OutputModel(TimestampModel):
 
     process: Mapped["ProcessModel | None"] = relationship(uselist=False)
     workorder: Mapped["WorkorderModel | None"] = relationship(uselist=False)
-    joborder: Mapped["JoborderModel | None"] = relationship(uselist=False)
     project: Mapped["ProjectModel | None"] = relationship(uselist=False)
     downtime_info: Mapped["DowntimeInfoModel | None"] = relationship(uselist=False)
     defection_info: Mapped["DefectionInfoModel | None"] = relationship(uselist=False)

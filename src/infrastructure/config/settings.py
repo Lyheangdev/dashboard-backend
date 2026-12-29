@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     # sse: seconds
     SSE_PING_INTERVAL: int = 30
+    OPEN_API_TOKEN_URL: str
 
     model_config = SettingsConfigDict(
         env_file=".env",

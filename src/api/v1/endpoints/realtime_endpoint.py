@@ -8,14 +8,13 @@ from src.domain.enums.endpoint_tag_enum import EApiTag
 from src.domain.utils.generators.sse_generator_helper import sseGenerator
 from src.infrastructure.logging.config import get_logger
 
-logger = get_logger("Role Resource")
-router = APIRouter(prefix="/sse", tags=[EApiTag.ROLE])
+logger = get_logger("Realtime SSE")
+router = APIRouter(prefix="/sse", tags=[EApiTag.REAMTILE])
 
 
 #! SEVER SEND EVENT (SSE) REGISTRATIONs
 @router.get(
     "/stream",
-    tags=[EApiTag.SSE],
     name="Realtime endpoint",
 )
 async def streamSSE(request: Request, redis_client: RedisClientDeps):

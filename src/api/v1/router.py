@@ -9,7 +9,6 @@ from src.api.v1.endpoints import (
     customer_endpoint,
     defection_info_endpoint,
     downtime_info_endpoint,
-    joborder_endpoint,
     line_endpoint,
     line_owner_endpoint,
     line_process_endpoint,
@@ -47,7 +46,6 @@ router.include_router(router=line_endpoint.router)
 router.include_router(router=line_process_endpoint.router)
 router.include_router(router=line_owner_endpoint.router)
 router.include_router(router=workorder_endpoint.router)
-router.include_router(router=joborder_endpoint.router)
 router.include_router(router=output_endpoint.router)
 router.include_router(router=config_endpoint.router)
 router.include_router(router=stats_endpoint.router)

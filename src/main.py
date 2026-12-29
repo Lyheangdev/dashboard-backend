@@ -38,7 +38,6 @@ from src.infrastructure.models.auditing.auditing_model import AuditingModel
 from src.infrastructure.models.customer.customer_model import CustomerModel
 from src.infrastructure.models.defection_info.defection_info_model import DefectionInfoModel
 from src.infrastructure.models.downtime_info.downtime_info_model import DowntimeInfoModel
-from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.junctions.role_permission_model import role_permission_model
 from src.infrastructure.models.junctions.role_view_model import role_view_model
 from src.infrastructure.models.junctions.user_role_model import user_role_model

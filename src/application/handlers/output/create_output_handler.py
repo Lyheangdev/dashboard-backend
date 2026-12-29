@@ -112,7 +112,6 @@ class CreateOutputHandler:
             output_model = OutputModel()
             output_model.process_id = command.process_id
             output_model.workorder_id = command.wo_id
-            output_model.joborder_id = command.jo_id
             output_model.project_id = command.project_id
             output_model.downtime_info_id = command.downtime_info_id
             output_model.defection_info_id = command.defection_info_id

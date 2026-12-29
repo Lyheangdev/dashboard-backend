@@ -10,7 +10,6 @@ from src.infrastructure.logging.log_context import setActorContext
 from src.infrastructure.repositories.output.output_repository import OutputRepository
 
 # dto
-from src.domain.dtos.joborder.joborder_dtos import JobOrderDto
 from src.domain.dtos.line_process.line_process_dtos import LineProcessFlatDto
 from src.domain.dtos.process.process_dtos import ProcessDto
 from src.domain.dtos.project.project_dtos import ProjectDto
@@ -58,15 +57,6 @@ class GetOutputHandler:
                     note=output.workorder.note,
                 )
                 if output.workorder is not None
-                else None,
-                joborder=JobOrderDto(
-                    id=output.joborder.id,
-                    workorder_id=output.joborder_id,
-                    code=output.joborder.code,
-                    qty=output.joborder.qty,
-                    note=output.joborder.note,
-                )
-                if output.joborder is not None
                 else None,
                 project=ProjectDto(
                     id=output.project.id,

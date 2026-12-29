@@ -3,7 +3,6 @@ from decimal import Decimal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-from src.domain.dtos.joborder.joborder_dtos import JobOrderDto
 from src.domain.dtos.line_process.line_process_dtos import LineProcessFlatDto
 from src.domain.dtos.process.process_dtos import ProcessDto
 from src.domain.dtos.project.project_dtos import ProjectDto
@@ -13,14 +12,13 @@ from src.domain.enums.api_entities.api_shift_entiry_enum import EShift
 
 
 class OutputPagination(BasePagination):
-    search: str | None = Field(default=None, description="Search by workorder or joborder")
+    search: str | None = Field(default=None, description="Search by workorder")
     project_id: int | None = Field(default=None, ge=1)
     process_id: int | None = Field(default=None, ge=1)
     line_process_id: int | None = Field(default=None, ge=1)
     publish_date: date | None = Field(default=None)
     shift: EShift | None = Field(default=None)
     workorder_id: int | None = Field(default=None)
-    joborder_id: int | None = Field(default=None)
     output_yield: int | None = Field(default=None)
     status: int | None = None
 
@@ -29,7 +27,6 @@ class OutputDto(BaseModel):
     id: int
     process: ProcessDto | None = None
     workorder: WorkOrderDto | None = None
-    joborder: JobOrderDto | None = None
     project: ProjectDto | None = None
     downtime_info_id: int | None = None
     defection_info_id: int | None = None
@@ -53,7 +50,6 @@ class OutputDto(BaseModel):
 class CreateOutputDto(BaseModel):
     process_id: int = Field(ge=1)
     wo_id: int = Field(ge=1)
-    jo_id: int = Field(ge=1)
     project_id: int = Field(ge=1)
     downtime_info_id: int | None = Field(default=None, ge=1)
     defection_info_id: int | None = Field(default=None, ge=1)
@@ -89,7 +85,6 @@ class UpdateOutputDto(BaseModel):
 
     process_id: int | None = Field(default=None, ge=1)
     wo_id: int | None = Field(default=None, ge=1)
-    jo_id: int | None = Field(default=None, ge=1)
     project_id: int | None = Field(default=None, ge=1)
     downtime_info_id: int | None = Field(default=None, ge=1)
     defection_info_id: int | None = Field(default=None, ge=1)

@@ -6,7 +6,6 @@ from sqlalchemy.orm import Mapped, mapped_column, relationship
 from src.infrastructure.models.core.timestamp_model import TimestampModel
 
 if TYPE_CHECKING:
-    from src.infrastructure.models.joborder.joborder_model import JoborderModel
     from src.infrastructure.models.project.project_model import ProjectModel
     from src.infrastructure.models.user.user_model import UserModel
 
@@ -43,8 +42,5 @@ class WorkorderModel(TimestampModel):
         nullable=True,
     )
 
-    joborders: Mapped[list["JoborderModel"]] = relationship(
-        back_populates="workorder", passive_deletes=True
-    )
     project: Mapped["ProjectModel | None"] = relationship(back_populates="workorders")
     creator: Mapped["UserModel"] = relationship(uselist=False)

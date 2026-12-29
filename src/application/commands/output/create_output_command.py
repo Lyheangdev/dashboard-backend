@@ -7,7 +7,6 @@ from decimal import Decimal
 class CreateOutputCommand:
     process_id: int
     wo_id: int
-    jo_id: int
     project_id: int
     location_id: int
     line_process_id: int

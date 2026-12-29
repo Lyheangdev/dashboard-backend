@@ -8,7 +8,6 @@ class UpdateOutputCommand:
     output_id: int
     process_id: int | None = None
     wo_id: int | None = None
-    jo_id: int | None = None
     project_id: int | None = None
     downtime_info_id: int | None = None
     defection_info_id: int | None = None

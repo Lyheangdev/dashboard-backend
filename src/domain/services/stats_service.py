@@ -7,7 +7,6 @@ from src.domain.dtos.response_dtos import ApiSingletonResponse
 from src.domain.dtos.stats.stats_dtos import GeneralStatsTotalDto
 from src.domain.utils.cache.cache_key import CacheKey
 from src.infrastructure.models.customer.customer_model import CustomerModel
-from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.line_owner.line_owner_model import LineOwnerModel
 from src.infrastructure.models.line_process.line_process_model import LineProcessModel
 from src.infrastructure.models.process.process_model import ProcessModel
@@ -54,17 +53,12 @@ class StatsService:
                     .select_from(WorkorderModel)
                     .scalar_subquery()
                     .label(name="workorders"),
-                    select(func.count())
-                    .select_from(JoborderModel)
-                    .scalar_subquery()
-                    .label(name="joborders"),
                 )
 
                 run_script = await self.async_session.execute(stmt)
                 counter = run_script.one()
                 sql_mapper = dict(counter._mapping)
                 cached_data = GeneralStatsTotalDto(
-                    total_joborders=sql_mapper.get("joborders", 0),
                     total_line_owners=sql_mapper.get("line_owners", 0),
                     total_lines=sql_mapper.get("lines", 0),
                     total_processes=sql_mapper.get("processes", 0),

@@ -10,9 +10,10 @@ from src.domain.services.authentication_service import (
     AuthenticationGuardService,
     AuthenticationService,
 )
+from src.infrastructure.config.settings import settings
 
 authorization_scheme = OAuth2PasswordBearer(
-    tokenUrl="/backend/api/v1/auth/local/login", auto_error=False
+    tokenUrl=settings.OPEN_API_TOKEN_URL, auto_error=False
 )
 
 

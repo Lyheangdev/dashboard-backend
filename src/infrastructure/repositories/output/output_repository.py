@@ -5,7 +5,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from src.domain.enums.api_entities.api_shift_entiry_enum import EShift
-from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.line_process.line_process_model import LineProcessModel
 from src.infrastructure.models.output.output_model import OutputModel
 from src.infrastructure.models.process.process_model import ProcessModel
@@ -68,7 +67,6 @@ class OutputRepository:
                 selectinload(OutputModel.process),
                 selectinload(OutputModel.project),
                 selectinload(OutputModel.workorder),
-                selectinload(OutputModel.joborder),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
             )
@@ -89,7 +87,6 @@ class OutputRepository:
         publish_date: date | None,
         shift: int | None,
         workorder_id: int | None,
-        joborder_id: int | None,
         output_yield: int | None,
         status: int | None,
     ) -> tuple[list[OutputModel], int]:
@@ -100,7 +97,6 @@ class OutputRepository:
             filters.append(
                 or_(
                     OutputModel.workorder.has(WorkorderModel.code.ilike(f"%{search}%")),
-                    OutputModel.joborder.has(JoborderModel.code.ilike(f"%{search}%")),
                 )
             )
 
@@ -115,9 +111,6 @@ class OutputRepository:
 
         if workorder_id is not None:
             filters.append(OutputModel.workorder_id == workorder_id)
-
-        if joborder_id is not None:
-            filters.append(OutputModel.joborder_id == joborder_id)
 
         if shift is not None:
             filters.append(OutputModel.shift == shift)
@@ -139,7 +132,6 @@ class OutputRepository:
                 selectinload(OutputModel.process),
                 selectinload(OutputModel.project),
                 selectinload(OutputModel.workorder),
-                selectinload(OutputModel.joborder),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
             )
@@ -167,7 +159,6 @@ class OutputRepository:
                 selectinload(OutputModel.process),
                 selectinload(OutputModel.project),
                 selectinload(OutputModel.workorder),
-                selectinload(OutputModel.joborder),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.line),
                 selectinload(OutputModel.line_process).selectinload(LineProcessModel.process),
             )

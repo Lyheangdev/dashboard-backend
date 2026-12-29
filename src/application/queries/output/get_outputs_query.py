@@ -15,6 +15,5 @@ class GetOutputsQuery:
     publish_date: date | None = None
     shift: EShift | None = None
     workorder_id: int | None = None
-    joborder_id: int | None = None
     output_yield: int | None = None
     status: int | None = None

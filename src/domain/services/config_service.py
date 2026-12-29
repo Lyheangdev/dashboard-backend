@@ -12,7 +12,6 @@ from src.domain.dtos.config.config_dtos import (
 )
 from src.domain.dtos.defection_info.defection_info_dtos import DefectionInfoDto
 from src.domain.dtos.downtime_info.downtime_info_dtos import DowntimeInfoDto
-from src.domain.dtos.joborder.joborder_dtos import JobOrderDto
 from src.domain.dtos.line_process.line_process_dtos import LineProcessFlatDto
 from src.domain.dtos.location.location_dtos import LocationDto
 from src.domain.dtos.output.output_dtos import OutputDto
@@ -30,7 +29,6 @@ from src.infrastructure.repositories.defection_info.defection_info_repository im
 from src.infrastructure.repositories.downtime_info.donwtime_repository import (
     DowntimeInfoRepositoy,
 )
-from src.infrastructure.repositories.joborder.joborder_repository import JobOrderRepository
 from src.infrastructure.repositories.line_process.line_process_repository import (
     LineProcessRepository,
 )
@@ -154,9 +152,6 @@ class ConfigService:
             locations = await LocationRepositoy(
                 asyn_session=self.async_session
             ).find_all_without_pagination()
-            joborders = await JobOrderRepository(
-                async_session=self.async_session
-            ).find_all_without_pagination()
 
             downtime_infos = await DowntimeInfoRepositoy(
                 asyn_session=self.async_session
@@ -205,18 +200,6 @@ class ConfigService:
                 ]
                 if len(workorders) > 0
                 else [],
-                joborders=[
-                    JobOrderDto(
-                        id=j.id,
-                        code=j.code,
-                        qty=j.qty,
-                        note=j.note,
-                        workorder_id=j.workorder_id,
-                    )
-                    for j in joborders
-                ]
-                if len(joborders) > 0
-                else None,
                 locations=[
                     LocationDto(id=loc.id, location=loc.location, remark=loc.remark)
                     for loc in locations
@@ -317,15 +300,6 @@ class ConfigService:
                         note=o.workorder.note,
                     )
                     if o.workorder is not None
-                    else None,
-                    joborder=JobOrderDto(
-                        id=o.joborder.id,
-                        workorder_id=o.workorder_id,
-                        code=o.joborder.code,
-                        qty=o.joborder.qty,
-                        note=o.joborder.note,
-                    )
-                    if o.joborder is not None
                     else None,
                     project=ProjectDto(
                         id=o.project.id,

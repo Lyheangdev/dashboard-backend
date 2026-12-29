@@ -23,7 +23,6 @@ from src.infrastructure.models.downtime_info.downtime_info_model import Downtime
 from src.infrastructure.models.defection_info.defection_info_model import DefectionInfoModel
 from src.infrastructure.models.location.location_model import LocationModel
 
-from src.infrastructure.models.joborder.joborder_model import JoborderModel
 from src.infrastructure.models.workorder.workorder_model import WorkorderModel
 from src.infrastructure.models.project.project_model import ProjectModel
 from src.infrastructure.models.customer.customer_model import CustomerModel

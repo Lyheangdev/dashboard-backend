@@ -25,7 +25,6 @@ class EResource(Enum):
     PROJECT_LINE = "PROJECT_LINE"
     CUSTOMER = "CUSTOMER"
     WORKORDER = "WORKORDER"
-    JOBORDER = "JOBORDER"
     LINE = "LINE"
     LINE_OWNER = "LINE_OWNER"
     PROCESS = "PROCESS"
@@ -113,11 +112,6 @@ class EPermission(Enum):
     WORKORDER_WRITE = f"{EResource.WORKORDER.value}:{EAction.WRITE.value}"
     WORKORDER_UPDATE = f"{EResource.WORKORDER.value}:{EAction.UPDATE.value}"
     WORKORDER_DELETE = f"{EResource.WORKORDER.value}:{EAction.DELETE.value}"
-
-    JOBORDER_READ = f"{EResource.JOBORDER.value}:{EAction.READ.value}"
-    JOBORDER_WRITE = f"{EResource.JOBORDER.value}:{EAction.WRITE.value}"
-    JOBORDER_UPDATE = f"{EResource.JOBORDER.value}:{EAction.UPDATE.value}"
-    JOBORDER_DELETE = f"{EResource.JOBORDER.value}:{EAction.DELETE.value}"
 
     LINE_READ = f"{EResource.LINE.value}:{EAction.READ.value}"
     LINE_WRITE = f"{EResource.LINE.value}:{EAction.WRITE.value}"

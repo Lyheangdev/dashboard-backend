@@ -115,14 +115,6 @@ from src.application.commands.line_process.delete_any_line_processes_command imp
     DeleteAnyLineProcessesCommand,
 )
 
-# --- Joborder Command
-from src.application.commands.joborder.create_joborder_command import CreateJobOrderCommand
-from src.application.commands.joborder.update_joborder_command import UpdateJobOrderCommand
-from src.application.commands.joborder.delete_joborder_command import DeleteJobOrderCommand
-from src.application.commands.joborder.delete_any_joborders_command import (
-    DeleteAnyJobOrdersCommand,
-)
-
 # --- Line Owner Command
 from src.application.commands.line_owner.create_line_owner_command import CreateLineOwnerCommand
 from src.application.commands.line_owner.update_line_owner_command import UpdateLineOwnerCommand
@@ -314,16 +306,6 @@ from src.application.handlers.workorder.delete_any_workorders_handler import Del
 from src.application.handlers.workorder.get_workorder_handler import GetWorkorderHandler
 from src.application.handlers.workorder.get_workorders_handler import GetWorkordersHandler
 
-# --- Joborder Handlers
-from src.application.handlers.joborder.creata_joborder_handler import CreateJobOrderHandler
-from src.application.handlers.joborder.update_joborder_handler import UpdateJobOrderHandler
-from src.application.handlers.joborder.delete_joborder_handler import DeleteJobOrderHandler
-from src.application.handlers.joborder.delete_any_joborders_handler import (
-    DeleteAnyJobOrdersHandler,
-)
-from src.application.handlers.joborder.get_joborder_handler import GetJobOrderHandler
-from src.application.handlers.joborder.get_joborders_handler import GetJobOrdersHandler
-
 # --- Output Handlers
 from src.application.handlers.output.create_output_handler import CreateOutputHandler
 from src.application.handlers.output.update_output_handler import UpdateOutputHandler
@@ -406,10 +388,6 @@ from src.application.queries.line_owner.get_line_owners_query import GetLineOwne
 # --- Workorder Queries
 from src.application.queries.workorder.get_workorder_query import GetWorkorderQuery
 from src.application.queries.workorder.get_workorders_query import GetWorkordersQuery
-
-# --- Joborder Queries
-from src.application.queries.joborder.get_joborder_query import GetJobOrderQuery
-from src.application.queries.joborder.get_joborders_query import GetJobOrdersQuery
 
 # --- Output Queries
 from src.application.queries.output.get_output_query import GetOutputQuery
@@ -535,13 +513,6 @@ def register_application_cqs() -> RegisterApplicationCQType:
         DeleteAnyWorkordersCommand: Registration(DeleteAnyWorkOrders),
         GetWorkorderQuery: Registration(GetWorkorderHandler),
         GetWorkordersQuery: Registration(GetWorkordersHandler),
-        # Joborder
-        CreateJobOrderCommand: Registration(CreateJobOrderHandler),
-        UpdateJobOrderCommand: Registration(UpdateJobOrderHandler),
-        DeleteJobOrderCommand: Registration(DeleteJobOrderHandler),
-        DeleteAnyJobOrdersCommand: Registration(DeleteAnyJobOrdersHandler),
-        GetJobOrderQuery: Registration(GetJobOrderHandler),
-        GetJobOrdersQuery: Registration(GetJobOrdersHandler),
         # Output
         CreateOutputCommand: Registration(CreateOutputHandler),
         UpdateOutputCommand: Registration(UpdateOutputHandler),

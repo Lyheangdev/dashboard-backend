@@ -13,7 +13,6 @@ from src.infrastructure.repositories.defection_info.defection_info_repository im
 from src.infrastructure.repositories.downtime_info.donwtime_repository import (
     DowntimeInfoRepositoy,
 )
-from src.infrastructure.repositories.joborder.joborder_repository import JobOrderRepository
 from src.infrastructure.repositories.line.line_repository import LineRepository
 from src.infrastructure.repositories.line_owner.line_owner_repository import LineOwnerRepository
 from src.infrastructure.repositories.line_process.line_process_repository import (
@@ -51,7 +50,6 @@ def register_application_dependencies() -> RegisterApplicationDependenciesType:
         LineProcessRepository: lambda async_session: LineProcessRepository(async_session),
         LineOwnerRepository: lambda async_session: LineOwnerRepository(async_session),
         WorkOrderRepository: lambda async_session: WorkOrderRepository(async_session),
-        JobOrderRepository: lambda async_session: JobOrderRepository(async_session),
         OutputRepository: lambda async_session: OutputRepository(async_session),
         AudittingService: lambda async_session: AudittingService(async_session),
     }
