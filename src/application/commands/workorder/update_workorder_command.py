@@ -7,4 +7,5 @@ class UpdateWorkorderCommand:
     project_id: int | None
     code: str | None
     status: int | None
+    qty: int | None
     note: str | None = None

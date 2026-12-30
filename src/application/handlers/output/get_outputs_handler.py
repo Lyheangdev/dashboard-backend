@@ -72,6 +72,7 @@ class GetOutputsHandler:
                         project_id=o.project_id,
                         code=o.workorder.code,
                         status=o.workorder.status,
+                        qty=o.workorder.qty,
                         note=o.workorder.note,
                     )
                     if o.workorder is not None

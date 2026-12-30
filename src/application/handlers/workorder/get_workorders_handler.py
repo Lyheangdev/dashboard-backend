@@ -48,6 +48,7 @@ class GetWorkordersHandler:
                     project_id=w.project_id,
                     code=w.code,
                     status=w.status,
+                    qty=w.qty,
                     note=w.note,
                     created_at=w.created_at,
                     updated_at=w.updated_at,

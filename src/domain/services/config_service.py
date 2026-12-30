@@ -193,6 +193,7 @@ class ConfigService:
                         id=w.id,
                         project_id=w.project_id,
                         code=w.code,
+                        qty=w.qty,
                         status=w.status,
                         note=w.note,
                     )
@@ -296,6 +297,7 @@ class ConfigService:
                         id=o.workorder.id,
                         project_id=o.project_id,
                         code=o.workorder.code,
+                        qty=o.workorder.qty,
                         status=o.workorder.status,
                         note=o.workorder.note,
                     )

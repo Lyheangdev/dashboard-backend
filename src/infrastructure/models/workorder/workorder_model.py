@@ -35,6 +35,8 @@ class WorkorderModel(TimestampModel):
         nullable=False,
     )
 
+    qty: Mapped[int | None] = mapped_column(INTEGER, nullable=True, index=True)
+
     status: Mapped[int | None] = mapped_column(INTEGER, nullable=True, index=True)
 
     note: Mapped[str | None] = mapped_column(

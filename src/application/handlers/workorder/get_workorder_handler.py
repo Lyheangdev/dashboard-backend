@@ -39,6 +39,7 @@ class GetWorkorderHandler:
                 id=workorder.id,
                 project_id=workorder.project_id,
                 code=workorder.code,
+                qty=workorder.qty,
                 status=workorder.status,
                 note=workorder.note,
                 created_at=workorder.created_at,

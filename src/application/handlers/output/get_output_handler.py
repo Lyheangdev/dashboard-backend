@@ -54,6 +54,7 @@ class GetOutputHandler:
                     project_id=output.project_id,
                     code=output.workorder.code,
                     status=output.workorder.status,
+                    qty=output.workorder.qty,
                     note=output.workorder.note,
                 )
                 if output.workorder is not None

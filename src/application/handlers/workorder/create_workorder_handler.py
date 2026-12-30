@@ -50,6 +50,7 @@ class CreateWorkOrderHandler:
             workorder_model.project_id = command.project_id
             workorder_model.code = command.code
             workorder_model.status = command.status
+            workorder_model.qty = command.qty
             workorder_model.note = command.note
             workorder_model.creator_id = self.user.id
 
@@ -71,7 +72,11 @@ class CreateWorkOrderHandler:
             status="success",
             message="Create work order successfully.",
             data=WorkOrderDto(
-                id=result.id, code=result.code, status=result.status, note=result.note
+                id=result.id,
+                code=result.code,
+                status=result.status,
+                qty=result.qty,
+                note=result.note,
             )
             if result is not None
             else None,
